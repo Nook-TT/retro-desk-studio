@@ -4,8 +4,15 @@
   "me": "风过无痕",
   "friend": "落叶无声",
   "signature": "天亮了就回家。",
-  "time": "23:59:01",
+  "time": "23:58:54",
   "scenes": [
+    {
+      "type": "boot",
+      "sec": 7,
+      "caption": "Windows XP 开机",
+      "welcome": "欢迎使用",
+      "volume": 85
+    },
     {
       "type": "desktop",
       "sec": 3,
