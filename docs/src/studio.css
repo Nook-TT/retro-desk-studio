@@ -58,6 +58,9 @@ body{background:#0d1016}
 #dialogContent .choices{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
 #work .choices button{text-align:left;padding:12px 10px;background:#27313e}
 .choices button img{width:23px;margin-right:9px}
+#dialogContent .choices small{grid-column:2/-1;align-self:center;color:#b9cbe1;font-size:13px;padding-left:6px}
+#dialogContent .choices button[data-kind="boot"]{background:#1c395d;border-color:#396493;white-space:nowrap}
+#dialogContent .choices button[data-kind="boot"]:hover{background:#265080}
 @media(max-width:1050px){#work .cmds button{padding:5px 7px}.cmds{gap:4px}#end,#now{font-size:12px}}
 @media(max-width:879px){html,body{overflow-x:auto}}
 

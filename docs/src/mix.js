@@ -51,9 +51,21 @@ XP.mixSound=async()=>{
  let room=null;
  for(const [i,v] of s.scenes.entries()){
   const a=XP.starts[i],d=v.sec,at=u=>a+u*d;
-  if(v.type!=='blue'){
+  if(v.type!=='blue'&&v.type!=='boot'){
     if(room===null)room=a;
-    if(!s.scenes[i+1]||s.scenes[i+1].type==='blue'){ambience(room,a+d-room,.09);room=null}
+    if(!s.scenes[i+1]||['blue','boot'].includes(s.scenes[i+1].type)){ambience(room,a+d-room,.09);room=null}
+  }
+  if(v.type==='boot'&&v.volume>0){
+    const {chime}=XP.bootTiming(d),src=await decoded('startup');
+    const left=src.getChannelData(0),right=src.getChannelData(Math.min(1,src.numberOfChannels-1));
+    const start=Math.round((a+chime)*rate);
+    const n=Math.min(src.length,Math.round((a+d)*rate)-start,length-start);
+    const level=.76*Math.min(1,v.volume/100);
+    for(let j=0;j<n;j++){
+      // Short shots fade at their own boundary, so a following shot stays clean.
+      const gain=level*Math.min(1,(n-j)/(rate*.075));
+      L[start+j]+=left[j]*gain;R[start+j]+=right[j]*gain;
+    }
   }
   if(v.type==='transfer'){lay(a+.06,ping,.78,.1,4);lay(at(.81),done,.69,.08,5)}
   if(v.type==='chat')lay(a+.04,ping,.78,.1,4);

@@ -3,11 +3,13 @@
  const player=$('mix'),holder=$('holder'),list=$('shotList'),panel=$('fields'),modal=$('modal'),scrub=$('scrub');
  const glyph={transfer:'qq/im/IMBigToolbarSendFile',computer:'xp/computer',folder:'xp/318',photo:'xp/307',baidu:'ie/299',tieba:'xp/ie',zone:'ie/744',blog:'xp/327',video:'xp/846',error:'xp/897',freeze:'xp/74',blue:'xp/229',note:'xp/327',chat:'qq/qq',music:'tt/TTPlayer',forum:'xp/896',desktop:'xp/159'};
  const groups={'文件与媒体':['computer','folder','photo','video','music','note'],'网页':['baidu','tieba','zone','blog','forum'],'QQ 与桌面':['transfer','chat','desktop'],'系统异常':['error','freeze','blue']};
+ glyph.boot='xp/windows-off';
  const textFields=['text','files','folders','results','posts','comment','excerpt','typing'];
  const hints={files:'每行一项，用半角竖线分隔。',text:'',py:'例如 wo 我|jia 家。分词后的汉字需要和现场输入或搜索词一致，留空时逐字上屏。',select:'和上方文件名一致时，鼠标会自动定位。',offset:'画面与原声同步截取，短视频播完会保持末帧。',time:'24 小时制，例如 23:59:00。',stamp:'时间部分使用两位时、分、秒。'};
  const labels={time:'片头桌面时间',me:'我的 QQ 昵称',friend:'好友昵称',signature:'好友签名'};
  const posFor={baidu:.81,computer:.53,video:.86,blog:.74,note:.94,photo:.31,zone:.37,chat:.75};
  let doc=XP.clean(XP.demo),idx=0,position=0,playing=false,global=false,edited=false,needsAudio=true,blob='',stop=0,gen=0,raf=0,lastEdit='',loading=false;
+ posFor.boot=.2;
  const past=[];
  holder.append($('film'));
  function fit(){
@@ -91,6 +93,7 @@
      if(editedKey==='results'||editedKey==='comment'||editedKey==='link')target=.86;
      if(['query','py','typing'].includes(editedKey))target=editedKey==='py'?.30:.63;
      if(editedKey==='floor'||editedKey==='plate'||editedKey==='highlight')target=.94;
+     if(editedKey==='welcome')target=XP.bootTiming(s.sec).chime/s.sec+.025;
      draw(XP.starts[idx]+s.sec*target);highlight()
    }
    ok('改动已应用。播放时会自动更新音效。');
@@ -105,7 +108,7 @@
   const keys=global?Object.keys(labels):['caption','sec',...Object.keys(presets[s.type]).filter(k=>!['caption','sec'].includes(k))];
   for(const k of keys){
     const label=document.createElement('label'),v=obj[k];
-    const title=(k==='text'&&s.type==='chat'?'每行填写 我或好友 | 消息':k==='comment'&&s.type==='blog'?'每行填写 昵称 | 回复':fields[k]||labels[k]);
+    const title=(k==='volume'&&s.type==='boot'?'开机音量（0 至 100）':k==='text'&&s.type==='chat'?'每行填写 我或好友 | 消息':k==='comment'&&s.type==='blog'?'每行填写 昵称 | 回复':fields[k]||labels[k]);
     if(k==='media'){
       const accept={photo:'.png,.jpg,.jpeg,.webp',video:'.mp4,.webm',music:'.mp3,.wav,.ogg,.m4a'}[s.type];
       label.innerHTML='<span>'+title+'</span><input id="pick" type="file" accept="'+accept+'" hidden><button type="button" id="chooseFile">选择本地'+({photo:'图片',music:'音频',video:'视频'}[s.type])+'</button> '+(v?'<button id="resetFile">恢复内置</button>':'')+'<small>'+h(s.assetName||'使用内置素材')+'<br>'+accept.replaceAll(',','　')+'</small>';
@@ -118,6 +121,10 @@
     const control=options[k]?'<select>'+options[k].map(n=>'<option>'+h(n)+'</option>').join('')+'</select>':textFields.includes(k)?'<textarea rows="'+Math.max(3,Math.min(10,v.split('\n').length+Math.ceil(v.length/29)))+'"></textarea>':'<input type="'+type+'"'+(type==='number'?' step="0.1"':'')+'>';
     label.innerHTML='<span>'+h(title)+'</span>'+control+(hints[k]?'<small>'+h(hints[k])+'</small>':'');
     const el=label.children[1];el.value=v;el.dataset.key=k;
+    if(s.type==='boot'&&k==='welcome')el.maxLength=20;
+    if(s.type==='boot'&&k==='sec'){
+      const tip=document.createElement('small');tip.textContent='建议 8 秒以上，便于完整播放开机声。音量设为 0 可静音。';label.append(tip);
+    }
     el.oninput=()=>{
       let value=el.value;
       if(type==='number'){
@@ -158,8 +165,12 @@
  function dialog(title,html){pause();put('dialogTitle',title);$('dialogContent').innerHTML=html;modal.showModal()}
  $('cancel').onclick=dismiss;
  $('addScene').onclick=()=>{
-  dialog('添加到当前镜头之后',Object.entries(groups).map(([group,types])=>'<h4>'+group+'</h4><div class="choices">'+types.map(t=>'<button data-kind="'+t+'">'+pic(glyph[t])+presets[t].caption+'</button>').join('')+'</div>').join(''));
-  modal.querySelectorAll('[data-kind]').forEach(el=>el.onclick=()=>{dismiss();change(()=>doc.scenes.splice(++idx,0,XP.make(el.dataset.kind)))})
+  const intro='<div class="choices"><button data-kind="boot">'+pic(glyph.boot)+presets.boot.caption+'</button><small>插入片头，含开机声，可上下移动</small></div>';
+  dialog('添加镜头',intro+'<h4>插入当前镜头之后</h4>'+Object.entries(groups).map(([group,types])=>'<h4>'+group+'</h4><div class="choices">'+types.map(t=>'<button data-kind="'+t+'">'+pic(glyph[t])+presets[t].caption+'</button>').join('')+'</div>').join(''));
+  modal.querySelectorAll('[data-kind]').forEach(el=>el.onclick=()=>{
+    dismiss();const type=el.dataset.kind;
+    change(()=>{idx=type==='boot'?0:idx+1;doc.scenes.splice(idx,0,XP.make(type))})
+  })
  };
  $('copy').onclick=()=>change(()=>{const s=doc.scenes[idx];doc.scenes.splice(++idx,0,{...s,caption:s.caption+' 副本'})});
  $('remove').onclick=()=>change(()=>{doc.scenes.splice(idx,1);idx=Math.min(idx,doc.scenes.length-1)});
@@ -177,7 +188,7 @@
   pause();past.length=0;doc=p;idx=0;needsAudio=true;$('projectName').value=p.title;
   XP.setup(doc);buildList();select(0,false);flag(isNew,isNew?'新剧本':'已打开');ok('当前剧本共 '+doc.scenes.length+' 个镜头。')
  }
- $('newDoc').onclick=()=>load({...XP.demo,title:'新一集',scenes:[XP.make('desktop')]},true);
+ $('newDoc').onclick=()=>load({...XP.demo,title:'新一集',scenes:[XP.make('boot'),XP.make('desktop')]},true);
  $('openDoc').onclick=()=>$('readDoc').click();
  $('readDoc').onchange=async e=>{try{const f=e.target.files[0];if(f)load(JSON.parse((await f.text()).replace(/^\uFEFF/,'')),false)}catch(err){failure(err)}finally{e.target.value=''}};
  function save(){
@@ -190,7 +201,7 @@
   dialog('导出 4∶3 视频','<p>1　保存当前剧本，图片、音频和视频素材会一起写入 JSON。</p><p>2　在资源管理器中，将下载的 JSON 拖到工程目录的 <b>export.cmd</b> 图标上。等待窗口提示完成。</p><p>3　在 <b>output → 片名</b> 中找到 MP4、可离线播放的网页和剧本。同名作品会另建编号文件夹。</p><button class="primary" id="downloadNow">下载剧本</button>');
   $('downloadNow').onclick=()=>{save();dismiss()}
  };
- $('tips').onclick=()=>dialog('使用说明','<p>点击左侧镜头切换预览。添加的镜头会插入选中镜头之后。↑ 和 ↓ 调整顺序，支持撤销。每个镜头的动作随时长等比例变化。</p><p>右侧可以替换文字和本地素材。画面里的路径和网址只供剧情显示。网页和聊天可用半角竖线分隔字段。不同镜头的文件名、链接、门牌等细节需要分别填写。</p><p>空格播放或暂停。左右键移动一秒。Ctrl+S 保存剧本。重新打开本页后，用「打开剧本」继续制作。</p><p>请保留docs/index.html 旁的 src 文件夹。当前素材用于学习交流，商业使用前请替换受限素材或取得授权。</p>');
+ $('tips').onclick=()=>dialog('使用说明','<p>点击左侧镜头切换预览。开机镜头插入片头，其余镜头插入选中镜头之后。↑ 和 ↓ 调整顺序，支持撤销。每个镜头的动作随时长等比例变化。</p><p>右侧可以替换文字和本地素材。画面里的路径和网址只供剧情显示。网页和聊天可用半角竖线分隔字段。不同镜头的文件名、链接、门牌等细节需要分别填写。</p><p>空格播放或暂停。左右键移动一秒。Ctrl+S 保存剧本。重新打开本页后，用「打开剧本」继续制作。</p><p>请保留docs/index.html 旁的 src 文件夹。当前素材用于学习交流，商业使用前请替换受限素材或取得授权。</p>');
  addEventListener('beforeunload',e=>{if(edited){e.preventDefault();e.returnValue=''}});
  addEventListener('keydown',e=>{
   if(modal.open)return;

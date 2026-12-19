@@ -38,7 +38,8 @@ function paint(time){
  if(i!==XP.index){
    XP.index=i;XP.mediaError=null;XP.videoPoint=0;
    for(const id of ['music','notepad','ie','im','trayMessage','zero','fileMenu','date'])show(id,false);
-   for(const id of ['taskbar','cursor','roster'])show(id,true);
+   for(const id of ['taskbar','cursor','roster','icons','trayQQ'])show(id,true);
+   $('cursor').classList.remove('bootWait');
    style($('black'),'opacity','0');$('stage').replaceChildren();$('stage').className='';
    q('#icons .shortcut:nth-child(2)').classList.remove('sel');$('ime').replaceChildren();$('noteIme').replaceChildren();
    action=acts[s.type](s,i,XP.starts[i],XP.entries[i]);
