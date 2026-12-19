@@ -1,685 +1,96 @@
-* {
-  box-sizing: border-box;
-}
-html,
-body {
-  background: #000;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-#film,
-.scene-content {
-  position: relative;
-  width: 1600px;
-  height: 1200px;
-  overflow: hidden;
-}
-.scene-content {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  gap: 0;
-}
-#screen {
-  width: 800px;
-  height: 600px;
-  transform-origin: 0 0;
-  transform: scale(2);
-  flex: none;
-}
-#desk {
-  width: 800px;
-  height: 600px;
-  position: relative;
-  background:
-    radial-gradient(
-      ellipse 110% 47% at 12% 105%,
-      #17564f 15%,
-      #267a64 53%,
-      #55ab77 64%,
-      transparent 64.5%
-    ),
-    radial-gradient(ellipse 99% 58% at 96% 106%, #297476 35%, #68b999 71%, transparent 71.5%),
-    radial-gradient(circle at 68% 36%, #fffbd5 0 5%, #fff7c680 5.2%, transparent 13%),
-    linear-gradient(#1557a6, #58ace4 42%, #b1e0ea 62%, #efcf94 74%, #4b959a 75%);
-  transform-origin: 0 0;
-  font:
-    12px/1.2 Tahoma,
-    SimSun,
-    '宋体',
-    serif;
-  color: black;
-  white-space: nowrap;
-  overflow: hidden;
-  font-variant-numeric: tabular-nums;
-}
-img {
-  vertical-align: middle;
-  flex: none;
-}
-strong {
-  font-weight: bold;
-}
-#icons {
-  position: absolute;
-  left: 0;
-  top: 6px;
-  display: flex;
-  flex-flow: column wrap;
-  width: 158px;
-  height: 552px;
-  align-content: flex-start;
-}
-.shortcut {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  width: 77px;
-  height: 75px;
-  gap: 4px;
-  text-align: center;
-  line-height: 14px;
-  color: #fff;
-  text-shadow:
-    0 0 1px #000,
-    0 1px 2px #000,
-    1px 1px 3px #000,
-    0 0 4px #001336;
-}
-.shortcut img {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-}
-.shortcut span {
-  white-space: pre-line;
-  max-width: 78px;
-}
-.shortcut.link:before {
-  content: '';
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  border: 1px solid #777;
-  background: white;
-  width: 9px;
-  height: 9px;
-}
-.shortcut.link:after {
-  content: '';
-  position: absolute;
-  top: 23px;
-  left: 24px;
-  width: 7px;
-  height: 7px;
-  background: #13108b;
-  clip-path: polygon(
-    16% 100%,
-    20% 55%,
-    45% 32%,
-    18% 32%,
-    18% 10%,
-    97% 9%,
-    93% 80%,
-    70% 80%,
-    69% 50%,
-    30% 76%
-  );
-}
-#taskbar,
-#start,
-#tray,
-#quick,
-.task,
-#lang {
-  display: flex;
-  align-items: center;
-}
-#taskbar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 30px;
-  color: white;
-  z-index: 19;
-  background: linear-gradient(
-    #1e54b2,
-    #629bfa 6%,
-    #3778e4 12%,
-    #255ddc 24%,
-    #2159d9 55%,
-    #245edc 75%,
-    #235cd1 87%,
-    #1847ae 96%,
-    #102e87
-  );
-}
-#start {
-  height: 30px;
-  width: 92px;
-  gap: 4px;
-  padding-left: 8px;
-  border-radius: 0 15px 15px 0;
-  box-shadow:
-    inset 0 -3px 4px #124900,
-    inset -3px 0 4px #34681d,
-    inset 0 3px 4px #abdd94,
-    1px 1px 2px #0b3574;
-  background: linear-gradient(#489443, #57af4e 14%, #36812d 42%, #328030 63%, #50b345 89%, #359528);
-  font: bold italic 16px/29px SimSun;
-  letter-spacing: 1px;
-  text-shadow: 1px 1px 2px #102808;
-}
-#start img {
-  width: 23px;
-  filter: drop-shadow(1px 1px 1px #243f16);
-}
-#quick {
-  height: 22px;
-  margin: 1px 7px 0 8px;
-  gap: 6px;
-  padding: 0 5px;
-  border-left: 1px dotted #9cc6f2;
-  border-right: 1px dotted #9cc6f2;
-}
-#quick strong {
-  align-self: flex-start;
-  line-height: 11px;
-}
-.task {
-  width: 145px;
-  height: 24px;
-  margin: 2px 3px 0 0;
-  padding: 0 5px;
-  gap: 4px;
-  border-radius: 3px;
-  box-shadow:
-    inset 0 0 1px 1px #1a49a3,
-    inset 2px 2px 2px #87b1fe,
-    1px 1px 1px #1d4dad;
-  background: linear-gradient(#4b92fc, #2466d9 55%, #3676e9);
-  text-shadow: 1px 1px #17409c;
-}
-.task.active {
-  background: linear-gradient(#123d90, #1549ad 12%, #1a52bb 80%, #1746a5);
-  box-shadow:
-    inset 1px 1px 3px #0a2169,
-    1px 1px 1px #5895f5;
-}
-#tray {
-  margin-left: auto;
-  height: 30px;
-  padding: 1px 6px 0 10px;
-  gap: 4px;
-  box-shadow:
-    inset 1px 1px 1px #57d4ff,
-    inset 1px -2px 2px #0e6cb7;
-  border-left: 1px solid #082c96;
-  border-radius: 5px 0 0 4px;
-  background: linear-gradient(#0b93eb, #37b8f6 11%, #0873c4 26%, #0a70bc 79%, #1298f1 95%, #0474cb);
-  position: relative;
-}
-#tray img,
-.task img {
-  width: 16px;
-  height: 16px;
-}
-#trayMessage {
-  position: absolute;
-  left: 70px;
-  top: 8px;
-}
-.time {
-  margin: 0 2px 0 4px;
-  position: relative;
-  min-width: 37px;
-  line-height: 20px;
-  text-align: center;
-  text-shadow: 0.5px 0.5px #065797;
-  font-size: 12px;
-}
-#zero {
-  position: absolute;
-  inset: 0;
-  background: #0a71c0;
-}
-#lang {
-  height: 22px;
-  position: absolute;
-  right: 146px;
-  top: 5px;
-  gap: 5px;
-}
-#lang strong {
-  font: 11px Arial;
-  padding: 2px;
-  background: #18429d;
-  border-radius: 2px;
-  border: 1px solid #83b6f7;
-}
-#date {
-  position: absolute;
-  right: 9px;
-  bottom: 36px;
-  z-index: 31;
-  background: #ffffe1;
-  border: 1px solid #111;
-  padding: 4px 6px;
-  box-shadow: 2px 2px 2px #0005;
-  font-size: 13px;
-}
-#cursor {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 40;
-  filter: drop-shadow(1px 1px 1px #0007);
-  transform-origin: 0 0;
-}
-#black {
-  position: absolute;
-  inset: 0;
-  background: #000;
-  opacity: 0;
-}
-/* 经典记事本 */
-#notepad {
-  position: absolute;
-  left: 96px;
-  top: 113px;
-  width: 449px;
-  height: 280px;
-  background: #0854e4;
-  border-radius: 7px 7px 2px 2px;
-  padding: 0 3px 3px;
-  box-shadow:
-    inset 0 0 0 1px #003ab5,
-    inset 2px -1px #2072fa,
-    1px 2px 3px #032c6e55;
-  overflow: hidden;
-  z-index: 3;
-}
-.xpTop {
-  margin: 0 -3px;
-  height: 29px;
-  display: flex;
-  align-items: center;
-  padding: 0 5px 0 6px;
-  gap: 4px;
-  position: relative;
-  color: #fff;
-  font-weight: bold;
-  font-size: 13px;
-  text-shadow: 1px 1px 1px #062c7e;
-  background: linear-gradient(
-    #0058d7,
-    #3795ff 7%,
-    #2281f8 13%,
-    #0864f3 27%,
-    #0054e3 43%,
-    #0058ec 66%,
-    #006afe 86%,
-    #0341c7
-  );
-  box-shadow:
-    inset 1px 0 1px #0451b3,
-    inset -1px 0 #003cba;
-}
-.xpControls,
-.imControls,
-.rosterButtons {
-  display: flex;
-  align-items: center;
-  margin-left: auto;
-  gap: 2px;
-}
-.xpControls i {
-  display: block;
-  position: relative;
-  width: 21px;
-  height: 21px;
-  border: 1px solid white;
-  border-radius: 3px;
-  background: radial-gradient(circle at 25% 20%, #9fc7ff, #437fee 34%, #0d46df 75%, #2867eb);
-  box-shadow: inset 0 -1px 2px #10379e;
-}
-.xpControls i:last-child {
-  background: radial-gradient(circle at 23% 13%, #ffb199, #ed733e 30%, #da410d 71%, #bd2a00);
-  box-shadow: inset 0 -1px 1px #9c2e00;
-}
-.xpControls i:before,
-.xpControls i:last-child:after {
-  content: '';
-  position: absolute;
-  background: white;
-}
-.xpControls i:first-child:before {
-  width: 8px;
-  height: 3px;
-  bottom: 3px;
-  left: 3px;
-}
-.xpControls i:nth-child(2):before {
-  background: transparent;
-  inset: 4px;
-  border: 1px solid #fff;
-  border-top: 3px solid #fff;
-}
-.xpControls i:last-child:before,
-.xpControls i:last-child:after {
-  height: 2px;
-  width: 14px;
-  top: 8.5px;
-  left: 2.5px;
-  transform: rotate(45deg);
-}
-.xpControls i:last-child:after {
-  transform: rotate(-45deg);
-}
-.menubar {
-  height: 21px;
-  line-height: 21px;
-  background: #ece9d8;
-  padding-left: 6px;
-}
-.paper {
-  height: 227px;
-  background: #fff;
-  border: 1px inset #c6c6c6;
-  position: relative;
-}
-#noteClip {
-  position: absolute;
-  inset: 0 17px 0 0;
-  overflow: hidden;
-}
-#letter {
-  font:
-    18px/27px SimSun,
-    '宋体',
-    serif;
-  white-space: pre-wrap;
-}
-#pageA,
-#pageB {
-  padding: 17px 10px 0 12px;
-  height: 225px;
-}
-.vscroll {
-  width: 17px;
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  background: linear-gradient(90deg, #f1f0ea, #fdfcf8);
-}
-.vscroll b,
-.vscroll span {
-  width: 16px;
-  height: 16px;
-  border-radius: 3px;
-  background: linear-gradient(135deg, #e5ecfa, #b8cbea 79%, #a0b8dc);
-  border: 1px solid #97afd5;
-  box-shadow: inset 1px 1px 1px white;
-  display: grid;
-  place-items: center;
-  position: relative;
-}
-.vscroll b:after {
-  content: '';
-  width: 7px;
-  height: 5px;
-  background: #526886;
-  clip-path: polygon(50% 0, 100% 65%, 100% 100%, 50% 49%, 0 100%, 0 65%);
-}
-.vscroll b:last-child:after {
-  transform: rotate(180deg);
-}
-.vscroll span {
-  position: absolute;
-  top: 16px;
-  left: 1px;
-  height: 91px;
-  background: linear-gradient(90deg, #d7e2f9, #b5c9f0);
-}
-.vscroll span:after {
-  content: '';
-  width: 7px;
-  height: 9px;
-  background: repeating-linear-gradient(#93a5ca 0 1px, #eef5ff 1px 2px, transparent 2px 3px);
-}
-/* 好友面板 */
-#roster {
-  position: absolute;
-  right: 9px;
-  top: 12px;
-  width: 187px;
-  height: 549px;
-  background: linear-gradient(90deg, #83c5fc, #52a6ea);
-  border-radius: 7px;
-  overflow: hidden;
-  box-shadow:
-    inset 0 0 0 1px #09477e,
-    inset 2px 2px 0 #a6defd,
-    1px 2px 2px #00275140;
-  color: #071e81;
-}
-.rosterTop {
-  height: 69px;
-  position: relative;
-  background: linear-gradient(#76c0fd, #bde6ff 36%, #e2f4ff 45%, #74bdff);
-  box-shadow:
-    inset 1px 0 #27507e,
-    inset -1px 0 #27507e;
-}
-.rosterButtons {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  gap: 1px;
-}
-.miniBio {
-  position: absolute;
-  top: 28px;
-  left: 6px;
-  display: flex;
-  align-items: start;
-}
-.miniBio img:first-child {
-  width: 35px;
-  height: 35px;
-  border: 1px solid white;
-  outline: 1px solid #6098cf;
-}
-#myname {
-  position: absolute;
-  left: 56px;
-  top: 33px;
-  font: bold 12px SimSun;
-}
-.miniMail {
-  position: absolute;
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  left: 55px;
-  top: 49px;
-  font-size: 10px;
-}
-.rosterBody {
-  display: flex;
-  position: absolute;
-  inset: 69px 4px 59px 4px;
-}
-#rail {
-  width: 27px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-#rail i {
-  display: grid;
-  place-items: center;
-  height: 34px;
-  background: linear-gradient(115deg, #bde2ff, #5cb5fe 50%, #3999ef);
-  border: 1px solid #2b85dc;
-  border-right: 0;
-  border-radius: 7px 0 0 7px;
-  box-shadow: inset 1px 1px #dbf5ff;
-}
-#rail i:first-child {
-  background: white;
-}
-#rail img {
-  max-width: 21px;
-  max-height: 24px;
-}
-.friends {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  background: white;
-  gap: 2px;
-  min-width: 0;
-}
-.groupHeader {
-  line-height: 17px;
-  height: 18px;
-  text-align: center;
-  border: 1px solid #225baf;
-  border-radius: 3px;
-  box-shadow: inset 0 0 1px 1px #fff;
-  background: linear-gradient(#fff, #c8e9fe 60%, #aed5ff);
-}
-.friendBody {
-  flex: 1;
-  position: relative;
-  color: #031750;
-  overflow: hidden;
-}
-.mygroup {
-  height: 28px;
-  display: flex;
-  align-items: center;
-  gap: 1px;
-  padding-left: 1px;
-}
-#people {
-  position: absolute;
-  inset: 27px 13px 6px 0;
-  overflow: hidden;
-}
-.buddy {
-  color: black;
-  display: flex;
-  align-items: center;
-  height: 44px;
-  gap: 5px;
-  padding: 2px 1px 2px 4px;
-}
-.buddy img {
-  width: 36px;
-  height: 36px;
-}
-.buddy div {
-  min-width: 0;
-}
-.buddy p {
-  margin: 0;
-  line-height: 16px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.buddy.vip {
-  color: #dc111f;
-}
-.buddy.off {
-  color: #707070;
-}
-.buddy.off img {
-  filter: grayscale(1);
-}
-.slim {
-  width: 13px;
-  background: white;
-}
-.slim b,
-.slim span {
-  border: 0;
-  background: #888;
-  box-shadow: none;
-  width: 10px;
-  border-radius: 4px;
-}
-.slim span {
-  height: 115px;
-}
-.slim b {
-  clip-path: polygon(50% 22%, 100% 75%, 0 75%);
-}
-.slim b:last-child {
-  transform: rotate(180deg);
-}
-.slim b:after,
-.slim span:after {
-  content: none;
-}
-.utilities {
-  position: absolute;
-  left: 2px;
-  right: 2px;
-  bottom: 2px;
-  height: 56px;
-  background: linear-gradient(#bde8ff, #3a94e6 53%, #287bc5);
-}
-#utilities {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  height: 29px;
-  padding: 2px 3px 0;
-}
-.contactMenu {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: white;
-  font: bold 12px SimSun;
-  text-shadow:
-    1px 1px #004078,
-    0 0 2px #002968;
-}
-.contactMenu img:last-child {
-  margin-right: -5px;
-}
-.rosterTop:before {
-  content: '微 语   ·   2006';
-  position: absolute;
-  top: 5px;
-  left: 8px;
-  font:
-    bold 12px Tahoma,
-    SimSun;
-  color: white;
-  text-shadow: 1px 1px 1px #12406f;
-}
-.miniBio img:nth-child(2) {
-  width: 11px;
-}
-#utilities img {
-  width: 17px;
-}
-.contactMenu img:first-child {
-  width: 20px;
-  height: 20px;
-}
+* {box-sizing:border-box}
+html,body{background:#000; margin:0;padding:0;overflow:hidden}
+#film,.scene-content{position:relative;width:1600px;height:1200px;overflow:hidden}
+.scene-content{display:flex;flex-direction:column;width:100%;height:100%;padding:0;gap:0}
+#screen{width:800px;height:600px;transform-origin:0 0;transform:scale(2);flex:none}
+#desk{width:800px;height:600px;position:relative;background:#165dbd var(--image-bliss-bmp) center/cover;transform-origin:0 0;
+ font:12px/1.2 Tahoma,SimSun,"宋体",serif;color:black;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+img{vertical-align:middle;flex:none}strong{font-weight:bold}
+#icons{position:absolute;left:0;top:6px;display:flex;flex-flow:column wrap;width:158px;height:552px;align-content:flex-start}
+.shortcut{position:relative;display:flex;align-items:center;flex-direction:column;width:77px;height:75px;gap:4px;text-align:center;line-height:14px;color:#fff;text-shadow:0 0 1px #000,0 1px 2px #000,1px 1px 3px #000,0 0 4px #001336}
+.shortcut img{width:32px;height:32px;object-fit:contain}
+.shortcut span{white-space:pre-line;max-width:78px}
+.shortcut.link:before{content:"";position:absolute;top:22px;left:22px;border:1px solid #777;background:white;width:9px;height:9px}
+.shortcut.link:after{content:"";position:absolute;top:23px;left:24px;width:7px;height:7px;background:#13108b;clip-path:polygon(16% 100%,20% 55%,45% 32%,18% 32%,18% 10%,97% 9%,93% 80%,70% 80%,69% 50%,30% 76%)}
+#taskbar,#start,#tray,#quick,.task,#lang{display:flex;align-items:center}
+#taskbar{position:absolute;bottom:0;left:0;right:0;height:30px;color:white;z-index:19;
+ background:linear-gradient(#1e54b2,#629bfa 6%,#3778e4 12%,#255ddc 24%,#2159d9 55%,#245edc 75%,#235cd1 87%,#1847ae 96%,#102e87)}
+#start{height:30px;width:92px;gap:4px;padding-left:8px;border-radius:0 15px 15px 0;box-shadow:inset 0 -3px 4px #124900,inset -3px 0 4px #34681d,inset 0 3px 4px #abdd94,1px 1px 2px #0b3574;
+ background:linear-gradient(#489443,#57af4e 14%,#36812d 42%,#328030 63%,#50b345 89%,#359528);font:bold italic 16px/29px SimSun;letter-spacing:1px;text-shadow:1px 1px 2px #102808}
+#start img{width:23px;filter:drop-shadow(1px 1px 1px #243f16)}
+#quick{height:22px;margin:1px 7px 0 8px;gap:6px;padding:0 5px;border-left:1px dotted #9cc6f2;border-right:1px dotted #9cc6f2}
+#quick strong{align-self:flex-start;line-height:11px}
+.task{width:145px;height:24px;margin:2px 3px 0 0;padding:0 5px;gap:4px;border-radius:3px;box-shadow:inset 0 0 1px 1px #1a49a3,inset 2px 2px 2px #87b1fe,1px 1px 1px #1d4dad;background:linear-gradient(#4b92fc,#2466d9 55%,#3676e9);text-shadow:1px 1px #17409c}
+.task.active{background:linear-gradient(#123d90,#1549ad 12%,#1a52bb 80%,#1746a5);box-shadow:inset 1px 1px 3px #0a2169,1px 1px 1px #5895f5}
+#tray{margin-left:auto;height:30px;padding:1px 6px 0 10px;gap:4px;box-shadow:inset 1px 1px 1px #57d4ff,inset 1px -2px 2px #0e6cb7;border-left:1px solid #082c96;border-radius:5px 0 0 4px;background:linear-gradient(#0b93eb,#37b8f6 11%,#0873c4 26%,#0a70bc 79%,#1298f1 95%,#0474cb);position:relative}
+#tray img,.task img{width:16px;height:16px}
+#trayMessage{position:absolute;left:70px;top:8px}
+.time{margin:0 2px 0 4px;position:relative;min-width:37px;line-height:20px;text-align:center;text-shadow:.5px .5px #065797;font-size:12px}
+#zero{position:absolute;inset:0;background:#0a71c0}
+#lang{height:22px;position:absolute;right:146px;top:5px;gap:5px}
+#lang strong{font:11px Arial;padding:2px;background:#18429d;border-radius:2px;border:1px solid #83b6f7}
+#date{position:absolute;right:9px;bottom:36px;z-index:31;background:#ffffe1;border:1px solid #111;padding:4px 6px;box-shadow:2px 2px 2px #0005;font-size:13px}
+#cursor{position:absolute;left:0;top:0;z-index:40;filter:drop-shadow(1px 1px 1px #0007);transform-origin:0 0}
+#black{position:absolute;inset:0;background:#000;opacity:0}
+/* XP 记事本 */
+#notepad{position:absolute;left:96px;top:113px;width:449px;height:280px;background:#0854e4;border-radius:7px 7px 2px 2px;padding:0 3px 3px;box-shadow:inset 0 0 0 1px #003ab5,inset 2px -1px #2072fa,1px 2px 3px #032c6e55;overflow:hidden;z-index:3}
+.xpTop{margin:0 -3px;height:29px;display:flex;align-items:center;padding:0 5px 0 6px;gap:4px;position:relative;color:#fff;font-weight:bold;font-size:13px;text-shadow:1px 1px 1px #062c7e;
+ background:linear-gradient(#0058d7,#3795ff 7%,#2281f8 13%,#0864f3 27%,#0054e3 43%,#0058ec 66%,#006afe 86%,#0341c7);box-shadow:inset 1px 0 1px #0451b3,inset -1px 0 #003cba}
+.xpControls,.imControls,.rosterButtons{display:flex;align-items:center;margin-left:auto;gap:2px}
+.xpControls i{display:block;position:relative;width:21px;height:21px;border:1px solid white;border-radius:3px;background:radial-gradient(circle at 25% 20%,#9fc7ff,#437fee 34%,#0d46df 75%,#2867eb);box-shadow:inset 0 -1px 2px #10379e}
+.xpControls i:last-child{background:radial-gradient(circle at 23% 13%,#ffb199,#ed733e 30%,#da410d 71%,#bd2a00);box-shadow:inset 0 -1px 1px #9c2e00}
+.xpControls i:before,.xpControls i:last-child:after{content:"";position:absolute;background:white}
+.xpControls i:first-child:before{width:8px;height:3px;bottom:3px;left:3px}
+.xpControls i:nth-child(2):before{background:transparent;inset:4px;border:1px solid #fff;border-top:3px solid #fff}
+.xpControls i:last-child:before,.xpControls i:last-child:after{height:2px;width:14px;top:8.5px;left:2.5px;transform:rotate(45deg)}
+.xpControls i:last-child:after{transform:rotate(-45deg)}
+.menubar{height:21px;line-height:21px;background:#ece9d8;padding-left:6px}
+.paper{height:227px;background:#fff;border:1px inset #c6c6c6;position:relative}
+#noteClip{position:absolute;inset:0 17px 0 0;overflow:hidden}
+#letter{font:18px/27px SimSun,"宋体",serif;white-space:pre-wrap}
+#pageA,#pageB{padding:17px 10px 0 12px;height:225px}
+.vscroll{width:17px;position:absolute;top:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#f1f0ea,#fdfcf8)}
+.vscroll b,.vscroll span{width:16px;height:16px;border-radius:3px;background:linear-gradient(135deg,#e5ecfa,#b8cbea 79%,#a0b8dc);border:1px solid #97afd5;box-shadow:inset 1px 1px 1px white;display:grid;place-items:center;position:relative}
+.vscroll b:after{content:"";width:7px;height:5px;background:#526886;clip-path:polygon(50% 0,100% 65%,100% 100%,50% 49%,0 100%,0 65%)}
+.vscroll b:last-child:after{transform:rotate(180deg)}
+.vscroll span{position:absolute;top:16px;left:1px;height:91px;background:linear-gradient(90deg,#d7e2f9,#b5c9f0)}
+.vscroll span:after{content:"";width:7px;height:9px;background:repeating-linear-gradient(#93a5ca 0 1px,#eef5ff 1px 2px,transparent 2px 3px)}
+/* QQ 好友面板 */
+#roster{position:absolute;right:9px;top:12px;width:187px;height:549px;background:linear-gradient(90deg,#83c5fc,#52a6ea);border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1px #09477e,inset 2px 2px 0 #a6defd,1px 2px 2px #00275140;color:#071e81}
+.rosterTop{height:69px;position:relative;background:var(--image-qq-BackgroundTitleLeft-png) left top no-repeat,var(--image-qq-BackgroundTitleRight-png) right top no-repeat,var(--image-qq-BackgroundTitleCenter-png) top repeat-x,linear-gradient(#76c0fd,#bde6ff 36%,#e2f4ff 45%,#74bdff);box-shadow:inset 1px 0 #27507e,inset -1px 0 #27507e}
+.rosterButtons{position:absolute;top:5px;right:5px;gap:1px}
+.miniBio{position:absolute;top:28px;left:6px;display:flex;align-items:start}
+.miniBio img:first-child{width:35px;height:35px;border:1px solid white;outline:1px solid #6098cf}
+#myname{position:absolute;left:56px;top:33px;font:bold 12px SimSun}
+.miniMail{position:absolute;display:flex;gap:4px;align-items:center;left:55px;top:49px;font-size:10px}
+.rosterBody{display:flex;position:absolute;inset:69px 4px 59px 4px}
+#rail{width:27px;flex-shrink:0;display:flex;flex-direction:column;gap:1px}
+#rail i{display:grid;place-items:center;height:34px;background:linear-gradient(115deg,#bde2ff,#5cb5fe 50%,#3999ef);border:1px solid #2b85dc;border-right:0;border-radius:7px 0 0 7px;box-shadow:inset 1px 1px #dbf5ff}
+#rail i:first-child{background:white}
+#rail img{max-width:21px;max-height:24px}
+.friends{display:flex;flex-direction:column;flex:1;background:white;gap:2px;min-width:0}
+.groupHeader{line-height:17px;height:18px;text-align:center;border:1px solid #225baf;border-radius:3px;box-shadow:inset 0 0 1px 1px #fff;background:linear-gradient(#fff,#c8e9fe 60%,#aed5ff)}
+.friendBody{flex:1;position:relative;color:#031750;overflow:hidden}
+.mygroup{height:28px;display:flex;align-items:center;gap:1px;padding-left:1px}
+#people{position:absolute;inset:27px 13px 6px 0;overflow:hidden}
+.buddy{color:black;display:flex;align-items:center;height:44px;gap:5px;padding:2px 1px 2px 4px}
+.buddy img{width:36px;height:36px}
+.buddy div{min-width:0}
+.buddy p{margin:0;line-height:16px;overflow:hidden;text-overflow:ellipsis}
+.buddy.vip{color:#dc111f}
+.buddy.off{color:#707070}
+.buddy.off img{filter:grayscale(1)}
+.slim{width:13px;background:white}
+.slim b,.slim span{border:0;background:#888;box-shadow:none;width:10px;border-radius:4px}
+.slim span{height:115px}
+.slim b{clip-path:polygon(50% 22%,100% 75%,0 75%)}
+.slim b:last-child{transform:rotate(180deg)}
+.slim b:after,.slim span:after{content:none}
+.utilities{position:absolute;left:2px;right:2px;bottom:2px;height:56px;background:var(--image-qq-ToolBarBackgroundC-png) repeat-x bottom}
+#utilities{display:flex;align-items:center;justify-content:space-around;height:29px;padding:2px 3px 0}
+.qqMenu{display:flex;align-items:center;gap:9px;color:white;font:bold 12px SimSun;text-shadow:1px 1px #004078,0 0 2px #002968}
+.qqMenu img:last-child{margin-right:-5px}
+
+
+
+

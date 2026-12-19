@@ -1,790 +1,126 @@
-/* Compact player, equalizer, playlist and lyrics. */
-#music {
-  position: absolute;
-  left: 176px;
-  top: 33px;
-  width: 327px;
-  height: 486px;
-  z-index: 7;
-  filter: drop-shadow(1px 2px 2px #06224458);
-  color: white;
-  font:
-    12px/1.2 Tahoma,
-    SimSun;
-}
-.ttPanel {
-  width: 327px;
-  position: relative;
-  background-repeat: no-repeat;
-}
-#deck {
-  height: 141px;
-  background: linear-gradient(#cdf4ff 0%, #75b8da 16px, #19304a 23px, #354e6a 74%, #618bb3);
-}
-#equalizer {
-  height: 99px;
-  background: linear-gradient(#cdf4ff 0%, #75b8da 16px, #19304a 23px, #354e6a 74%, #618bb3);
-}
-#songs {
-  height: 124px;
-  background: linear-gradient(#cdf4ff 0%, #75b8da 16px, #19304a 23px, #354e6a 74%, #618bb3);
-}
-#words {
-  height: 122px;
-  background: linear-gradient(#cdf4ff 0%, #75b8da 16px, #19304a 23px, #354e6a 74%, #618bb3);
-  font: 14px/22px SimSun;
-  text-align: center;
-}
-#words span {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  top: 35px;
-  color: #d4eafb;
-}
-#words #lrcArtist {
-  top: 58px;
-}
-#words #lrcInfo {
-  top: 81px;
-  color: #fff;
-}
-#music img,
-#music .sprite,
-#song,
-#format,
-#stereo,
-#frequencies,
-#counter,
-#posKnob,
-#listing {
-  position: absolute;
-}
-#ttLogo {
-  left: 7px;
-  top: 5px;
-  width: 16px;
-  height: 16px;
-}
-#song {
-  left: 17px;
-  top: 32px;
-  width: 169px;
-  font:
-    13px/17px Tahoma,
-    SimSun;
-  color: #fff;
-  text-shadow: 1px 1px #254966;
-}
-#format,
-#stereo {
-  top: 36px;
-  right: 49px;
-  text-align: right;
-  color: #e1f6ff;
-  font: 11px/17px Tahoma;
-  text-shadow: 1px 1px 1px #294057;
-}
-#stereo {
-  top: 61px;
-  font-size: 12px;
-}
-#frequencies {
-  top: 55px;
-  left: 17px;
-}
-#counter {
-  top: 92px;
-  left: 173px;
-  width: 38px;
-  font:
-    bold 11px/14px Consolas,
-    monospace;
-  color: #d4f9ff;
-  text-align: center;
-}
-#counter > span {
-  position: absolute;
-  inset: 0;
-}
-#posKnob {
-  top: 94px;
-  left: 16px;
-  width: 11px;
-  height: 11px;
-  background: #aeedff;
-  border: 1px solid #3e8abe;
-  border-radius: 50% no-repeat;
-}
-#ttToolbar {
-  position: absolute;
-  top: 26px;
-  left: 23px;
-}
-#listing {
-  top: 48px;
-  left: 11px;
-  right: 11px;
-  color: #e3f6ff;
-}
-#listing div {
-  height: 21px;
-  line-height: 21px;
-  padding: 0 6px;
-  display: flex;
-  gap: 4px;
-  background: #405b76;
-}
-#listing div:nth-child(odd) {
-  background-color: #486481;
-}
-#listing div:first-child {
-  color: #fff;
-  background: #2e577e;
-  box-shadow: inset 0 0 0 1px #86a8c4;
-}
-#listing div span:last-child {
-  margin-left: auto;
-}
-#music .sprite {
-  display: block;
-  background-repeat: no-repeat;
-}
-#music .hot {
-  background-position: 33.333% 0;
-}
-#music .pressed {
-  background-position: 66.667% 0;
-}
-#music .enabled {
-  background-position: 100% 0;
-}
+/* Pixel coordinates follow the three TT Experience windows and their button sheets. */
+#music{position:absolute;left:176px;top:33px;width:327px;height:486px;z-index:7;filter:drop-shadow(1px 2px 2px #06224458);color:white;font:12px/1.2 Tahoma,SimSun}
+.ttPanel{width:327px;position:relative;background-repeat:no-repeat}
+#deck{height:141px;background-image:var(--image-tt-player_skin-png)}
+#equalizer{height:99px;background-image:var(--image-tt-eq_skin-png)}
+#songs{height:124px;background-image:var(--image-tt-playlist_skin-png)}
+#words{height:122px;background-image:var(--image-tt-lyric_skin-png);font:14px/22px SimSun;text-align:center}
+#words span{position:absolute;left:12px;right:12px;top:35px;color:#d4eafb}
+#words #lrcArtist{top:58px}
+#words #lrcInfo{top:81px;color:#fff}
+#music img,#music .sprite,#song,#format,#stereo,#frequencies,#counter,#posKnob,#listing{position:absolute}
+#ttLogo{left:7px;top:5px;width:16px;height:16px}
+#song{left:17px;top:32px;width:169px;font:13px/17px Tahoma,SimSun;color:#fff;text-shadow:1px 1px #254966}
+#format,#stereo{top:36px;right:49px;text-align:right;color:#e1f6ff;font:11px/17px Tahoma;text-shadow:1px 1px 1px #294057}
+#stereo{top:61px;font-size:12px}
+#frequencies{top:55px;left:17px}
+#counter{top:92px;left:173px;width:38px;font:bold 11px/14px Consolas,monospace;color:#d4f9ff;text-align:center}
+#counter>span{position:absolute;inset:0}
+#posKnob{top:94px;left:16px;width:11px;height:11px;background:var(--image-tt-progress_thumb-bmp) no-repeat}
+#ttToolbar{top:26px;left:23px}
+#listing{top:48px;left:11px;right:11px;color:#e3f6ff}
+#listing div{height:21px;line-height:21px;padding:0 6px;display:flex;gap:4px;background:#405b76}
+#listing div:nth-child(odd){background-color:#486481}
+#listing div:first-child{color:#fff;background:#2e577e;box-shadow:inset 0 0 0 1px #86a8c4}
+#listing div span:last-child{margin-left:auto}
+#music .sprite{display:block;background-repeat:no-repeat}
+#music .hot{background-position:33.333% 0}
+#music .pressed{background-position:66.667% 0}
+#music .enabled{background-position:100% 0}
 /* Notepad has word wrap disabled for the status bar. */
-#notepad {
-  height: 304px;
-}
-#notepad .menubar {
-  padding: 0;
-  display: flex;
-  align-items: center;
-}
-.menubar span {
-  padding: 0 6px;
-  height: 19px;
-  line-height: 19px;
-}
-#fileBtn.sel,
-#fileMenu .sel {
-  background: #316ac5;
-  color: white;
-}
-#fileMenu {
-  position: absolute;
-  left: 3px;
-  top: 49px;
-  width: 173px;
-  background: #fff;
-  border: 1px solid #777;
-  padding: 2px;
-  z-index: 5;
-  box-shadow: 3px 3px 3px #0004;
-}
-#fileMenu div {
-  height: 20px;
-  padding: 0 14px 0 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-#fileMenu hr {
-  margin: 3px 1px;
-  border: 0;
-  border-top: 1px solid #aca899;
-}
-#noteStatus {
-  display: flex;
-  height: 22px;
-  align-items: center;
-  gap: 3px;
-  background: #ece9d8;
-  color: #212121;
-  font:
-    12px Tahoma,
-    SimSun;
-  padding: 2px 3px;
-}
-#noteStatus > span {
-  flex: 1;
-}
-#noteStatus > * {
-  height: 18px;
-  border: 1px solid;
-  border-color: #bbb8ac white white #bbb8ac;
-}
-#coords {
-  width: 127px;
-  padding-left: 7px;
-  position: relative;
-  line-height: 16px;
-}
-#coords div {
-  position: absolute;
-}
-#coords:after,
-.ieBottom:after {
-  position: absolute;
-  bottom: 1px;
-  right: 1px;
-  content: '';
-  width: 13px;
-  height: 13px;
-  background: repeating-linear-gradient(-45deg, #8e8a7f 0 1px, #fff 1px 2px, transparent 2px 4px);
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
-}
-#letter {
-  font:
-    18px/25px SimSun,
-    serif;
-}
-#pageA,
-#pageB {
-  padding: 4px 2px 0 3px;
-}
-#pageA {
-  position: relative;
-}
-#entry {
-  position: absolute;
-  left: 3px;
-  top: 129px;
-  font: 18px/25px SimSun;
-}
-#entry span {
-  position: absolute;
-  top: 0;
-  left: 0;
-  white-space: nowrap;
-}
-#noteCaret {
-  height: 21px;
-  width: 1px;
-  position: absolute;
-  top: 132px;
-  left: 3px;
-  background: #000;
-}
-#noteIme {
-  position: absolute;
-  top: 208px;
-  left: 7px;
-  font: 13px/18px SimSun;
-  color: #081ea5;
-  z-index: 4;
-}
-#reveal {
-  position: relative;
-}
-#highlight {
-  position: absolute;
-  top: 0;
-  left: 0;
-  line-height: 21px;
-  color: white;
-  background: #316ac5;
-  overflow: hidden;
-  white-space: nowrap;
-}
-#highlight mark {
-  background: transparent;
-  color: white;
-}
-#cursor svg {
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-#cursor #finger {
-  left: -7px;
-  top: -2px;
-}
-#cursor #ibeam {
-  left: -5px;
-  top: -9px;
-}
-#cursor.beam {
-  filter: none;
-}
-#trayMessage {
-  left: 90px;
-}
-#lang {
-  right: 163px;
-}
-#im .msg .webLink {
-  font: 16px/24px Tahoma;
-  color: #0000c0;
-  text-decoration: underline;
-}
-.task {
-  width: 117px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 11px;
-}
-.task span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#ieTask {
-  width: 116px;
-}
-#ie {
-  position: absolute;
-  top: 26px;
-  left: 40px;
-  width: 705px;
-  height: 518px;
-  z-index: 12;
-  background: #ece9d8;
-  border-radius: 7px 7px 2px 2px;
-  padding: 0 3px 3px;
-  overflow: hidden;
-  box-shadow:
-    inset 0 0 0 1px #0031aa,
-    inset 2px -2px #1363fa,
-    inset -3px -3px #0656e8,
-    1px 2px 3px #14336366;
-}
-.ieTools,
-.ieMenu,
-.address,
-.ieBottom,
-.url {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.ieTools,
-.ieMenu,
-.address {
-  box-shadow:
-    inset 0 1px #fff,
-    inset 0 -1px #d4d0c8;
-  padding: 0 4px;
-}
-.ieTools b,
-.ieMenu b,
-.address b {
-  width: 3px;
-  height: 70%;
-  background: #d1cfc7;
-  border: 1px outset #ece9d8;
-}
-.ieMenu {
-  height: 22px;
-  padding-right: 0;
-}
-.ieMenu img {
-  margin-left: auto;
-  width: 37px;
-  height: 21px;
-}
-.ieTools {
-  height: 38px;
-  gap: 8px;
-}
-.ieTools img {
-  height: 23px;
-  width: 23px;
-  object-fit: contain;
-}
-.ieTools img:first-of-type,
-.ieTools img:nth-of-type(2) {
-  filter: grayscale(1);
-  opacity: 0.56;
-}
-.ieTools i,
-.address i {
-  width: 2px;
-  background: #cecbbc;
-  border-right: 1px solid white;
-  height: 70%;
-}
-.address {
-  height: 25px;
-  color: #363636;
-}
-.address img,
-.ieBottom img {
-  width: 16px;
-  height: 16px;
-}
-.url {
-  background: white;
-  flex: 1;
-  border: 1px solid #7f9db9;
-  padding: 0 1px;
-  line-height: 19px;
-  font: 13px Tahoma;
-  color: #111;
-  height: 21px;
-}
-.url img:last-child {
-  margin-left: auto;
-}
-.ieBody {
-  height: 378px;
-  position: relative;
-  background: white;
-  border: 2px inset #e2e0db;
-  overflow: hidden;
-}
-#waiting {
-  position: absolute;
-  inset: 0;
-  background: white;
-}
-.ieBottom {
-  height: 23px;
-  padding: 0 5px;
-  position: relative;
-}
-.ieBottom div {
-  position: absolute;
-  left: 25px;
-}
-.ieBottom #meter {
-  height: 16px;
-  width: 105px;
-  position: absolute;
-  left: 367px;
-  border: 1px inset #fff;
-}
-#meter i {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: left;
-  background: repeating-linear-gradient(90deg, #2eae1a 0 6px, #eee 6px 8px);
-}
-.ieBottom img:last-child {
-  margin-left: auto;
-}
-.ieBottom:after {
-  right: 1px;
-}
-.ieBottom {
-  padding-right: 49px;
-}
-#webThumb {
-  height: 191px;
-}
-#site {
-  width: calc(100% - 17px);
-  padding: 6px 8px;
-  color: #16416c;
-  font:
-    12px/18px SimSun,
-    Tahoma;
-  white-space: normal;
-}
-.mast {
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 13px;
-  background:
-    radial-gradient(ellipse at 15% -30%, #fff 8%, transparent 65%),
-    linear-gradient(154deg, #d2e9fb, #eaf6fc 45%, #bfdcee 50%, #f7fcff 80%);
-}
-.forumName {
-  font:
-    bold italic 27px KaiTi,
-    SimSun;
-  letter-spacing: 3px;
-  color: #0c588f;
-  text-shadow: 1px 1px white;
-}
-.forumName small {
-  display: block;
-  font:
-    10px/14px Tahoma,
-    SimSun;
-  color: #30628a;
-  letter-spacing: 1px;
-}
-.mastTools {
-  text-align: right;
-  line-height: 24px;
-}
-.nav {
-  height: 25px;
-  color: #fff;
-  font-weight: bold;
-  padding-left: 17px;
-  line-height: 25px;
-  background: linear-gradient(#639bc5, #205987 20%, #154a78 87%, #76a4ce);
-}
-.crumb {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  height: 35px;
-  color: #154777;
-}
-.crumb img {
-  height: 18px;
-}
-.crumb span {
-  color: #0d4879;
-  background: linear-gradient(white, #d4e8f5);
-  border: 1px solid #88a7c2;
-  padding: 1px 7px;
-}
-.crumb span:first-of-type {
-  margin-left: auto;
-}
-#topic {
-  font: bold 15px/29px SimSun;
-  color: #133965;
-  border: 1px solid #679abc;
-  background: linear-gradient(#f2f8fb, #adcee7);
-  padding-left: 9px;
-}
-#topic small {
-  float: right;
-  padding-right: 7px;
-  font: 12px/29px SimSun;
-}
-#thread {
-  border: 1px solid #79a1c6;
-  border-top: none;
-}
-.post {
-  display: flex;
-  min-height: 187px;
-  border-bottom: 3px double #aac6dd;
-}
-.author {
-  border-right: 1px solid #b0c7dc;
-  width: 116px;
-  flex: none;
-  background: #edf5fb;
-  padding: 5px 9px 4px;
-}
-.author img {
-  display: block;
-  width: 49px;
-  height: 49px;
-  padding: 2px;
-  border: 1px solid #9eb3c7;
-  background: white;
-  margin: 6px 0;
-}
-.author strong {
-  font: bold 13px/22px SimSun;
-  color: #064578;
-}
-.author em {
-  display: block;
-  color: #aa6312;
-  font-style: normal;
-}
-.postBody {
-  flex: 1;
-  position: relative;
-  padding: 2px 10px 30px;
-  color: #161616;
-  min-width: 0;
-}
-.postBody header {
-  border-bottom: 1px dashed #a9bfce;
-  color: #355777;
-  line-height: 23px;
-}
-.postBody header b {
-  float: right;
-}
-.postBody p {
-  font: 17px/27px SimSun;
-  margin: 10px 0;
-}
-.postBody footer {
-  position: absolute;
-  bottom: 4px;
-  left: 10px;
-  right: 10px;
-  font: 12px/20px SimSun;
-  color: #335b80;
-  border-top: 1px dashed #b5c8d9;
-}
-.return,
-.foot {
-  font:
-    12px/25px Tahoma,
-    SimSun;
-  text-align: right;
-}
-.foot {
-  text-align: center;
-}
+#notepad{height:304px}
+#notepad .menubar{padding:0;display:flex;align-items:center}
+.menubar span{padding:0 6px;height:19px;line-height:19px}
+#fileBtn.sel,#fileMenu .sel{background:#316ac5;color:white}
+#fileMenu{position:absolute;left:3px;top:49px;width:173px;background:#fff;border:1px solid #777;padding:2px;z-index:5;box-shadow:3px 3px 3px #0004}
+#fileMenu div{height:20px;padding:0 14px 0 18px;display:flex;align-items:center;justify-content:space-between}
+#fileMenu hr{margin:3px 1px;border:0;border-top:1px solid #aca899}
+#noteStatus{display:flex;height:22px;align-items:center;gap:3px;background:#ece9d8;color:#212121;font:12px Tahoma,SimSun;padding:2px 3px}
+#noteStatus>span{flex:1}
+#noteStatus>*{height:18px;border:1px solid;border-color:#bbb8ac white white #bbb8ac}
+#coords{width:127px;padding-left:7px;position:relative;line-height:16px}
+#coords div{position:absolute}
+#coords:after,.ieBottom:after{position:absolute;bottom:1px;right:1px;content:"";width:13px;height:13px;background:repeating-linear-gradient(-45deg,#8e8a7f 0 1px,#fff 1px 2px,transparent 2px 4px);clip-path:polygon(100% 0,100% 100%,0 100%)}
+#letter{font:18px/25px SimSun,serif}
+#pageA,#pageB{padding:4px 2px 0 3px}
+#pageA{position:relative}
+#entry{position:absolute;left:3px;top:129px;font:18px/25px SimSun}
+#entry span{position:absolute;top:0;left:0;white-space:nowrap}
+#noteCaret{height:21px;width:1px;position:absolute;top:132px;left:3px;background:#000}
+#noteIme{position:absolute;top:208px;left:7px;font:13px/18px SimSun;color:#081ea5;z-index:4}
+#reveal{position:relative}
+#highlight{position:absolute;top:0;left:0;line-height:21px;color:white;background:#316ac5;overflow:hidden;white-space:nowrap}
+#highlight mark{background:transparent;color:white}
+#cursor svg{position:absolute;left:0;top:0}
+#cursor #finger{left:-7px;top:-2px}
+#cursor #ibeam{left:-5px;top:-9px}
+#cursor.beam{filter:none}
+#trayMessage{left:90px}
+#lang{right:163px}
+#im .msg .webLink{font:16px/24px Tahoma;color:#0000c0;text-decoration:underline}
+.task{width:117px;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.task span{overflow:hidden;text-overflow:ellipsis}
+#ieTask{width:116px}
+#ie{position:absolute;top:26px;left:40px;width:705px;height:518px;z-index:12;background:#ece9d8;border-radius:7px 7px 2px 2px;padding:0 3px 3px;overflow:hidden;box-shadow:inset 0 0 0 1px #0031aa,inset 2px -2px #1363fa,inset -3px -3px #0656e8,1px 2px 3px #14336366}
+.ieTools,.ieMenu,.address,.ieBottom,.url{display:flex;align-items:center;gap:5px}
+.ieTools,.ieMenu,.address{box-shadow:inset 0 1px #fff,inset 0 -1px #d4d0c8;padding:0 4px}
+.ieTools b,.ieMenu b,.address b{width:3px;height:70%;background:#d1cfc7;border:1px outset #ece9d8}
+.ieMenu{height:22px;padding-right:0}
+.ieMenu img{margin-left:auto;width:37px;height:21px}
+.ieTools{height:38px;gap:8px}
+.ieTools img{height:23px;width:23px;object-fit:contain}
+.ieTools img:first-of-type,.ieTools img:nth-of-type(2){filter:grayscale(1);opacity:.56}
+.ieTools i,.address i{width:2px;background:#cecbbc;border-right:1px solid white;height:70%}
+.address{height:25px;color:#363636}
+.address img,.ieBottom img{width:16px;height:16px}
+.url{background:white;flex:1;border:1px solid #7f9db9;padding:0 1px;line-height:19px;font:13px Tahoma;color:#111;height:21px}
+.url img:last-child{margin-left:auto}
+.ieBody{height:378px;position:relative;background:white;border:2px inset #e2e0db;overflow:hidden}
+#waiting{position:absolute;inset:0;background:white}
+.ieBottom{height:23px;padding:0 5px;position:relative}
+.ieBottom div{position:absolute;left:25px}
+.ieBottom #meter{height:16px;width:105px;position:absolute;left:367px;border:1px inset #fff}
+#meter i{display:block;width:100%;height:100%;transform-origin:left;background:repeating-linear-gradient(90deg,#2eae1a 0 6px,#eee 6px 8px)}
+.ieBottom img:last-child{margin-left:auto}
+.ieBottom:after{right:1px}
+.ieBottom{padding-right:49px}
+#webThumb{height:191px}
+#site{width:calc(100% - 17px);padding:6px 8px;color:#16416c;font:12px/18px SimSun,Tahoma;white-space:normal}
+.mast{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;background:radial-gradient(ellipse at 15% -30%,#fff 8%,transparent 65%),linear-gradient(154deg,#d2e9fb,#eaf6fc 45%,#bfdcee 50%,#f7fcff 80%)}
+.forumName{font:bold italic 27px KaiTi,SimSun;letter-spacing:3px;color:#0c588f;text-shadow:1px 1px white}
+.forumName small{display:block;font:10px/14px Tahoma,SimSun;color:#30628a;letter-spacing:1px}
+.mastTools{text-align:right;line-height:24px}
+.nav{height:25px;color:#fff;font-weight:bold;padding-left:17px;line-height:25px;background:linear-gradient(#639bc5,#205987 20%,#154a78 87%,#76a4ce)}
+.crumb{display:flex;align-items:center;gap:5px;height:35px;color:#154777}
+.crumb img{height:18px}.crumb span{color:#0d4879;background:linear-gradient(white,#d4e8f5);border:1px solid #88a7c2;padding:1px 7px}
+.crumb span:first-of-type{margin-left:auto}
+#topic{font:bold 15px/29px SimSun;color:#133965;border:1px solid #679abc;background:linear-gradient(#f2f8fb,#adcee7);padding-left:9px}
+#topic small{float:right;padding-right:7px;font:12px/29px SimSun}
+#thread{border:1px solid #79a1c6;border-top:none}
+.post{display:flex;min-height:187px;border-bottom:3px double #aac6dd}
+.author{border-right:1px solid #b0c7dc;width:116px;flex:none;background:#edf5fb;padding:5px 9px 4px}
+.author img{display:block;width:49px;height:49px;padding:2px;border:1px solid #9eb3c7;background:white;margin:6px 0}
+.author strong{font:bold 13px/22px SimSun;color:#064578}
+.author em{display:block;color:#aa6312;font-style:normal}
+.postBody{flex:1;position:relative;padding:2px 10px 30px;color:#161616;min-width:0}
+.postBody header{border-bottom:1px dashed #a9bfce;color:#355777;line-height:23px}
+.postBody header b{float:right}
+.postBody p{font:17px/27px SimSun;margin:10px 0}
+.postBody footer{position:absolute;bottom:4px;left:10px;right:10px;font:12px/20px SimSun;color:#335b80;border-top:1px dashed #b5c8d9}
+.return,.foot{font:12px/25px Tahoma,SimSun;text-align:right}
+.foot{text-align:center}
 /* Horizontal track stays disabled because even the longest line fits. */
-#notepad {
-  height: 321px;
-}
-#hbar {
-  height: 17px;
-  position: relative;
-  background: linear-gradient(#f1f0eb, #fcfcfa);
-  border-top: 1px solid #e4e2d9;
-  margin-right: 17px;
-}
-#hbar b {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  top: 0;
-  left: 0;
-  height: 16px;
-  width: 16px;
-  background: #edece8;
-  border: 1px solid #cbc9c2;
-  box-shadow: inset 1px 1px #fff;
-  border-radius: 3px;
-  color: #a29f97;
-}
-#hbar b:before {
-  content: '';
-  width: 5px;
-  height: 7px;
-  background: #a9a69d;
-  clip-path: polygon(0 50%, 65% 0, 100% 0, 49% 50%, 100% 100%, 65% 100%);
-}
-#hbar b:last-child {
-  left: auto;
-  right: 0;
-  transform: scaleX(-1);
-}
-#ibeam,
-#finger {
-  opacity: 0;
-}
-#music #ttplay.hot,
-#music #ttminimize.hot {
-  background-position: 33.333% 0;
-}
-#fileMenu {
-  font-family: SimSun, serif;
-}
-#ieTask {
-  font-size: 11px;
-}
-#music #counter {
-  font-style: normal;
-}
-#im .msg .webLink {
-  cursor: pointer;
-}
-#hbar:after {
-  content: '';
-  position: absolute;
-  top: -1px;
-  right: -17px;
-  width: 17px;
-  height: 17px;
-  background: #ece9d8;
-}
-#noteIme .candidates {
-  min-width: 162px;
-}
-#ime .candidates {
-  min-width: 159px;
-}
-.ttPanel {
-  border: 1px solid #112f63;
-  border-radius: 5px;
-  box-shadow: inset 0 0 0 2px #94c8de;
-}
-.ttPanel:before {
-  position: absolute;
-  left: 27px;
-  top: 3px;
-  color: #1a3853;
-  text-shadow: 1px 1px #e7ffff;
-  font-weight: bold;
-}
-.ttPanel:after {
-  content: '−   ×';
-  position: absolute;
-  right: 10px;
-  top: 1px;
-  color: #143860;
-  font: bold 15px Tahoma;
-}
-#deck:before {
-  content: '蓝调随听';
-}
-#equalizer:before {
-  content: '图形均衡器';
-}
-#songs:before {
-  content: '播放列表';
-}
-#words:before {
-  content: '歌词窗口';
-  line-height: 14px;
-}
-#ttToolbar {
-  left: 16px;
-  font: 11px/18px SimSun;
-}
-#deck .transport {
-  position: absolute;
-  display: flex;
-  bottom: 4px;
-  left: 10px;
-  right: 10px;
-  font: bold 13px/19px Tahoma;
-  color: #263d55;
-  text-align: center;
-}
-#deck .transport span {
-  width: 20%;
-  background: linear-gradient(#e5f9ff, #87aecb);
-  box-shadow: inset 0 0 0 1px #bed3e2;
-  border: 1px solid #315e8b;
-  border-radius: 3px;
-}
-#equalizer .sliders {
-  display: flex;
-  justify-content: space-around;
-  position: absolute;
-  top: 32px;
-  bottom: 8px;
-  left: 16px;
-  right: 16px;
-}
-.sliders i {
-  position: relative;
-  width: 6px;
-  background: #172c45;
-  border: 1px solid #567b9a;
-}
-.sliders i:after {
-  content: '';
-  position: absolute;
-  width: 14px;
-  height: 8px;
-  top: var(--offset);
-  left: -5px;
-  background: linear-gradient(#e2fcff, #6e9bc4);
-  border: 1px solid #2a7596;
-}
-#posKnob {
-  box-shadow: 0 0 3px #091623;
-}
-#song {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+#notepad{height:321px}
+#hbar{height:17px;position:relative;background:linear-gradient(#f1f0eb,#fcfcfa);border-top:1px solid #e4e2d9;margin-right:17px}
+#hbar b{position:absolute;display:grid;place-items:center;top:0;left:0;height:16px;width:16px;background:#edece8;border:1px solid #cbc9c2;box-shadow:inset 1px 1px #fff;border-radius:3px;color:#a29f97}
+#hbar b:before{content:"";width:5px;height:7px;background:#a9a69d;clip-path:polygon(0 50%,65% 0,100% 0,49% 50%,100% 100%,65% 100%)}
+#hbar b:last-child{left:auto;right:0;transform:scaleX(-1)}
+#ibeam,#finger{opacity:0}
+#music #ttplay.hot,#music #ttminimize.hot{background-position:33.333% 0}
+#fileMenu{font-family:SimSun,serif}
+#ieTask{font-size:11px}
+#music #counter{font-style:normal}
+#im .msg .webLink{cursor:pointer}
+#hbar:after{content:"";position:absolute;top:-1px;right:-17px;width:17px;height:17px;background:#ece9d8}
+#noteIme .candidates{min-width:162px}
+#ime .candidates{min-width:159px}

@@ -2,6 +2,7 @@ import { appendFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 // The browser and the batch renderer use the same deterministic mixer.
 export async function makeSound(page, file) {
+  await page.addScriptTag({ path: resolve('docs/src/bank.js') });
   await page.addScriptTag({ path: resolve('docs/src/mix.js') });
   const size = await page.evaluate(async () => {
     window.wav = await XP.mixSound();
@@ -29,6 +30,6 @@ export async function makeSound(page, file) {
       lengths: Array.from(XP.musicLen.values()),
     };
   });
-  console.log('音轨完成，模拟按键', out.keys, '次');
+  console.log('音轨完成，青轴按键', out.keys, '次');
   return out;
 }
