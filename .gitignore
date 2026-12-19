@@ -1,0 +1,40 @@
+# Local programs and exports
+node_modules/
+.cache/
+output/
+dist/
+build/
+*.log
+*.zip
+*.mp4
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+*.gif
+# Personal scripts may contain embedded media
+*.json
+!/package.json
+!/package-lock.json
+!/examples/demo.json
+!/examples/scenes.json
+# Machine-specific settings
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.local
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+!/preview.png
