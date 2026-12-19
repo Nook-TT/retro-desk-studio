@@ -1,7 +1,7 @@
 {
   "name": "retro-desk-studio",
-  "version": "1.0.0",
-  "description": "A local-first retro desktop storyboard editor and offline video renderer",
+  "version": "3.0.0",
+  "description": "XP desktop story editor with 17 scene templates and local MP4 rendering",
   "license": "MIT",
   "private": true,
   "engines": {
