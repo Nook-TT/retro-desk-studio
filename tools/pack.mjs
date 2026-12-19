@@ -33,7 +33,7 @@ export function pack(base, project, track, output, cache) {
   html = html.replace('</body>', () => txt('tools/player.html') + '</body>');
   html = html.replace(
     '<head>',
-    () => '<head>\n<!-- Retro Desk Studio\n' + txt('LICENSE').replaceAll('--', '- -') + ' -->',
+    () => '<head>\n<!-- Retro Desk Studio\n' + (txt('LICENSE') + '\n\n' + txt('THIRD_PARTY.md')).replaceAll('--', '- -') + ' -->',
   );
   write(output, html);
   console.log('离线播放器已生成。');
