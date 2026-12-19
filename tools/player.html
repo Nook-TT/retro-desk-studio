@@ -1,0 +1,61 @@
+<style>
+body{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;font:14px/1.25 Tahoma,"Microsoft YaHei",sans-serif;background:#090d15;color:#fcfdff}
+#film{position:absolute;left:0;top:0;transform-origin:0 0;cursor:pointer}
+#holder{position:relative;flex:none;overflow:hidden}
+#bar{width:min(100%,1000px);display:flex;align-items:center;gap:14px;flex:none;box-sizing:border-box;height:56px;padding:6px 15px;font-variant-numeric:tabular-nums}
+#bar button{border:1px solid #50647e;background:#1d283b;color:inherit;border-radius:5px;cursor:pointer;height:32px;padding:0 14px;font:inherit;white-space:nowrap}
+#bar button:hover{background:#2c435f}
+#bar #toggle{background:#225ec7;border-color:#4881dd}
+#bar span{font-size:13px;color:#b9cade;white-space:nowrap}
+#jump{height:32px;color:#fff;border:1px solid #50647e;background:#1d283b;border-radius:4px;font:inherit;width:154px;padding:0 3px;cursor:pointer}
+#bar input{flex:1;min-width:35px;accent-color:#529aff;cursor:pointer}
+@media(max-width:520px){#jump{width:60px;font:12px SimSun}#sound{display:none}#bar{gap:8px;padding:5px}#bar button{font-size:13px;padding:0 8px}#bar span{font-size:11px}#full{display:none}}
+</style>
+<div id="holder"></div>
+<div id="bar"><button id="toggle">播放</button><span id="stamp">00:00 / 00:00</span><input aria-label="进度" id="scrub" type="range" value="0" min="0" max="0" step="0.01"><select id="jump" aria-label="跳转场景"><option value="" disabled selected>选场景</option></select><button id="sound">静音</button><button id="full">全屏</button></div>
+<script>
+(()=>{
+ const get=id=>document.getElementById(id), frame=get('film'),holder=get('holder'),media=get('mix'),toggle=get('toggle'),pos=get('scrub'),sound=get('sound'),dur=XP.duration;
+ 
+ holder.append(frame);
+ const layout=()=>{
+  const scale=Math.min(innerWidth/1600,Math.max(1,innerHeight-56)/1200);
+  holder.style.width=1600*scale+'px';holder.style.height=1200*scale+'px';
+  frame.style.transform='scale('+scale+')';
+ };
+ layout();addEventListener('resize',layout);
+ const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+ XP.project.scenes.forEach((s,i)=>get('jump').add(new Option(fmt(XP.starts[i])+'　'+s.caption,XP.starts[i])));
+ let raf=0;
+ function draw(){
+   const t=Math.min(dur,media.currentTime);
+   XP.seek(t);
+   pos.value=t;
+   get('stamp').textContent=fmt(t)+' / '+fmt(dur);
+   toggle.textContent=t>=dur?'重播':media.paused?'播放':'暂停';
+   cancelAnimationFrame(raf);
+   if(!media.paused) raf=requestAnimationFrame(draw);
+ }
+ function jump(t){media.currentTime=Math.min(dur,Math.max(t,0));draw()}
+ async function play(){
+   if(!media.paused){media.pause();return}
+   if(media.ended||media.currentTime>=dur)jump(0);
+   try{await media.play()}catch(e){get('stamp').textContent='请使用 Edge 或 Chrome 打开'}
+ }
+ pos.max=dur;pos.oninput=()=>jump(Number(pos.value));
+ get('jump').onchange=()=>{jump(Number(get('jump').value));get('jump').selectedIndex=0;get('jump').blur();if(media.paused)play()};
+ toggle.onclick=play;holder.onclick=play;
+ media.onplay=media.onpause=media.onended=media.onseeked=draw;
+ media.onloadedmetadata=draw;
+ sound.onclick=()=>{media.muted=!media.muted;sound.textContent=media.muted?'开声音':'静音'};
+ get('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+ document.addEventListener('fullscreenchange',()=>{get('full').textContent=document.fullscreenElement?'退出全屏':'全屏';layout()});
+ document.addEventListener('keydown',e=>{
+   if(e.target.id==='jump') return;
+   if(e.code==='Space'){e.preventDefault();play()}
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(media.currentTime+(e.key==='ArrowLeft'?-3:3))}
+   if(e.key==='Home'){e.preventDefault();jump(0)}
+ });
+ draw();
+})();
+</script>
