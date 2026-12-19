@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retro Desk Studio · 复古桌面创作台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/desktop.css">
+<link rel="stylesheet" href="src/chat.css">
+<link rel="stylesheet" href="src/extra.css">
+
+<link rel="stylesheet" href="src/library.css">
+<link rel="stylesheet" href="src/pages.css">
+<script src="src/library.js"></script>
+<script src="src/icons.js"></script>
+<script src="src/synth.js"></script>
+</head>
+<body>
+<div id="film" data-width="1600" data-height="1200">
+  <audio id="mix" preload="auto"></audio>
+  <div class="scene-content" id="scene">
+    <div id="screen" data-layout-allow-overflow>
+      <div id="desk">
+        <div id="icons" data-layout-allow-occlusion></div>
+        <div id="roster" data-layout-allow-occlusion data-layout-allow-overlap>
+          <div class="rosterTop">
+            <div class="rosterButtons"><img data-icon="im/MinButton_Normal"><img data-icon="im/ColorButton_Normal"><img data-icon="im/CloseButton_Normal"></div>
+            <div class="miniBio"><img data-icon="im/avatar/85"><img data-icon="im/StatusButton_Normal"></div>
+            <span id="myname"></span>
+            <div class="miniMail"><img data-icon="im/MailButton"> (0) <img data-icon="im/security_normal"><img data-icon="im/payment"></div>
+          </div>
+          <div class="rosterBody">
+            <div id="rail"></div>
+            <div class="friends">
+              <div class="groupHeader">微语好友</div>
+              <div class="friendBody">
+                <div class="mygroup"><img data-icon="im/group_open">我的好友 (4/16)</div>
+                <div id="people"></div>
+                <div class="vscroll slim"><b></b><span></span><b></b></div>
+              </div>
+              <div class="groupHeader">手机好友</div>
+              <div class="groupHeader">群/校友录</div>
+              <div class="groupHeader">最近联系人</div>
+            </div>
+          </div>
+          <div class="utilities"><div id="utilities"></div>
+            <div class="contactMenu" data-layout-allow-occlusion data-layout-allow-overlap><img data-icon="im/MenuButton_Normal"><img data-icon="xp/690"><img data-icon="im/SearchButton">查找</div>
+          </div>
+        </div>
+        <div id="music" data-layout-allow-occlusion>
+          <div id="deck" class="ttPanel">
+            <img data-icon="music/note" id="ttLogo"><div id="song"></div>
+            <span id="format">128 Kbps　44 kHz</span><span id="stereo">立体声</span>
+            <svg width="150" height="31" id="frequencies" viewBox="0 0 150 31"><path id="bands" fill="#9ce8fa" d="M0 31h150"/></svg>
+            <div id="counter"></div><span id="posKnob"></span>
+          </div>
+          <div id="equalizer" class="ttPanel"></div>
+          <div id="songs" class="ttPanel">
+            <div id="ttToolbar">＋ 添加　　− 删除　　 ▽ 排序　　 ▤ 列表　　 ☰ 设置</div>
+            <div id="listing"></div>
+          </div>
+          <div id="words" class="ttPanel"><span id="lrcTitle"></span><span id="lrcArtist"></span><span id="lrcInfo">纯音乐，请欣赏</span></div>
+        </div>
+        <div id="notepad" data-layout-allow-occlusion>
+          <div id="fileMenu" data-layout-allow-overlap></div>
+          <div class="xpTop"><img data-icon="xp/327">便条.txt - 记事本
+            <div class="xpControls"><i></i><i></i><i></i></div>
+          </div>
+          <div class="menubar"><span id="fileBtn">文件(<u>F</u>)</span><span>编辑(<u>E</u>)</span><span>格式(<u>O</u>)</span><span>查看(<u>V</u>)</span><span>帮助(<u>H</u>)</span></div>
+          <div class="paper">
+            <div id="noteClip" data-layout-allow-overflow><div id="letter"><div id="pageA"></div><div id="pageB"></div></div></div>
+            <div class="vscroll"><b></b><span id="noteThumb"></span><b></b></div>
+          </div>
+          <div id="hbar"><b></b><b></b></div><div id="noteStatus"><span></span><div id="coords"></div></div>
+          <div id="noteIme"></div>
+        </div>
+        <div id="ie" data-layout-allow-occlusion>
+          <div class="xpTop"><img data-icon="xp/896"><span id="webCaption"></span><div class="xpControls"><i></i><i></i><i id="ieExit"></i></div></div>
+          <div class="ieMenu"><b></b>文件(F)　 编辑(E)　 查看(V)　 收藏(A)　 工具(T)　 帮助(H)<img data-icon="ie/windows"></div>
+          <div class="ieTools"><b></b><img data-icon="ie/back">后退 ▾<img data-icon="ie/forward">▾<i></i>
+          <img data-icon="ie/stop"><img data-icon="ie/refresh"><img data-icon="ie/home"><i></i>
+          <img data-icon="ie/299">搜索<img data-icon="ie/744">收藏夹<img data-icon="ie/history"><i></i><img data-icon="ie/mail">▾<img data-icon="ie/17"><img data-icon="ie/edit"></div>
+          <div class="address"><b></b>地址(D)<div class="url"><img data-icon="ie/ie-paper"><span id="href"></span><img data-icon="ie/dropdown"></div><img data-icon="ie/290">转到　<i></i> 链接 »</div>
+          <div class="ieBody">
+            <div id="site" data-layout-allow-overflow>
+              <div class="mast"><div class="forumName"><span id="forumName"></span><small>STAR BBS　·　星浦人的网上家园</small></div><div class="mastTools">设为首页　|　加入收藏　|　帮助<br>游客，您好！　<u>登录</u>　<u>注册</u></div></div>
+              <div class="nav">论坛首页　　星浦茶馆　　校园风采　　音乐地带　　同城交友　　社区相册　　版主之家</div>
+              <div class="crumb"><img data-icon="xp/folder"> 星浦论坛 » 星浦茶馆 » 午夜杂谈　　　　　　　　　　 <span>发表新帖</span> <span>回复主题</span></div>
+              <div id="topic"></div>
+              <div id="thread"></div>
+              <div class="return">‹‹ 上一主题　|　下一主题 ››　　　　　[ 返回列表 ]　 积分说明　 论坛守则</div>
+              <div class="foot">Powered by Star BBS 4.1　　© 2003 - 2006 星浦热线</div>
+            </div>
+            <div class="vscroll"><b></b><span id="webThumb"></span><b></b></div>
+            <div id="waiting"></div>
+          </div>
+          <div class="ieBottom"><img data-icon="xp/896"><div id="loading">正在打开网页…</div><div id="loaded">完毕</div><span id="meter"><i></i></span><img data-icon="ie/earth"> Internet</div>
+        </div>
+        <div id="im" data-layout-allow-occlusion data-layout-allow-overlap>
+          <div class="imTop"><img data-icon="im/im/icon"><strong id="imTitle"></strong>
+            <div class="imControls"><img data-icon="im/im/IMMinButton_Normal"><img data-icon="im/im/IMMaxButton_Normal"><img data-icon="im/im/IMCloseButton_Normal"></div>
+          </div>
+          <div id="bigTools"></div>
+          <div class="chatBody">
+            <div id="bio"><img data-icon="im/avatar/45"><span id="motto"></span></div>
+            <div id="history">
+              <div id="logClip" data-layout-allow-overflow><div id="messages"></div></div>
+              <div class="vscroll"><b></b><span id="logThumb"></span><b></b></div>
+            </div>
+            <div id="smallTools"></div>
+            <div id="editor"><div id="typed"></div><div id="caret"></div></div>
+          </div>
+          <div id="imFooter"><span>聊天记录(H)</span><span>消息模式(T)</span><em></em><span>关闭(C)</span><span id="send">发送(S)</span><span class="dd">▾</span></div>
+          <div id="imEdge"></div>
+          <div id="ime"></div>
+        </div>
+        <!-- Active application windows cover parts of the desktop shortcuts and the buddy list. -->
+        <div id="stage" data-layout-allow-overlap data-layout-allow-occlusion></div>
+        <div id="taskbar">
+          <div id="start"><img data-icon="xp/windows-off"><span>开始</span></div>
+          <div id="quick"><img data-icon="xp/896"><img data-icon="xp/159"><img data-icon="xp/327"><strong>»</strong></div>
+          <div id="tasks"></div><div id="lang"><strong>CH</strong><span>拼音输入</span></div>
+          <div id="tray"><img data-icon="music/note"><img data-icon="xp/214"><img data-icon="xp/693"><img data-icon="xp/690"><img data-icon="im/chat" id="trayIM"><img data-icon="im/avatar/45" id="trayMessage"><div class="time"><span id="beforeMidnight">23:59</span><span id="zero">00:00</span></div></div>
+        </div>
+        <div id="date">2006年9月9日 星期六</div>
+        <div id="cursor" data-layout-ignore>
+          <svg id="ibeam" width="11" height="19" viewBox="0 0 11 19"><path d="M2 1H4L5 2 6 1H9M5 2V17 M2 18H4L5 17 6 18H9 M3 9H7" stroke="black" stroke-width="1.2" fill="none"/></svg>
+          <svg id="finger" width="21" height="24" viewBox="0 0 21 24"><path d="M6 12V3q1.5-3 3 0v5q2-2 3 0q2-1 3 1q3-1 3 2v5l-2 4v2H7v-2l-5-7q-1-4 4-1Z M9 8v4M12 8v4M15 9v4" stroke="#000" stroke-width="1.2" fill="white"/></svg>
+          <svg id="arrow" width="16" height="23" viewBox="0 0 16 23" fill="white" stroke="#000" stroke-linejoin="miter"><path d="M1 1.4V17l4-4 3 7.4 3.2-1.5-3.2-7.1h5.5Z" stroke-width="1.25"/></svg>
+        </div>
+      </div>
+    </div>
+    <div id="black"></div>
+  </div>
+  <script src="src/desktop.js"></script>
+  <script src="src/apps.js"></script>
+  <script src="src/camera.js"></script>
+  <script src="src/windows.js"></script>
+  <script src="src/pages.js"></script>
+  <script src="src/timeline.js"></script>
+</div>
+<!-- editor -->
+<link rel="stylesheet" href="src/studio.css">
+<div id="work">
+ <header class="studioNav"><div class="symbol"><i></i><i></i><i></i><i></i></div><b>桌面创作台</b><span class="version">RETRO</span><div class="divider"></div><input id="projectName" aria-label="片名" value="零点邮局" maxlength="60"><span id="saveFlag">示例剧本</span><div class="spacer"></div>
+ <button id="newDoc">新建</button><button id="openDoc">打开剧本</button><input id="readDoc" type="file" accept=".json" hidden><button id="saveDoc">保存剧本</button><button id="exportDoc" class="primary">导出视频…</button></header>
+ <div id="columns">
+  <section id="shotPanel">
+   <div class="panelTitle"><b>分镜</b><span id="count"></span><div class="spacer"></div><button id="addScene" class="soft">＋ 添加镜头</button></div>
+   <div id="shotList"></div>
+   <div id="actionRow"><button id="up" title="上移">↑</button><button id="down" title="下移">↓</button><button id="copy">复制</button><button id="remove">删除</button><button id="undo">撤销</button></div>
+  </section>
+  <section id="monitor">
+   <div class="monitorTitle"><i></i><strong id="shotName"></strong><span class="spacer"></span><span>1600 × 1200　·　30 fps</span></div>
+   <div id="preview"><div id="holder"></div></div>
+   <div id="transport">
+    <div class="cmds"><button id="playShot" class="primary">▶ 播本镜</button><button id="playAll">从头播放</button><button id="play">继续</button><div class="spacer"></div><span id="now"></span><span id="end"></span><button id="mute">静音</button></div>
+    <div id="ruler"><div id="ticks"></div><input type="range" step=".01" id="scrub" min="0" aria-label="预览进度"></div>
+    <div class="footline"><span id="info" role="status">修改右侧内容即可预览。空格键播放或暂停。</span><div class="spacer"></div><button id="tips">使用说明</button></div>
+   </div>
+  </section>
+  <section id="props">
+   <div id="tabbar"><button id="thisTab">镜头设置</button><button id="globalTab">角色与时间</button></div>
+   <div id="fields"></div>
+  </section>
+ </div>
+ <dialog id="modal"><div class="panelTitle"><b id="dialogTitle"></b><div class="spacer"></div><button id="cancel">×</button></div><div id="dialogContent"></div></dialog>
+</div>
+
+<script src="src/mix.js"></script>
+<script src="src/studio.js"></script>
+</body>
+</html>
