@@ -33,7 +33,7 @@ let dir = process.argv.includes('--test') ? cache + '/test' : 'output/' + title;
 }
 mkdirSync(cache, { recursive: true });
 const prefix = dir + '/' + title;
-let html = read('docs/index.html', 'utf8').split('<!-- editor -->')[0].replaceAll('?v=3"', '"') + '</body></html>';
+let html = read('docs/index.html', 'utf8').split('<!-- editor -->')[0].replace(/\?v=[\d.]+(?=")/g, '') + '</body></html>';
 html = html.replace(
   /<title>.*?<\/title>/,
   () => '<title>' + title.replaceAll('&', '&amp;') + '</title>',
@@ -240,7 +240,7 @@ function finish() {
     '-c:v',
     'copy',
     '-metadata',
-    'comment=Retro Desk Studio | Keyboard sounds from Mechvibes (https://mechvibes.com), Hai Nguyen, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Trimmed, panned and mixed. QQ resources via mengkunsoft/QQ2006, TT Experience via GeekLee2012/jTTPlayer, XP via ShizukuIchi/winXP and bartekl1/windows-ui-assets. Study use. See THIRD_PARTY.md.',
+    'comment=Retro Desk Studio | Keyboard sounds from Mechvibes (https://mechvibes.com), Hai Nguyen, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Trimmed, panned and mixed. QQ resources via mengkunsoft/QQ2006, TT Experience via GeekLee2012/jTTPlayer, XP via ShizukuIchi/winXP and bartekl1/windows-ui-assets. Boot graphics and startup sound by Microsoft. Study use. See THIRD_PARTY.md.',
     '-c:a',
     'aac',
     '-b:a',

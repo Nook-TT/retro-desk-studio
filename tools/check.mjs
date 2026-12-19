@@ -26,10 +26,40 @@ try {
   await editor.waitForFunction(() => document.querySelector('audio').currentTime > 0.1);
   await editor.locator('#play').click();
   await editor.locator('#addScene').click();
-  assert.equal(await editor.locator('[data-kind]').count(), 17);
+  assert.equal(await editor.locator('[data-kind]').count(), 18);
   await editor.locator('[data-kind="chat"]').click();
   await editor.locator('#copy').click();
   await editor.locator('#undo').click();
+  // Frame seeking, offline startup audio, mute and short-clip isolation.
+  const bootTest=await editor.evaluate(async()=>{
+    const first=XP.project;
+    XP.setup({...first,scenes:[XP.make('boot'),XP.make('desktop')]});
+    const read=t=>{
+      XP.seek(t);
+      const visible=id=>!!document.getElementById(id)?.getClientRects().length;
+      return [visible('bootLogo'),visible('bootWelcome'),visible('taskbar'),visible('roster'),document.getElementById('bootBlocks')?.style.transform];
+    };
+    const initial=read(.36),advance=read(.84),welcome=read(3),ready=read(6.8),desktop=read(7.5),again=read(.36);
+    const audible=async volume=>{
+      XP.setup({...first,scenes:[{...XP.make('boot'),sec:2,volume},{...XP.make('boot'),sec:1,volume:0}]});
+      const pcm=new Int16Array(await (await XP.mixSound()).arrayBuffer(),44);
+      const start=Math.round(XP.bootTiming(2).chime*48000)*2;
+      const sound=(a,b)=>pcm.subarray(a,b).some(n=>Math.abs(n)>32);
+      return [sound(0,start),sound(start,192000),sound(192000)];
+    };
+    const active=await audible(85),muted=await audible(0);
+    XP.setup(first);await XP.ready();
+    return {initial,advance,welcome,ready,desktop,again,active,muted};
+  });
+  assert.equal(bootTest.initial[0],true);
+  assert.notEqual(bootTest.initial[4],bootTest.advance[4]);
+  assert.deepEqual(bootTest.initial,bootTest.again);
+  assert.deepEqual(bootTest.welcome.slice(0,4),[false,true,false,false]);
+  for(const row of [bootTest.ready,bootTest.desktop]) assert.deepEqual(row.slice(0,4),[false,false,true,true]);
+  assert.deepEqual(bootTest.active,[false,true,false]);
+  assert.deepEqual(bootTest.muted,[false,false,false]);
+  console.log('开机动画、欢迎屏、开机音与静音检查通过');
+
   const counts = await editor.evaluate(async () => {
     const { presets, make, setup, ready } = XP;
     const all = Object.keys(presets).map(make);

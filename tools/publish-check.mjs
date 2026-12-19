@@ -13,8 +13,8 @@ const allowed = new Set([
 ]);
 // Bundles reviewed for the XP edition. Check replacements before updating this list.
 const reviewed = new Map([
-  ['docs/src/icons.js', 'd3916de3a4015243c5964dd61cf1224977853989c6cf845cb26bb5092a7ff48e'],
-  ['docs/src/bank.js', '08eef793854565e5e6c6f262951da66df5d313f8bc272b0fec7de217df7603fa'],
+  ['docs/src/icons.js', 'db1b6435cc49d183ce109f388e7b4041ffa59d505e7341c7b3b058480a182c31'],
+  ['docs/src/bank.js', '82a455fea465d239aef3868520e3f854ced91078a767fdb460f6d90be94baf2e'],
   ['docs/src/gsap-min.js', '3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b'],
   ['preview.png', '3b8069297a4a1eb791258ed93f0687d59e2822d33f282b723c0996f19e93373f'],
 ]);
