@@ -1,6 +1,7 @@
 // 这里定义每类镜头的默认内容。每集由独立的 JSON 文件保存。
 (() => {
 const presets={
+ boot:{sec:7,caption:'Windows XP 开机',welcome:'欢迎使用',volume:85},
  transfer:{sec:7,caption:'QQ 文件传输',text:'我爸值夜班的时候，从监控上拷的。\n你家那栋楼，到底有几层？',file:'值班记录',size:'4.63 MB',path:'D:\\',direction:'接收',form:'文件夹'},
  computer:{sec:4.5,caption:'我的电脑',disk:'资料 (D:)',space:'18.6 GB',total:'37.2 GB',folders:'值班记录\n相片备份\n我的音乐\n新建文件夹'},
  folder:{sec:4.5,caption:'文件夹浏览',path:'D:\\值班记录',files:'电梯口.jpg | 128 KB | 2006-07-13 23:57\n07-14.avi | 4.50 MB | 2006-07-14 00:00\n交班.txt | 1 KB | 2006-07-14 00:01',select:'电梯口.jpg'},
@@ -22,8 +23,15 @@ const presets={
 const fields={caption:'镜头名称',sec:'时长（秒）',author:'作者 / 昵称',text:'正文',file:'名称（画面内显示）',size:'大小',path:'路径',direction:'方向',form:'传输类型',disk:'磁盘名',space:'可用空间',total:'磁盘容量',folders:'磁盘内的文件夹（每行一个）',files:'每行填写 文件名 | 大小 | 修改日期',select:'双击的文件名',zoom:'放大倍数（1 至 3）',focus:'放大位置',floor:'内置监控 · 楼层',stamp:'内置监控 · 时间',query:'搜索词',py:'拼音（可留空，改正文后自动清空）',results:'每行填写 标题 | 摘要 | 地址',site:'站点 / 空间名称',url:'地址栏内容',title:'标题',posts:'每行填写 昵称 | 正文 | 日期',link:'末楼链接',motto:'签名',excerpt:'日志摘要',date:'日期',visitors:'最近访客',comment:'回复',plate:'内置监控 · 门牌',offset:'视频起播秒数',volume:'音量（0 至 100）',button:'按钮文字',base:'背景',sound:'提示音',copies:'残影数量（1 至 18）',code:'错误名称',stop:'停止代码',driver:'文件名',end:'结尾画面',typing:'现场输入',highlight:'选中的文字',media:'替换素材'};
 const options={direction:['接收','发送'],form:['文件夹','文件'],base:['播放器','桌面'],focus:['上方','中间','下方'],sound:['错误','消息','无'],end:['黑场','保持']};
 const make=type=>({type,...presets[type]});
-const demo={version:3,title:'第七层',me:'风过无痕',friend:'落叶无声',signature:'天亮了就回家。',time:'23:59:01',scenes:'transfer computer folder photo baidu tieba zone blog video error freeze blue'.split(' ').map(make)};
-demo.scenes.splice(8,0,{...make("folder"),caption:"打开录像",select:"07-14.avi",sec:3.5});
+fields.welcome='欢迎文字';
+// Keep the original recording at its native speed even when the boot is extended.
+function bootTiming(sec){
+ const chime=Math.max(sec*2/7,sec-5),tail=sec-chime,cut=Math.min(.46,chime*.25);
+ return {chime,logoEnd:chime-cut,welcome:chime-cut*.42,desktop:chime+tail*.45,
+   bar:chime+tail*.53,icons:chime+tail*.61,ready:chime+tail*.78,roster:chime+tail*.89};
+}
+const demo={version:3,title:'第七层',me:'风过无痕',friend:'落叶无声',signature:'天亮了就回家。',time:'23:58:54',scenes:'boot transfer computer folder photo baidu tieba zone blog video error freeze blue'.split(' ').map(make)};
+demo.scenes.splice(9,0,{...make("folder"),caption:"打开录像",select:"07-14.avi",sec:3.5});
 const clean=raw=>{
  if(!Array.isArray(raw?.scenes)||!raw.scenes.length)throw Error('剧本需要至少一个镜头。');
  const project={version:3};
@@ -47,5 +55,5 @@ const clean=raw=>{
  });
  return project;
 };
-globalThis.XP={presets,fields,options,make,demo,clean};
+globalThis.XP={presets,fields,options,make,demo,clean,bootTiming};
 })();

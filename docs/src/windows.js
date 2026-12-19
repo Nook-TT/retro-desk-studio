@@ -138,6 +138,31 @@ acts.blue=s=>{
  show('taskbar',false);show('cursor',false);
  return u=>{put('dump',u<.83?'Dumping physical memory to disk: '+Math.round(frac(u,.24,.83)*100):'Physical memory dump complete.');style($('black'),'opacity',s.end==='黑场'&&u>.9?'1':'0')}
 };
+// Rebuild every boot state from the playhead. Seeking and frame-by-frame export
+// must not depend on timers, CSS keyframes or a GIF decoder's internal clock.
+acts.boot=s=>{
+ const clock=XP.bootTiming(s.sec);
+ tasks(null);
+ stage('<div id="bootStage"><div id="bootLogo">'+pic('xp/boot')+
+   '<div class="xpBootTrack"><div id="bootBlocks"><i></i><i></i><i></i></div></div></div>'+
+   '<div id="bootWelcome"><span></span></div></div>');
+ const greeting=q('#bootWelcome span');
+ greeting.textContent=s.welcome;
+ greeting.style.fontSize=Math.max(15,Math.min(47,Math.floor(410/Math.max(1,Array.from(s.welcome).length))))+'px';
+ return (u,t)=>{
+   const loading=t<clock.logoEnd, welcome=t>=clock.welcome&&t<clock.desktop;
+   show('bootStage',t<clock.desktop);
+   show('bootLogo',loading);show('bootWelcome',welcome);
+   // Three blocks travel in discrete 80 ms steps across a 15-slot mask.
+   const tick=(Math.floor((t+.000001)/.08)+5)%18;
+   style($('bootBlocks'),'transform','translateX('+((tick-2)*10)+'px)');
+   show('icons',t>=clock.icons);show('taskbar',t>=clock.bar);
+   show('roster',t>=clock.roster);show('trayQQ',t>=clock.roster);
+   show('cursor',welcome||t>=clock.desktop);
+   cursor(u,[[0,400,300]]);
+   toggle('cursor','bootWait',t<clock.ready);
+ };
+};
 acts.desktop=s=>{
  tasks(null);put('date',s.date);return u=>{show('date',u>.59);cursor(u,[[0,367,255],[.46,773,584]])}
 };

@@ -4,6 +4,8 @@
 
 ## 桌面和软件
 
+- Windows XP 开机使用 [XP SP2 启动画面](https://commons.wikimedia.org/wiki/File:Windows_XP_SP2_boot_screen.png) 和 [Windows XP Startup.wav](https://lelegofrog.github.io/winwavxp.html)。原始图像、标志和声音属于 Microsoft。滚动进度条、中文欢迎屏和桌面加载由项目时间轴绘制。第三方素材不在原创代码的 MIT 许可内。
+
 - QQ 2006 的皮肤、头像、图标和消息、文件提示音来自 [mengkunsoft/QQ2006](https://github.com/mengkunsoft/QQ2006)。来源说明素材提取自腾讯 QQ 安装包，仅供学习交流，请勿用于商业用途。
 - XP 与 Internet Explorer 图标和错误提示音来自 [ShizukuIchi/winXP](https://github.com/ShizukuIchi/winXP)。该项目的代码许可附在文末。Bliss 壁纸来自 [windows-ui-assets 的 XP 壁纸目录](https://github.com/bartekl1/windows-ui-assets/blob/main/Tables/Windows%20XP%20Wallpapers.md)。相应图像、标志和声音的权利由各自权利人保留。
 - 千千静听的 TT Experience 皮肤来自 [GeekLee2012/jTTPlayer](https://github.com/GeekLee2012/jTTPlayer/tree/2e8e26405f2dfb16f146dd0f17ba979112a6d840/src/main/resources/xyz/rive/jttplayer/skin)。未为这套皮肤另行授予商业许可。
