@@ -123,7 +123,7 @@
     const el=label.children[1];el.value=v;el.dataset.key=k;
     if(s.type==='boot'&&k==='welcome')el.maxLength=20;
     if(s.type==='boot'&&k==='sec'){
-      const tip=document.createElement('small');tip.textContent='建议 8 秒以上，便于完整播放开机声。音量设为 0 可静音。';label.append(tip);
+      const tip=document.createElement('small');tip.textContent='建议 7 秒以上，便于完整播放开机声。音量设为 0 可静音。';label.append(tip);
     }
     el.oninput=()=>{
       let value=el.value;

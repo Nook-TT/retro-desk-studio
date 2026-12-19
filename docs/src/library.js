@@ -1,7 +1,7 @@
 // 这里定义每类镜头的默认内容。每集由独立的 JSON 文件保存。
 (() => {
 const presets={
- boot:{sec:10,caption:'Windows XP 开机',welcome:'欢迎使用',volume:85},
+ boot:{sec:7,caption:'Windows XP 开机',welcome:'欢迎使用',volume:85},
  transfer:{sec:7,caption:'QQ 文件传输',text:'我爸值夜班的时候，从监控上拷的。\n你家那栋楼，到底有几层？',file:'值班记录',size:'4.63 MB',path:'D:\\',direction:'接收',form:'文件夹'},
  computer:{sec:4.5,caption:'我的电脑',disk:'资料 (D:)',space:'18.6 GB',total:'37.2 GB',folders:'值班记录\n相片备份\n我的音乐\n新建文件夹'},
  folder:{sec:4.5,caption:'文件夹浏览',path:'D:\\值班记录',files:'电梯口.jpg | 128 KB | 2006-07-13 23:57\n07-14.avi | 4.50 MB | 2006-07-14 00:00\n交班.txt | 1 KB | 2006-07-14 00:01',select:'电梯口.jpg'},
@@ -26,11 +26,11 @@ const make=type=>({type,...presets[type]});
 fields.welcome='欢迎文字';
 // Keep the original recording at its native speed even when the boot is extended.
 function bootTiming(sec){
- const chime=Math.max(sec*.37,sec-5.2),tail=sec-chime,cut=Math.min(.46,chime*.25);
+ const chime=Math.max(sec*2/7,sec-5),tail=sec-chime,cut=Math.min(.46,chime*.25);
  return {chime,logoEnd:chime-cut,welcome:chime-cut*.42,desktop:chime+tail*.45,
    bar:chime+tail*.53,icons:chime+tail*.61,ready:chime+tail*.78,roster:chime+tail*.89};
 }
-const demo={version:3,title:'第七层',me:'风过无痕',friend:'落叶无声',signature:'天亮了就回家。',time:'23:58:51',scenes:'boot transfer computer folder photo baidu tieba zone blog video error freeze blue'.split(' ').map(make)};
+const demo={version:3,title:'第七层',me:'风过无痕',friend:'落叶无声',signature:'天亮了就回家。',time:'23:58:54',scenes:'boot transfer computer folder photo baidu tieba zone blog video error freeze blue'.split(' ').map(make)};
 demo.scenes.splice(9,0,{...make("folder"),caption:"打开录像",select:"07-14.avi",sec:3.5});
 const clean=raw=>{
  if(!Array.isArray(raw?.scenes)||!raw.scenes.length)throw Error('剧本需要至少一个镜头。');
