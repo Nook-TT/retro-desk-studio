@@ -1,4 +1,4 @@
-# 时光桌面 · XP 创作台 4.1.5
+# 时光桌面 · XP 创作台 4.1.6
 
 **[在线打开创作台](https://nook-tt.github.io/retro-desk-studio/)**　·　[下载完整工程](https://github.com/Nook-TT/retro-desk-studio/archive/refs/heads/main.zip)　·　[素材来源与使用限制](THIRD_PARTY.md)
 
@@ -7,6 +7,8 @@
 **MIT 许可只覆盖原创代码。** QQ 素材来源注明仅供学习交流、请勿商用。详见[第三方素材与署名](THIRD_PARTY.md)。
 
 ![滕讯OO 私聊、万万静听、新朗新闻中心和 17137 游戏门户](preview.png)
+
+在「添加镜头」搜索「QQ 2006 登录」。登录窗口固定使用经典蓝白界面，角色的头像、号码和密码圆点个数仍可编辑。「角色」里的 OO 2006 和 OO 2008 控制登录后的好友列表和聊天外观。模拟登录只显示圆点，无需填写真实密码。
 
 ## 选一种开始方式
 

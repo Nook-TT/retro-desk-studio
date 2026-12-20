@@ -1,4 +1,4 @@
-// XP 4.1.5 — definitions shared by the editor, the offline player and Node.
+// XP 4.1.6 — definitions shared by the editor, the offline player and Node.
 (() => {
   const { presets, fields, options } = XP;
   const groups = {},
@@ -63,7 +63,7 @@
   const talk = add('OO 与通讯', 'qq/qq');
   const messages = '好友 | 照片洗好了吗？\n我 | 我找一下。\n好友 | 好的，发群里吧。';
   const conversation = { text: messages, draft: '找到了！', mistake: '等一会儿', sendMode: '发送' };
-  talk('loginQQ', 'OO 登录', { status: '在线', digits: 8 }, 5);
+  talk('loginQQ', 'QQ 2006 登录', { status: '在线', digits: 8 }, 5);
   talk('dialogue', 'OO 连续对话', conversation, 9);
   talk('group', 'OO 群聊', { title: '三班同学会', ...conversation, notice: '周六下午两点，老地方见。' }, 9);
   talk('notify', '托盘与任务栏闪烁', { text: '有空吗？', notifyMode: '闪烁后打开' }, 5);
@@ -1054,7 +1054,8 @@
     const p = baseClean(raw);
     for (const s of p.scenes) {
       const label = XP.aliasQuery(s.caption);
-      if (label === presets[s.type].caption) s.caption = label;
+      if (s.type === 'loginQQ' && label === 'OO 登录') s.caption = presets.loginQQ.caption;
+      else if (label === presets[s.type].caption) s.caption = label;
       for (const k of ['inputOverride', 'brand', 'saverMode'])
         if (s[k] && Object.hasOwn(searchMap, s[k])) s[k] = searchMap[s[k]];
     }

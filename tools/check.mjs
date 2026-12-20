@@ -319,6 +319,43 @@ try {
     const diff = (a, b) =>
       live.slice(a * 96000, b * 96000).some((v, i) => Math.abs(v - ambient[i + Math.round(a * 96000)]) > 1500);
     const contacts = XP.project.clickTone === '原声' && diff(0.2, 0.23) && !diff(0.25, 0.69) && diff(0.7, 0.73);
+    const login = ['OO 2006', 'OO 2008'].every((skinQQ) => {
+      reload({ skinQQ, rosterMode: '隐藏' }, [
+        { ...make('loginQQ'), caption: 'OO 登录', digits: 9, sec: 6 },
+        make('dialogue'),
+      ]);
+      const match = (t, count) => {
+        XP.seek(t);
+        return (
+          q('#passDots').textContent.length === count &&
+          q('.vLogin .xpTop').textContent.includes('QQ 2006') &&
+          q('.loginWave').textContent.trim() === 'QQ 2006' &&
+          q('#tasks .task').textContent === 'QQ 2006' &&
+          q('#roster').hidden
+        );
+      };
+      const keys = XP.cues.filter(([at, type]) => at < 6 && type === 'key');
+      if (
+        keys.length !== 9 ||
+        !match(0.5, 0) ||
+        !keys.every(([at], i) => match(at + 0.001, i + 1)) ||
+        XP.project.scenes[0].caption !== 'QQ 2006 登录'
+      )
+        return false;
+      XP.seek(4.1);
+      if (!q('#loginBottom').textContent.includes('正在登录')) return false;
+      XP.seek(5.8);
+      if (!q('#stage').hidden || q('#roster').hidden || q('#trayQQ').hidden || !q('#tasks .task').hidden)
+        return false;
+      XP.seek(6.4);
+      if (
+        q('#im').hidden ||
+        q('#im').classList.contains('aqua') !== (skinQQ === 'OO 2008') ||
+        XP.project.skinQQ !== skinQQ
+      )
+        return false;
+      return match(1.01, 1) && !q('#tasks .task').hidden;
+    });
     setup(XP.fileDemo());
     const defaults =
       XP.project.clickTone === '原声' &&
@@ -366,6 +403,7 @@ try {
       noPicture,
       clicks,
       contacts,
+      login,
       defaults,
       smooth,
       seek,
@@ -374,7 +412,7 @@ try {
   });
   for (const [label, passed] of Object.entries(options412)) assert.ok(passed, label + ' failed');
   console.log(
-    '旧名称兼容、形象栏覆盖、门户图片与链接、鼠标双击、按住和松开、音量、移动速度和跨镜头定位检查通过',
+    '旧名称兼容、形象栏覆盖、门户图片与链接、鼠标双击、按住和松开、音量、QQ 2006 登录、移动速度和跨镜头定位检查通过',
   );
   await era.close();
   console.log('QQ 头像、输入法覆盖、离线分词、百渡检索和发帖、万万静听续播与停止检查通过');

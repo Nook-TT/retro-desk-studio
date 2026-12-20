@@ -697,7 +697,27 @@
 .loginFields .vInput {
   margin-bottom: 6px;
 }
+.vLogin .loginArrow {
+  float: right;
+}
+.vLogin #passDots {
+  text-overflow: clip;
+  direction: rtl;
+  text-align: left;
+}
+.vLogin #passDots.loginCaret::before {
+  content: '';
+  display: inline-block;
+  height: 14px;
+  border-left: 1px solid #111;
+  vertical-align: middle;
+}
+.vLogin .loginPressed {
+  background: #d4d7d9;
+  box-shadow: inset 1px 1px 3px #647387;
+}
 #loginBottom {
+  min-height: 22px;
   text-align: center;
 }
 

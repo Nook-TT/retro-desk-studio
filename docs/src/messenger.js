@@ -19,12 +19,12 @@
     footer,
     popup,
     typed,
-    move,
     clamp,
     find,
     member,
     pin,
   } = XP;
+  const loginDigits = (s) => Math.trunc(clamp(Number(s.digits) || 0, 0, 30));
   const logTypes = ['dialogue', 'group', 'history'];
   function messages(s) {
     const a = rows(s.text || '');
@@ -101,7 +101,7 @@
     if (type === 'dialogue' && s.autoReply) emit(0.945, 'ping');
     const seq = {
       cmd: [s.command, 0.09, 0.43],
-      loginQQ: ['x'.repeat(clamp(s.digits, 0, 30)), 0.15, 0.51],
+      loginQQ: ['x'.repeat(loginDigits(s)), 0.15, 0.51],
       logon: ['x'.repeat(clamp(s.digits, 0, 30)), 0.15, 0.51],
       rename: [s.newName, 0.55, 0.84],
       startXP: [s.startMode === '运行' ? s.command : '', 0.55, 0.85],
@@ -119,30 +119,54 @@
   };
   XP.selectText = selectText;
   acts.loginQQ = (s) => {
-    const p = XP.project,
-      c = p.cast[0];
-    const b = box(p.skinQQ, null, 333, 226, 111, 'vLogin');
+    // Classic login stays independent of the roster and chat skin.
+    const c = XP.project.cast[0],
+      title = 'QQ 2006',
+      digits = loginDigits(s);
+    const b = box(title, null, 333, 226, 111, 'vLogin');
+    tasks('qq/qq', title);
+    const task = q('#tasks .task.active');
     b.innerHTML =
       '<div class="loginWave">' +
       pic('qq/qq') +
       ' ' +
-      h(p.skinQQ) +
+      title +
       '</div><div class="loginFields"><img src="' +
       face(c) +
       '"><div>帐号：<div class="vInput">' +
       h(c.number) +
-      '　　　　▼</div><br>密码：<div class="vInput" id="passDots"></div><br>☑ 记住密码　 ☐ 自动登录</div></div><div id="loginBottom"></div>';
+      '<span class="loginArrow">▼</span></div><br>密码：<div class="vInput" id="passDots"></div><br>☑ 记住密码　 ☐ 自动登录</div></div><div id="loginBottom"></div>';
+    const loginBar = $('loginBottom');
+    const controls = '状态　' + h(s.status) + '　　 ' + btn('登 录', true) + '　' + btn('设 置');
+    let lastBar;
     return (u) => {
-      show('roster', u > 0.87);
-      show('stage', u <= 0.87);
-      put('passDots', '●'.repeat(clamp(s.digits * frac(u, 0.15, 0.51), 0, 25)));
-      $('loginBottom').innerHTML =
-        u < 0.59
-          ? '状态　' + h(s.status) + '　　 ' + btn('登 录', true) + '　' + btn('设 置')
-          : u < 0.87
-            ? '正在登录　' + '▪ '.repeat((Math.floor(u * 24) % 6) + 1)
-            : '';
-      move(u, 410, 354);
+      const done = u >= 0.87;
+      show('roster', done);
+      show('trayQQ', done);
+      show('stage', !done);
+      task.classList.toggle('active', !done);
+      task.hidden = done;
+      // Match the first dot and all subsequent dots to the recorded key presses.
+      const count = clamp(Math.floor(((u - 0.15 + 1e-7) * digits) / 0.36) + 1, 0, digits);
+      put('passDots', '●'.repeat(count));
+      $('passDots').classList.toggle(
+        'loginCaret',
+        u < 0.59 && (count > 0 || Math.floor(u * s.sec * 2) % 2 === 0),
+      );
+      const bar = u < 0.59 ? controls : '正在登录　' + '▪ '.repeat((Math.floor(u * 24) % 6) + 1);
+      if (bar !== lastBar) {
+        loginBar.innerHTML = bar;
+        lastBar = bar;
+      }
+      loginBar.querySelector('.hot')?.classList.toggle('loginPressed', u >= 0.575);
+      cursor(u, [
+        [0, 384, 352],
+        [0.14, 475, 272, 'ibeam'],
+        [0.49, 475, 272],
+        [0.57, 393, 340],
+        [0.59, 393, 340, 'busy'],
+        [0.87, 393, 340],
+      ]);
     };
   };
   function emoji(s, u) {

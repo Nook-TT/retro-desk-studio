@@ -638,8 +638,8 @@
         let any = false;
         for (const b of n.querySelectorAll('button')) {
           b.hidden = !(
-            b.textContent +
-            ' ' +
+            XP.aliasQuery(b.textContent) +
+            (b.dataset.kind === 'loginQQ' ? ' OO 登录 ' : ' ') +
             b.dataset.kind +
             ' ' +
             (n.previousElementSibling?.textContent || '')
