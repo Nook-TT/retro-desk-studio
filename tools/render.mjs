@@ -6,11 +6,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { mkdirSync, writeFileSync, renameSync } from 'node:fs';
 import '../docs/src/library.js';
+import '../docs/src/catalog.js';
 import { readFileSync as read, existsSync, mkdtempSync, unlinkSync } from 'node:fs';
 import { makeSound } from './sound.mjs';
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const arg = process.argv.slice(2).find((a) => a.toLowerCase().endsWith('.json')),
-  project = XP.clean(JSON.parse(read(arg || 'examples/demo.json', 'utf8').replace(/^\uFEFF/, '')));
+  project = XP.clean(JSON.parse(read(arg || 'examples/starter.json', 'utf8').replace(/^\uFEFF/, '')));
 const safe =
   project.title
     .replace(/[<>:"\/\\|?*\x00-\x1F]/g, '_')
@@ -20,7 +21,7 @@ const safe =
 const title = /^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)/i.test(safe) ? '_' + safe : safe;
 const duration = project.scenes.reduce((a, r) => Math.round((a + r.sec) * 1000) / 1000, 0);
 mkdirSync('.cache', { recursive: true });
-const fps = 30,
+const fps = project.exportRate === '30 fps' ? 30 : 60,
   cache = mkdtempSync('.cache/render-'),
   stills = process.argv.includes('--stills'),
   audioOnly = process.argv.includes('--audio');
@@ -87,7 +88,7 @@ async function load() {
       return (
         changed ||
         obs.takeRecords().length > 0 ||
-        !!document.querySelector('#wmWell video,#wmWell canvas')
+        !!document.querySelector('#desk video,#wmWell canvas')
       );
     };
   });
@@ -180,7 +181,7 @@ try {
       '<script src="src/timeline.js"></script>',
       () =>
         engine +
-        '<script>const songs=[...new Set(PROJECT.scenes.filter(x=>x.type==="music"&&x.media).map(x=>x.media))];XP.spectra=new Map(songs.map((s,i)=>[s,musicData.bands[i]]));XP.musicLen=new Map(songs.map((s,i)=>[s,musicData.lengths[i]]));</script><script src="src/timeline.js"></script>',
+        '<script>const songs=[...new Set(PROJECT.scenes.filter(x=>x.type==="music").map(x=>PROJECT.files?.find(f=>f.id===x.source)?.data||x.media).filter(Boolean))];XP.spectra=new Map(songs.map((s,i)=>[s,musicData.bands[i]]));XP.musicLen=new Map(songs.map((s,i)=>[s,musicData.lengths[i]]));</script><script src="src/timeline.js"></script>',
     );
     engine = '';
     prepare();

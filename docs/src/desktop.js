@@ -11,7 +11,7 @@
  text('motto',s.friend+' (3761958)：'+s.signature);
  const links=[
    ['xp/documents','我的文档'],['xp/computer','我的电脑'],['xp/network','网上邻居'],
-   ['xp/trash','回收站'],['xp/ie','Internet\nExplorer',1],['qq/qq','腾讯QQ',1],['tt/TTPlayer','千千静听',1]
+   ['xp/trash','回收站'],['xp/ie','Internet\nVoyager',1],['qq/qq','滕讯OO',1],['tt/TTPlayer','万万静听',1]
  ];
  for (const [src,label,shortcut] of links) {
    const cell=document.createElement('div');
@@ -27,6 +27,6 @@
    div.innerHTML=qq('avatar/'+av)+'<div><p></p><p></p></div>';
    div.querySelector('p').textContent=name;div.querySelector('p+p').textContent=sig;el('people').append(div);
  });
- el('bigTools').innerHTML=[['MQQ','短信'],['Video','视频'],['QQSQQ','语音'],['SendFile','传文件'],['3DShow','3D秀'],['Invite','邀请']].map(([n,t])=>'<span>'+qq('im/IMBigToolbar'+n)+t+'</span>').join('');
+ el('bigTools').innerHTML=[['MQQ','短信'],['Video','视频'],['QQSQQ','语音'],['SendFile','传文件'],['Invite','邀请']].map(([n,t])=>'<span>'+qq('im/IMBigToolbar'+n)+t+'</span>').join('');
  el('smallTools').innerHTML=images(['Font','Face','OtherContent'],'im/IMSmallToolbar')+'<i></i>'+images(['Picture','Catch','Scene','Superbag','Ptt'],'im/IMSmallToolbar');
 })();

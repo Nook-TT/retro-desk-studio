@@ -1,0 +1,1748 @@
+/* Common controls, in logical pixels at 800 × 600. */
+#layers,
+#fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+#layers {
+  bottom: 30px;
+}
+#layers > .inactiveWindow {
+  pointer-events: none;
+}
+.vfour #icons {
+  z-index: 0;
+}
+.vfour .shortcut.link:after {
+  pointer-events: none;
+}
+#fx {
+  z-index: 33;
+}
+#actionPop {
+  position: absolute;
+}
+.compact {
+  width: 243px;
+  height: 137px;
+  padding: 0 12px;
+}
+#wmWell img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#desk.vfour #icons {
+  top: 0;
+  width: 100%;
+  height: 570px;
+}
+.vfour .shortcut {
+  overflow: hidden;
+  padding-top: 1px;
+}
+.vfour .shortcut span {
+  max-width: 76px;
+  overflow-wrap: anywhere;
+  max-height: 29px;
+  overflow: hidden;
+}
+.vfour #tasks {
+  max-width: 365px;
+  overflow: hidden;
+}
+.vfour #tasks .task {
+  min-width: 0;
+  flex-shrink: 1;
+}
+.vfour .task span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vfour .task.flash {
+  background: linear-gradient(#ff980a, #ffce6a 23%, #ef8011 60%, #ff9900);
+  box-shadow: inset 0 0 0 1px #c66100;
+}
+.taskDim,
+.inactiveWindow > .xpTop,
+.inactiveWindow > .imTop {
+  filter: saturate(0.52) brightness(1.19);
+}
+.vfour .xpTop > span {
+  flex: 1;
+}
+.vfour .xpControls {
+  flex: none;
+}
+.vfour #letter,
+.vfour #typed {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.vfour mark {
+  color: #fff;
+  background: #316ac5;
+}
+.vfour .win,
+.vfour .vWin {
+  color: #111;
+}
+.vWin .inside {
+  padding: 12px 11px;
+  line-height: 1.75;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.wideApp .inside {
+  padding: 0;
+}
+.vWin hr,
+.contextBox hr {
+  border: 0;
+  border-top: 1px solid #aca899;
+  border-bottom: 1px solid white;
+  margin: 8px 1px;
+}
+.vBtn,
+.vInput {
+  display: inline-block;
+  vertical-align: middle;
+  color: #111;
+  font:
+    12px/20px Tahoma,
+    SimSun;
+  text-align: center;
+  min-width: 75px;
+  white-space: nowrap;
+  padding: 0 9px;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: linear-gradient(#fff, #f4f4f0 49%, #ebeae5 70%, #d6d2c2);
+  box-shadow: inset 1px 1px 1px white;
+}
+.vBtn.hot {
+  box-shadow: inset 0 0 0 2px #83b4f0;
+  outline: 1px dotted #143251;
+  outline-offset: -5px;
+}
+.vInput,
+.vList {
+  background: white;
+  border: 1px solid #7f9db9;
+  text-align: left;
+  border-radius: 0;
+  padding: 0 4px;
+  min-height: 21px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vInput {
+  min-width: 164px;
+}
+.vList {
+  display: block;
+  line-height: 22px;
+  padding: 5px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.vList img {
+  width: 24px;
+  margin: 3px;
+}
+.vList.tall {
+  height: 259px;
+  padding: 1px;
+}
+.vFoot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 12px;
+}
+.wideApp .vFoot {
+  margin: 11px;
+}
+.vTabs {
+  display: flex;
+  align-items: end;
+  height: 22px;
+}
+.vTabs span {
+  line-height: 18px;
+  padding: 0 10px;
+  border: 1px solid #919b9c;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(white, #ebeae6);
+}
+.vTabs .active {
+  border-top: 2px solid #f8a51e;
+  background: white;
+  line-height: 21px;
+  margin: 0 -1px -1px;
+  z-index: 1;
+}
+.vPage {
+  background: linear-gradient(white, #faf9f5);
+  border: 1px solid #919b9c;
+  padding: 14px;
+  line-height: 24px;
+}
+.vProps .vPage {
+  min-height: 301px;
+}
+.vProps .inside {
+  padding: 14px 9px 10px;
+}
+.propName {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 3px 6px;
+}
+.propName img {
+  width: 32px;
+}
+.propName span {
+  flex: 1;
+}
+.propLine {
+  display: flex;
+  gap: 6px;
+  line-height: 28px;
+}
+.propLine label {
+  width: 73px;
+  flex: none;
+}
+.propLine span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vWin fieldset {
+  border: 1px solid #d0d0bf;
+  border-radius: 5px;
+  padding: 10px;
+  margin: 2px 0 12px;
+}
+.vWin legend {
+  color: #0046d5;
+  padding: 0 4px;
+}
+.vMessage {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 11px 6px 19px;
+  line-height: 19px;
+  white-space: pre-line;
+}
+.vMessage img {
+  width: 32px;
+  height: 32px;
+}
+.vDialog .vFoot {
+  justify-content: center;
+}
+.vMeter {
+  height: 16px;
+  border: 1px solid #686e6e;
+  border-radius: 3px;
+  margin: 10px 1px;
+  padding: 2px;
+  box-shadow: inset 1px 1px 2px #bbb;
+  background: #fff;
+}
+.vMeter i {
+  display: block;
+  height: 100%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 8px, #fff 8px 10px),
+    linear-gradient(#24912f, #9dea82 22%, #42b537 55%, #16862b);
+}
+.vTable {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 22px;
+  text-align: left;
+  background: #fff;
+  color: #111;
+}
+.vTable th {
+  background: #ece9d8;
+  border: 1px outset #fff;
+  font-weight: 400;
+}
+.vTable th,
+.vTable td {
+  padding: 0 7px;
+  max-width: 230px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.chosen,
+.vGallery .sel span {
+  color: white !important;
+  background: #316ac5 !important;
+}
+.vGallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 9px;
+  padding: 8px;
+}
+.vGallery > div {
+  width: 117px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vGallery > div > div {
+  border: 1px solid #d1d4d8;
+  height: 103px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 5px;
+}
+.vGallery img {
+  max-width: 108px;
+  max-height: 96px;
+}
+.vGallery.mini > div {
+  width: 82px;
+}
+.vGallery.mini > div > div {
+  height: 46px;
+  border: 0;
+}
+.vGallery.mini img {
+  width: 32px;
+  height: 32px;
+}
+.contextBox {
+  position: absolute;
+  width: 155px;
+  background: #fff;
+  border: 1px solid #888;
+  box-shadow: 3px 3px 3px #0005;
+  padding: 2px;
+  line-height: 21px;
+}
+.contextBox > div {
+  padding-left: 17px;
+  height: 21px;
+}
+.contextBox img {
+  width: 16px;
+}
+.vRect {
+  position: absolute;
+  border: 1px dotted white;
+  background: #4178dc47;
+}
+.renameBox {
+  border: 1px solid black;
+  position: absolute;
+  background: white;
+  padding: 1px 4px;
+  min-width: 74px;
+  text-align: center;
+  max-width: 123px;
+  white-space: normal;
+}
+.vBalloon {
+  position: absolute;
+  width: 263px;
+  background: #ffffe1;
+  white-space: pre-line;
+  line-height: 19px;
+  padding: 10px 15px 11px;
+  border: 1px solid #222;
+  box-shadow: 2px 3px 4px #0004;
+  border-radius: 7px;
+}
+.vBalloon:after {
+  content: '';
+  position: absolute;
+  bottom: -17px;
+  right: 38px;
+  height: 17px;
+  width: 22px;
+  background: #ffffe1;
+  border-right: 1px solid #333;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.vBalloon:before {
+  content: '×';
+  position: absolute;
+  right: 7px;
+  top: 6px;
+  line-height: 14px;
+  border: 1px solid #bbb;
+  background: #f6f5eb;
+  color: #777;
+  width: 14px;
+  text-align: center;
+}
+.imeFloat {
+  background: linear-gradient(#f9fcff, #a5cdff);
+  border: 1px outset #aaa;
+  position: absolute;
+  right: 205px;
+  bottom: 47px;
+  padding: 4px 10px;
+  color: #163876;
+}
+.imeFloat b {
+  color: white;
+  background: #044bc7;
+  padding: 2px;
+}
+.fly {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  align-items: end;
+  height: 51px;
+  margin: 3px 18px;
+}
+.fly span {
+  position: absolute;
+}
+.fly span img {
+  width: 21px;
+}
+.crt {
+  padding: 9px 11px 14px;
+  border: 2px outset #ddd;
+  background: #dad9d0;
+  width: 188px;
+  margin: 6px 0 13px;
+  box-shadow: 0 8px 0 -2px #82827e;
+}
+.crt img {
+  width: 160px;
+  height: 101px;
+  object-fit: cover;
+  border: 3px inset #ccc;
+}
+.vPie {
+  width: 175px;
+  height: 86px;
+  border: 1px solid #111;
+  border-radius: 50%;
+  box-shadow: 0 8px 0 navy;
+  margin: 5px auto 13px;
+}
+.rarBar,
+.smallBar {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  border: 1px outset white;
+  padding: 5px 12px;
+}
+.rarBar img {
+  width: 29px;
+}
+.smallBar img {
+  width: 21px;
+}
+/* Messenger */
+#roster.aqua {
+  width: 193px;
+  top: 9px;
+  border-radius: 5px;
+  border: 1px solid #18589a;
+  background: linear-gradient(#77c2ff, #e2f7ff 29%, #78bcf7);
+}
+.aqua .rosterTop {
+  background: linear-gradient(165deg, #046bc2, #5ebcfa 38%, #e2f7ff 61%, #64a9e9);
+}
+.aqua .rosterTop:before {
+  content: 'OO 2008';
+  display: block;
+  color: white;
+  font: bold 13px/23px Tahoma;
+  padding-left: 7px;
+  text-shadow: 1px 1px #1461a1;
+}
+.aqua .rosterBody {
+  inset: 70px 4px 59px;
+}
+.aqua #rail {
+  width: 24px;
+}
+.aqua .groupHeader {
+  background: linear-gradient(#fff, #96cafb);
+}
+.vGroup {
+  background: #edf6ff;
+  border-bottom: 1px solid #d7e9f9;
+  color: #234b77;
+  line-height: 19px;
+  padding-left: 4px;
+}
+.buddy small {
+  font: 9px Tahoma;
+  color: #a68004;
+}
+.vfour .buddy p {
+  line-height: 16px;
+}
+.vfour #myname {
+  max-width: 122px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#im.withShow {
+  width: 624px;
+  left: 35px;
+}
+#im.withShow .chatBody {
+  margin-right: 144px;
+}
+#im.withShow #imFooter {
+  margin-right: 132px;
+}
+#im.aqua .imTop {
+  background: linear-gradient(#90cdff, #2a8ad5 15%, #086bb8, #43a3ee);
+}
+#showSide {
+  position: absolute;
+  right: 8px;
+  top: 62px;
+  height: 365px;
+  width: 130px;
+  background: linear-gradient(#d4eeff, #adceec);
+  border: 1px solid #3979ab;
+  color: #093967;
+  overflow: hidden;
+}
+#showSide > b {
+  display: block;
+  line-height: 22px;
+  background: linear-gradient(white, #9dd2fa);
+  padding-left: 8px;
+}
+#showSide article {
+  white-space: pre-line;
+  background: white;
+  padding: 8px;
+  line-height: 1.6;
+  min-height: 88px;
+}
+#showSide p {
+  margin: 5px;
+}
+#showSide p img {
+  width: 21px;
+}
+#qqPicture,
+.miniShow {
+  height: 129px;
+  background: linear-gradient(#59a4de, #fff);
+  border: 1px solid white;
+  margin: 6px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#qqPicture img,
+#qqPicture video,
+.miniShow img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.miniShow {
+  height: 103px;
+}
+.qqRank {
+  color: #bc640c;
+  text-align: center;
+  margin: 7px 0;
+}
+.vHint {
+  color: #818181;
+  white-space: normal;
+  padding: 9px 17px;
+}
+.chatRecord {
+  height: 276px;
+}
+.chatRecord .msg {
+  margin: 7px;
+}
+.chatRecord .msg p {
+  font-size: 14px;
+}
+.sentPicture {
+  max-width: 253px;
+  max-height: 148px;
+  margin: 5px 0;
+}
+.vCrop {
+  position: relative;
+  overflow: hidden;
+}
+.vCrop img {
+  width: 368px;
+  position: absolute;
+  height: 262px;
+  object-fit: cover;
+}
+.capScene {
+  width: 800px;
+  height: 570px;
+  position: absolute;
+  overflow: hidden;
+}
+.capScene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.capScene > div {
+  position: absolute;
+  outline: 2px solid #19cd41;
+  box-shadow: 0 0 0 900px #0007;
+}
+.capScene span {
+  position: absolute;
+  bottom: 102%;
+  left: 0;
+  background: #222d;
+  color: #fff;
+  padding: 3px;
+}
+.voiceWave {
+  height: 37px;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  color: #235779;
+  margin: 13px;
+}
+.voiceWave i,
+.bands i,
+.record i {
+  display: inline-block;
+  width: 3px;
+  background: #3187bb;
+}
+.vSmile {
+  width: 28px;
+  height: 28px;
+  display: inline-block;
+  border: 1px solid #be6e00;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #fffeb2, #ffce2f, #e28c02);
+  position: relative;
+}
+.vSmile i {
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  width: 3px;
+  height: 5px;
+  background: #3e1e0b;
+  border-radius: 50%;
+}
+.vSmile i + i {
+  left: 16px;
+}
+.vSmile em {
+  position: absolute;
+  bottom: 4px;
+  left: 5px;
+  width: 16px;
+  height: 8px;
+  background: #92261a;
+  border-radius: 2px 2px 10px 10px;
+  border-top: 2px solid white;
+}
+.vSmile.frown em {
+  transform: rotate(180deg);
+}
+.vLogin .inside {
+  padding: 0;
+  background: linear-gradient(#d9edff, #7ec3f8);
+  padding-bottom: 14px;
+}
+.loginWave {
+  font: bold italic 23px Tahoma;
+  color: white;
+  padding: 12px 29px;
+  line-height: 50px;
+  background: linear-gradient(165deg, #006ec7, #47b3fc 55%, #bde3ff 56%, #eafaff);
+}
+.loginFields {
+  padding: 19px;
+  display: flex;
+  gap: 19px;
+  align-items: start;
+}
+.loginFields img {
+  width: 57px;
+  border: 2px solid white;
+}
+.loginFields .vInput {
+  margin-bottom: 6px;
+}
+#loginBottom {
+  text-align: center;
+}
+
+/* Player, utilities and Office */
+.softHeader,
+.dialTop,
+.kuHead {
+  background: linear-gradient(#5d9cde, #0f56a6);
+  color: white;
+  font:
+    bold 18px/58px Tahoma,
+    SimSun;
+  padding: 0 17px;
+}
+.softHeader span {
+  float: right;
+  font-size: 12px;
+  font-weight: 400;
+}
+.safe .softHeader {
+  background: linear-gradient(#8dcc62, #2e8f3e);
+}
+.rising .softHeader {
+  background: linear-gradient(#eeba51, #e86911);
+}
+.scanTabs {
+  line-height: 35px;
+  border: 1px outset white;
+  background: linear-gradient(#fff, #e7eff7);
+}
+.scanTabs b {
+  background: white;
+  padding: 10px 14px;
+  color: #1871b9;
+}
+.scanGrid,
+.thunder,
+.mailBox,
+.campus,
+.qbody,
+.tubeVideo,
+.vFavorites,
+.controlPane {
+  display: flex;
+  background: white;
+}
+.scanGrid aside,
+.thunder aside,
+.mailBox aside {
+  width: 164px;
+  padding: 13px;
+  background: #e5f0fc;
+  color: #164177;
+  border-right: 1px solid #98badd;
+  flex: none;
+}
+.scanGrid main,
+.thunder main,
+.mailBox main {
+  padding: 18px 15px;
+  flex: 1;
+  min-width: 0;
+}
+.scanGrid main {
+  height: 278px;
+}
+.scanGrid strong {
+  font-size: 15px;
+  color: #12589c;
+}
+#scanPath {
+  margin-top: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#scanRecord {
+  padding: 0;
+  height: 100px;
+}
+.vLion {
+  position: absolute;
+  right: 41px;
+  bottom: 61px;
+  width: 63px;
+  height: 60px;
+  background: radial-gradient(#ffdf51, #dc6903 66%, #b83700);
+  border-radius: 48%;
+  box-shadow: 1px 4px 4px #0006;
+  display: grid;
+  place-items: center;
+}
+.vLion i {
+  display: block;
+  background: linear-gradient(#ffdb51, #fffbba);
+  text-align: center;
+  color: #421700;
+  padding: 7px;
+  border-radius: 50%;
+}
+.mailBox {
+  min-height: 304px;
+  font: 13px/24px SimSun;
+}
+.mailBox aside {
+  width: 143px;
+}
+.mailBox main {
+  padding: 0;
+}
+.mailBox header {
+  background: #e8f0fa;
+  border: 1px solid #bdcde1;
+  padding: 4px 10px;
+}
+.letterHead,
+.attachment {
+  background: #f4f8fc;
+  padding: 6px 14px;
+  color: #325782;
+}
+.letterHead b {
+  font-size: 15px;
+  color: #111;
+}
+.mailBox article {
+  white-space: pre-wrap;
+  min-height: 106px;
+  font: 15px/1.65 SimSun;
+  padding: 14px;
+}
+.attachment img {
+  width: 21px;
+}
+.assistant .inside {
+  background: #292826;
+  color: #f4efe8;
+  font: 14px/1.7 'Microsoft YaHei';
+  padding: 16px 24px;
+}
+.assistant.light .inside {
+  background: #faf8f2;
+  color: #282725;
+}
+.assistTop {
+  font-size: 13px;
+  border-bottom: 1px solid #8886;
+  padding-bottom: 11px;
+}
+.assistant main {
+  height: 259px;
+  overflow: hidden;
+  padding: 10px 0;
+}
+.assistant main p {
+  background: #80808036;
+  border-radius: 12px;
+  padding: 9px 16px;
+  width: fit-content;
+  margin-left: auto;
+}
+.assistant article {
+  white-space: pre-wrap;
+}
+.assistant article:before {
+  content: '✳';
+  color: #de8e67;
+  font-size: 26px;
+  margin-right: 9px;
+}
+.assistant footer {
+  border-radius: 14px;
+  border: 1px solid #8889;
+  padding: 16px 14px 14px;
+  min-height: 69px;
+}
+.assistant footer b {
+  float: right;
+  background: #bb6446;
+  color: white;
+  border-radius: 6px;
+  padding: 4px 11px;
+}
+.thunder main {
+  height: 322px;
+}
+.thunder .vTable {
+  margin-bottom: 36px;
+}
+.downBlocks {
+  display: grid;
+  grid-template-columns: repeat(36, 1fr);
+  gap: 1px;
+  background: white;
+  margin-bottom: 20px;
+}
+.downBlocks i {
+  height: 9px;
+  background: #d1e1ee;
+}
+.downBlocks .loadedPart {
+  background: #4594d5;
+}
+.officeTools {
+  height: 27px;
+  background: linear-gradient(#fafcff, #a6c6f2);
+  border-bottom: 1px solid #738fc9;
+  line-height: 27px;
+}
+.officeTools img {
+  width: 16px;
+}
+.wordDesk {
+  background: #7193c2;
+  height: 357px;
+  padding: 17px 50px 0;
+  overflow: hidden;
+}
+.wordPage {
+  background: #fff;
+  border: 1px solid #222;
+  box-shadow: 3px 4px #333;
+  min-height: 430px;
+  padding: 55px 64px;
+}
+.wordPage center {
+  font: bold 23px/39px SimSun;
+}
+.wordPage article {
+  font: 16px/30px SimSun;
+  white-space: pre-wrap;
+  margin-top: 27px;
+}
+.excel {
+  background: #fff;
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font: 13px/21px SimSun;
+}
+.excel td,
+.excel th {
+  border: 1px solid #bebebe;
+  height: 21px;
+  padding: 0 5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.excel th {
+  background: #ece9d8;
+  font-weight: 400;
+}
+.excel th:first-child {
+  width: 36px;
+}
+.excel .cellActive {
+  outline: 2px solid #111;
+  outline-offset: -1px;
+}
+.paintDesk {
+  height: 374px;
+  display: flex;
+  background: #888;
+}
+.paintDesk aside {
+  width: 56px;
+  background: #ece9d8;
+  text-align: center;
+  font: 16px/26px 'Segoe UI Symbol';
+}
+.paintDesk main {
+  background: white center/contain no-repeat;
+  width: 555px;
+  height: 331px;
+  margin: 7px;
+}
+.colors {
+  display: grid;
+  grid-template-columns: repeat(8, 17px);
+  margin: 6px 48px;
+}
+.colors i {
+  height: 16px;
+  border: 2px inset #ccc;
+}
+.motionWell {
+  height: 302px;
+  background: black;
+}
+.motionWell > *,
+.webVideo > * {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.movieBottom {
+  background: linear-gradient(#e9f0f9, #a9bcdb);
+  font:
+    14px/37px Tahoma,
+    SimSun;
+}
+.recorder .vBtn {
+  min-width: 57px;
+}
+.record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 14px;
+}
+.record main,
+.bands {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  background: #061108;
+  height: 50px;
+}
+.record i {
+  background: #0f0;
+}
+.playLine {
+  height: 7px;
+  background: #999;
+  border: 2px inset #eee;
+  margin: 13px;
+  position: relative;
+}
+.playLine b {
+  position: absolute;
+  top: -5px;
+  background: silver;
+  width: 16px;
+  height: 14px;
+  border: 2px outset white;
+}
+.winamp .inside {
+  padding: 7px;
+  background: linear-gradient(135deg, #50516a, #161626);
+  color: #d6d6f4;
+}
+.ampFace {
+  display: flex;
+  justify-content: space-between;
+  background: #010806;
+  color: #83e667;
+  border: 2px inset #565574;
+  padding: 6px 9px 6px 5px;
+  line-height: 18px;
+}
+.ampFace strong {
+  letter-spacing: 1px;
+}
+.ampFace big {
+  font: 28px/33px Consolas;
+  letter-spacing: 2px;
+}
+.ampFace b {
+  color: #bbbdec;
+}
+.ampFace p {
+  margin: 8px 0;
+}
+.bands {
+  height: 36px;
+  align-items: end;
+}
+.bands i {
+  background:
+    repeating-linear-gradient(transparent 0 3px, #000 3px 4px), linear-gradient(#ef4439, #efe155, #32ee38);
+}
+.ampList {
+  background: #060908;
+  padding: 10px;
+  color: #16ed46;
+  line-height: 18px;
+  border: 2px inset #7b799d;
+  min-height: 178px;
+}
+.ampList b {
+  color: #e2d294;
+}
+.ampList p {
+  margin: 6px 0;
+  text-align: right;
+}
+.ampList p:first-of-type {
+  background: navy;
+  color: white;
+}
+.ampList span {
+  float: left;
+}
+.kugou .ampList {
+  background: #fff;
+  color: #3d536f;
+}
+.kugou .ampList p {
+  border-bottom: 1px dotted #aaa;
+}
+.kugou .ampList b {
+  color: #0366a4;
+}
+.kugou .ampFace {
+  background: linear-gradient(#b2e5ff, #5197ce);
+  color: #0e305e;
+  padding: 12px 32px;
+}
+.kugou .ampFace b {
+  color: white;
+}
+.kuHead {
+  font-size: 15px;
+  line-height: 45px;
+}
+/* IE 6 documents */
+#site.periodPage {
+  min-height: 374px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.oldNav {
+  font: 13px/25px SimSun;
+  color: #0404be;
+  background: #e7efff;
+  padding: 0 10px;
+}
+.oldSearch {
+  display: flex;
+  align-items: center;
+  padding: 7px 14px 16px;
+  gap: 25px;
+}
+.oldSearch .oldNav {
+  background: white;
+}
+.oldSearch .vInput {
+  width: 262px;
+}
+.portHead {
+  height: 65px;
+  background: linear-gradient(#e6f3ff, #9fc2ef);
+  padding: 0 19px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  border-bottom: 5px solid #235394;
+  color: #154981;
+}
+.portHead strong {
+  font:
+    bold 24px Tahoma,
+    SimSun;
+}
+.portHead span {
+  font-size: 14px;
+}
+.portHead.ty {
+  background: #fff;
+  color: #0b4991;
+}
+.portHead.ty strong {
+  font: bold 30px KaiTi;
+}
+.portHead.mp {
+  color: #bc3409;
+  border-color: #ff7900;
+  background: #fff2cf;
+}
+.portHead.school {
+  color: white;
+  background: #4168a5;
+}
+.portHead.qwall {
+  background: linear-gradient(130deg, #314878, #8471a3);
+  color: white;
+  border-color: #343361;
+  font-family: SimSun;
+  height: 84px;
+}
+.qwall strong {
+  font: 24px KaiTi;
+}
+.albumTitle {
+  line-height: 36px;
+  padding-left: 12px;
+  background: #eceaf2;
+  color: #342357;
+}
+.portHead.netease {
+  background: #fff;
+  color: #bc0b0b;
+  border-color: #b82121;
+}
+.portHead.tube {
+  background: #fff;
+  border-color: #3690d1;
+  color: #3589cc;
+  height: 48px;
+}
+.tube i {
+  color: #c92323;
+}
+.hao {
+  padding: 5px 14px;
+  color: #064b0d;
+}
+.hao > div:first-child strong {
+  font: bold italic 24px Tahoma;
+  color: #119226;
+}
+.hao strong span {
+  color: #f33;
+}
+.hao center {
+  background: #edffee;
+  margin: 7px 0;
+}
+.hao section {
+  display: flex;
+  border: 1px solid #6cb771;
+}
+.hao aside {
+  background: #ecf8eb;
+  width: 96px;
+  text-align: center;
+  line-height: 27px;
+}
+.hao section main {
+  flex: 1;
+}
+.hao p {
+  display: flex;
+  justify-content: space-around;
+  border-bottom: 1px dashed #b3ceb0;
+  margin: 0;
+  line-height: 41px;
+  font-size: 14px;
+}
+.answerBox {
+  border: 1px solid #86b989;
+  padding: 9px 16px;
+  margin: 10px auto;
+  width: 95%;
+  background: #f8fff5;
+}
+.answerBox b {
+  color: green;
+}
+.answerBox article,
+.answerBox p {
+  font: 15px/1.7 SimSun;
+  margin: 8px 0;
+}
+.webGallery {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 14px;
+  gap: 14px;
+}
+.webGallery img {
+  width: 186px;
+  height: 128px;
+  object-fit: cover;
+  padding: 3px;
+  border: 1px solid #acacac;
+}
+.webGallery small {
+  color: #777;
+}
+.webCapture {
+  width: 100%;
+  display: block;
+}
+.mpHits {
+  margin: 14px;
+}
+.mpHits td {
+  color: #00c;
+  line-height: 28px;
+  border-bottom: 1px solid #b0cbee;
+}
+.mpHits .chosen td {
+  color: white;
+}
+.board {
+  padding: 9px 15px;
+  color: #164771;
+}
+.board h2 {
+  font: bold 16px/26px SimSun;
+  margin: 8px 0;
+}
+.board section {
+  display: flex;
+  border: 1px solid #a6bed4;
+  min-height: 122px;
+}
+.board aside {
+  background: #e8f4ff;
+  width: 105px;
+  text-align: center;
+  padding: 12px;
+}
+.board aside p {
+  margin: 3px;
+}
+.board article {
+  padding: 9px 13px;
+  flex: 1;
+}
+.board article small {
+  color: #6c7e8d;
+}
+.board article p {
+  font: 15px/1.6 SimSun;
+  color: #111;
+  white-space: pre-wrap;
+}
+.board article footer {
+  text-align: right;
+  color: #6784a2;
+}
+.mp.board aside {
+  background: #fff3dc;
+}
+.mp.board section {
+  border-color: #f3ce94;
+}
+.campus aside,
+.qbody aside,
+.vFavorites aside,
+.tubeVideo aside {
+  width: 163px;
+  background: #eff5fb;
+  line-height: 25px;
+  color: #28517a;
+  padding: 16px;
+}
+.campus aside img {
+  display: block;
+  width: 84px;
+  border: 4px solid white;
+}
+.campus main,
+.qbody main,
+.vFavorites article {
+  padding: 0 21px;
+  flex: 1;
+}
+.campus main div,
+.qbody article {
+  background: #eff4fa;
+  margin: 7px 0;
+  padding: 7px 12px;
+}
+.qbody article img,
+.campus main div img {
+  width: 31px;
+  margin-right: 6px;
+}
+.tubeVideo main {
+  padding: 5px 16px;
+  flex: 1;
+}
+.tubeVideo b {
+  font: bold 15px/31px SimSun;
+}
+.webVideo {
+  background: black;
+  height: 230px;
+}
+.tubeVideo footer {
+  background: #282828;
+  color: #fff;
+  line-height: 31px;
+}
+.vFavorites aside {
+  height: 375px;
+  background: #ece9d8;
+  padding: 9px;
+  line-height: 17px;
+}
+.vFavorites img {
+  width: 16px;
+}
+.badWeb {
+  padding: 13px 31px;
+  font:
+    13px/24px Tahoma,
+    SimSun;
+}
+.badWeb h2 {
+  font: 20px SimSun;
+}
+/* System */
+.startPane {
+  position: absolute;
+  bottom: 30px;
+  width: 379px;
+  background: #297ee1;
+  border-radius: 7px 7px 0 0;
+  overflow: hidden;
+  padding: 0 2px;
+  box-shadow: 2px 0 4px #0005;
+}
+.startPane header {
+  font:
+    bold 16px Tahoma,
+    SimSun;
+  color: white;
+  text-shadow: 1px 1px #155099;
+  padding: 8px;
+  background: linear-gradient(#57a7ef, #1055c2);
+  border-bottom: 2px solid orange;
+}
+.startPane header img {
+  width: 48px;
+  margin-right: 8px;
+  border: 2px solid white;
+  border-radius: 4px;
+}
+.startPane main {
+  display: flex;
+  min-height: 358px;
+}
+.startPane section {
+  width: 50%;
+  padding: 4px;
+  background: white;
+}
+.startPane section + section {
+  background: #d3e5ff;
+  color: #123778;
+  border-left: 1px solid #9cbde2;
+}
+.startPane section div {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 6px;
+}
+.startPane img {
+  width: 32px;
+}
+.startPane section + section div {
+  height: 35px;
+}
+.startPane section + section img {
+  width: 23px;
+}
+.startPane footer {
+  color: white;
+  padding: 8px;
+  text-align: right;
+  background: linear-gradient(#4195ef, #2269ca);
+}
+.startPane footer img {
+  width: 25px;
+}
+.controlPane aside {
+  width: 172px;
+  background: linear-gradient(#7797e4, #697aca);
+  color: white;
+  padding: 20px;
+}
+.controlPane main {
+  padding: 21px;
+  flex: 1;
+  min-height: 358px;
+}
+.installed {
+  padding: 12px 5px;
+  border-bottom: 1px solid #d3d3d3;
+}
+.installed span {
+  float: right;
+}
+.catPanel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 19px;
+  color: #164995;
+}
+.consoleXP {
+  background: #000;
+  color: #ddd;
+  font:
+    14px/19px 'Lucida Console',
+    SimSun;
+  white-space: pre-wrap;
+  height: 322px;
+  padding: 3px;
+}
+.vCal {
+  display: flex;
+  gap: 12px;
+}
+.vCal fieldset {
+  width: 48%;
+  padding: 7px;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid #aaa;
+  background: white;
+  text-align: center;
+  margin-top: 10px;
+}
+.days b {
+  background: #8a8e98;
+  color: #fff;
+  font-weight: 400;
+}
+.analog {
+  width: 125px;
+  height: 125px;
+  margin: 11px auto 23px;
+  box-shadow: inset 2px 2px 5px #aaa;
+  border-radius: 50%;
+  background: #fff;
+  position: relative;
+}
+.analog i,
+.analog span {
+  position: absolute;
+  left: 62px;
+  top: 6px;
+  width: 1px;
+  height: 3px;
+  background: #666;
+  transform-origin: 50% 56px;
+}
+.analog i:nth-child(5n + 1) {
+  height: 6px;
+  width: 2px;
+  background: #226bd2;
+}
+.analog span {
+  width: 3px;
+  background: #1b4f8b;
+  bottom: 50%;
+  top: auto;
+  transform-origin: 50% 100%;
+}
+.analog span:last-child {
+  width: 1px;
+  background: #e11;
+}
+.usersPane {
+  color: #fff;
+  background: linear-gradient(#769cec, #607cd9);
+  height: 390px;
+  padding: 18px 30px;
+}
+.usersPane span {
+  display: inline-block;
+  width: 224px;
+  margin: 8px 9px;
+}
+.usersPane img {
+  float: left;
+  width: 40px;
+  border: 2px solid white;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+.wizard {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(120deg, #2542a6, #79beff);
+  height: 271px;
+}
+.wizard img {
+  width: 75px;
+  margin: 30px;
+}
+.wizard main {
+  align-self: stretch;
+  background: white;
+  flex: 1;
+  padding: 18px 24px;
+}
+.wizard h2 {
+  font: bold 16px/26px SimSun;
+}
+.userLogin {
+  position: absolute;
+  inset: 120px 0;
+  display: flex;
+  align-items: center;
+  color: white;
+  font:
+    21px Tahoma,
+    SimSun;
+}
+.userLogin main {
+  width: 50%;
+  padding: 68px 34px;
+  text-align: right;
+  border-right: 1px solid #ffffff99;
+  font: bold 30px Tahoma;
+}
+.userLogin main p {
+  font: 17px SimSun;
+}
+.userLogin article {
+  margin-left: 26px;
+  padding: 15px;
+  background: linear-gradient(90deg, #2547a6, transparent);
+  width: 285px;
+  border-radius: 8px;
+}
+.userLogin article img {
+  width: 57px;
+  border: 2px solid #fbd459;
+  border-radius: 6px;
+  margin-right: 7px;
+  float: left;
+}
+.userLogin .vInput {
+  display: block;
+  margin-top: 6px;
+}
+.dimmed > :is(#icons, #roster, #taskbar, #layers) {
+  filter: grayscale(1);
+}
+.exitXP {
+  position: absolute;
+  width: 340px;
+  left: 230px;
+  top: 180px;
+  color: #fff;
+  background: #003399;
+  border: 1px solid white;
+  box-shadow: 1px 3px 9px #1116;
+}
+.exitXP header {
+  font: bold 17px/43px SimSun;
+  padding: 0 12px;
+}
+.exitXP header img {
+  float: right;
+  width: 30px;
+  margin-top: 7px;
+}
+.exitXP main {
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  font-weight: bold;
+  background: linear-gradient(120deg, #90aeef, #4776d6);
+  border-top: 1px solid white;
+  border-bottom: 1px solid white;
+}
+.exitXP main div {
+  width: 68px;
+}
+.exitXP main b {
+  display: block;
+  font: 24px/37px 'Segoe UI Symbol';
+  background: linear-gradient(#ffc954, #ec911b);
+  border: 1px solid white;
+  width: 38px;
+  margin: 0 auto 8px;
+  border-radius: 5px;
+}
+.exitXP main div:nth-child(2) b {
+  background: linear-gradient(#fca481, #da2608);
+}
+.exitXP main div:last-child b {
+  background: linear-gradient(#8de361, #26912c);
+}
+.exitXP .on b {
+  outline: 1px dotted white;
+  outline-offset: 3px;
+}
+.exitXP footer {
+  text-align: right;
+  padding: 8px 12px;
+}
+.blackout {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  overflow: hidden;
+}
+.blackout > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.blackout i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+}
+.saverName {
+  position: absolute;
+  color: white;
+  font:
+    bold 27px Tahoma,
+    SimSun;
+}
+.saverName em,
+.userLogin em {
+  color: #f45d1a;
+  font-style: normal;
+}
+
+.vTable td > img {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.openWithFile > img {
+  width: 32px;
+  height: 32px;
+  vertical-align: middle;
+}
+.vGallery > div > span {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 15px;
+}
+.vGallery img:not(.thumbPicture) {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.vfour .exList header,
+.vfour .exList .items > div {
+  grid-template-columns: 168px 68px 135px auto;
+}
+.shortcut[data-kind-file='image']:not(.sel) > img {
+  filter: drop-shadow(1.5px 1px 0.35px #021530ef);
+}
+.shortcut[data-kind-file='text']:not(.sel) > img {
+  filter: drop-shadow(1px 1px 0.6px #092044aa);
+}
+.shortcut[data-kind-file='archive']:not(.sel) > img {
+  filter: drop-shadow(1px 1px 0.55px #0c1a29a0);
+}

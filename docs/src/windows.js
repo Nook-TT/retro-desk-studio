@@ -11,29 +11,22 @@ const frac=(u,a=0,b=1)=>Math.max(0,Math.min(1,(u-a)/(b-a)));
 const top=(title,icon,small=false)=>'<div class="xpTop">'+(icon?ico(icon):'')+'<span>'+h(title)+'</span><div class="xpControls">'+(small?'':'<i></i><i></i>')+'<i></i></div></div>';
 const scroll='<div class="vscroll"><b></b><span></span><b></b></div>';
 const stage=html=>$('stage').innerHTML=html;
-const fileIcon=f=>/\.(avi|mp4|wmv|asf|rmvb|mp3|wav|mpeg|mov|wma|webm)$/i.test(f)?846:/\.(jpg|jpeg|png|gif|bmp|webp)$/i.test(f)?307:/\.[A-Za-z0-9]+$/.test(f)?327:318;
+const fileIcon=f=>({archive:'file-rar',image:'file-jpg',text:'file-txt',audio:846,video:846}[XP.fileKind(f)] || (/\.[A-Za-z0-9]+$/.test(f)?81:318));
 const secs=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
 const acts={};
-const task=(icon,title,active=true)=>'<div class="task'+(active?' active':'')+'">'+pic(icon)+'<span>'+h(title)+'</span></div>';
-const tasks=(icon,title)=>{$('tasks').innerHTML=(icon===null?'':task(icon,title))+(icon==='qq/im/icon'?'':task('qq/im/icon','与 '+XP.project.friend+' 聊天中',false))};
-const cursor=(u,points)=>{
- let i=0;while(i+1<points.length&&points[i+1][0]<=u)i++;
- const a=points[i],b=points[i+1]||a,f=a===b?0:frac(u,a[0],b[0]),e=1-(1-f)**2*(1+2*f);
- const x=Math.round(a[1]+(b[1]-a[1])*e),y=Math.round(a[2]+(b[2]-a[2])*e+Math.sin(f*Math.PI)*Math.min(10,Math.abs(a[1]-b[1])*.05));
- style($('cursor'),'transform','translate('+x+'px, '+y+'px)');
- const k=a[3]||'arrow';for(const id of ['arrow','finger','ibeam'])style($(id),'opacity',id===k?'1':'0');
- toggle('cursor','busy',k==='busy');
-};
+const task=(icon,title,active=true,contact)=>'<div class="task'+(active?' active':'')+'">'+(icon==='qq/im/icon'?'<img src="'+XP.face(contact||XP.project.cast?.[1])+'">':pic(icon))+'<span>'+h(title)+'</span></div>';
+const tasks=(icon,title)=>{const old=[...$('tasks').querySelectorAll('.oldTask')];$('tasks').innerHTML=XP.project.version===4?(icon===null?'':task(icon,title)):(icon===null?'':task(icon,title))+(icon==='qq/im/icon'?'':task('qq/im/icon','与 '+XP.project.friend+' 聊天中',false));$('tasks').append(...old)};
+const cursor=(u,points,manual=false)=>{XP.pointer.pose=XP.pointer.sample(u,points,manual)};
 Object.assign(XP,{$,q,h,pic,ico,put,show,style,frac,toggle,rows,lines,task,tasks,acts,stage,top,cursor,secs});
-function msg(name,at,text,mine=false){return '<div class="msg '+(mine?'mine':'')+'"><div>'+h(name)+'<span>'+h(at)+'</span></div><p>'+h(text)+'</p></div>'}
+function msg(name,at,text,mine=false){if(XP.project.qqStamp==='日期和时间')at=XP.activeWorld.day+' '+at;return '<div class="msg '+(mine?'mine':'')+'"><div>'+h(name)+'<span>'+h(at)+'</span></div><p>'+h(text)+'</p></div>'}
 function qq(){
- show('im',true);show('roster',true);const p=XP.project;
+ show('im',true);show('roster',true);const p=XP.project;q('.imTop img').src=XP.face(p.cast?.[1]);
  tasks('qq/im/icon','与 '+p.friend+' 聊天中');put('imTitle','与 '+p.friend+' 聊天中');put('motto',p.friend+' (3761958)：'+p.signature);
  put('typed','');style($('caret'),'opacity','1');$('ime').replaceChildren();toggle('send','pressed',false);
 }
 acts.transfer=(s,i,start)=>{
  qq();const incoming=s.direction==='接收',dir=incoming?'接收':'发送',f=s.form==='文件夹'?318:fileIcon(s.file);
- $('messages').innerHTML=msg(incoming?XP.project.friend:XP.project.me,XP.clock(start),s.text,!incoming)+
+ $('messages').innerHTML=msg(incoming?(XP.project.version===4?XP.member(XP.project,s).name:XP.project.friend):XP.project.me,XP.clock(start),s.text,!incoming)+
  '<div id="transfer"><div class="transName">'+ico(f)+'<div><b>'+h(s.file)+'</b>　('+h(s.size)+')<br><span id="fileState"></span></div></div><div id="transProgress"><div id="transBar"></div></div><div id="transLink"></div></div>';
  return u=>{
   const a=frac(u,.34,.81),p=Math.round((a*.78+.22*a*a)*100);
@@ -58,19 +51,19 @@ acts.computer=s=>{
  const folders=lines(s.folders),drive=s.disk.match(/[a-z]:/i)?.[0]||'D:';
  const home=()=>explorer('我的电脑','我的电脑','<h3>存储在这台计算机上的文件</h3><div class="tiles">'+tile('共享文档','share',307)+tile('我的文档','docs','documents')+'</div><h3>硬盘驱动器</h3><div class="tiles">'+tile('本地磁盘 (C:)','local',334,'本地磁盘')+tile(s.disk,'drive',334,'本地磁盘')+'</div><h3>有可移动存储的设备</h3><div class="tiles">'+tile('3½ 软盘 (A:)','usb',551)+tile('DVD 驱动器 (E:)','dvd',111)+'</div>',[[300,'查看系统信息'],[358,'添加/删除程序'],[367,'更改一个设置']],'<b>'+h(s.disk)+'</b><br>本地磁盘<br>可用空间　'+h(s.space)+'<br>总大小　　'+h(s.total),6,true);
  const disk=()=>explorer(s.disk,drive+'\\','<div class="tiles driveTiles">'+folders.map((n,i)=>tile(n,'folder'+i,318)).join('')+'</div>',[[318,'创建一个新文件夹'],[307,'将这个文件夹发布到 Web'],[367,'共享这个文件夹']],'<b>'+h(s.disk)+'</b><br>本地磁盘<br>文件系统　NTFS<br>可用空间　'+h(s.space),folders.length);
- const shortcut=q('#icons .shortcut:nth-child(2)');let prev=-1;
+ const shortcut=q('[data-file="sys1"]')||q('#icons .shortcut:nth-child(2)');let prev=-1;
  return u=>{
   const n=u<.24?0:u<.64?1:2;
   if(prev!==n){prev=n;if(!n){stage('');tasks(null)}else if(n===1)home();else disk()}
-  shortcut.classList.toggle('sel',u>=.172&&u<.24);
+  shortcut?.classList.toggle('sel',u>=.172&&u<.24);
   if(n===1)toggle('drive','sel',u>.574);if(n===2&&folders.length)toggle('folder0','sel',u>.916);
   cursor(u,[[0,210,357],[.15,39,106],[.245,39,106,'busy'],[.29,40,106],[.53,541,309],[.65,541,309,'busy'],[.68,541,309],[.87,310,170],[1,310,170]]);
  }
 };
 acts.folder=s=>{
  const rr=rows(s.files),idx=Math.max(0,rr.findIndex(r=>r[0]===s.select)),item=rr[idx]||['',''],name=s.path.split('\\').filter(Boolean).at(-1)||'文件夹';
- const format=f=>({318:'文件夹',307:'图像文件',846:'媒体文件',327:'文本文档'}[fileIcon(f)]);
- explorer(name,s.path,'<div class="exList"><header><span>名称　　　 ︿</span><span>大小</span><span>类型</span><span>修改日期</span></header><div class="items">'+rr.map(([n,z,d],j)=>'<div id="item'+j+'"><span>'+ico(fileIcon(n))+'<em>'+h(n)+'</em></span><span>'+h(z)+'</span><span>'+format(n)+'</span><span>'+h(d)+'</span></div>').join('')+'</div></div>',[[318,'创建一个新文件夹'],[307,'将这个文件夹发布到 Web'],[367,'共享这个文件夹']],'<b>'+h(item[0])+'</b><br>'+format(item[0])+'<br>大小　'+h(item[1])+'<br>修改　'+h(item[2]),rr.length);
+ const format=f=>fileIcon(f)===318?'文件夹':XP.fileType({kind:'file',name:f});
+ explorer(name,s.path,'<div class="exList"><header><span>名称　　　 ︿</span><span>大小</span><span>类型</span><span>修改日期</span></header><div class="items">'+rr.map(([n,z,d],j)=>'<div id="item'+j+'"><span>'+ico(fileIcon(n))+'<em>'+h(XP.displayName({kind:'file',name:n},XP.activeWorld))+'</em></span><span>'+h(z)+'</span><span>'+format(n)+'</span><span>'+h(d)+'</span></div>').join('')+'</div></div>',[[318,'创建一个新文件夹'],[307,'将这个文件夹发布到 Web'],[367,'共享这个文件夹']],'<b>'+h(item[0])+'</b><br>'+format(item[0])+'<br>大小　'+h(item[1])+'<br>修改　'+h(item[2]),rr.length);
  const fromBlog=XP.project.scenes[XP.index-1]?.type==='blog';const scrollBy=Math.max(0,idx-12);q('.items').style.top=-scrollBy*22+'px';
  return u=>{if(rr.length)toggle('item'+idx,'sel',u>.62);
  cursor(u,[[0,fromBlog?733:310,fromBlog?40:170],[.28,448,228],[.56,310,175+(idx-scrollBy)*22],[.92,310,175+(idx-scrollBy)*22,'busy']])}
@@ -83,7 +76,7 @@ function picture(s,id,video){
  return el;
 }
 acts.photo=s=>{
- const title=s.file+' - Windows 图片和传真查看器';tasks('xp/307',s.file);
+ const title=s.file+' - Windesk 图片和传真查看器';tasks('xp/307',s.file);
  stage('<div class="win photo">'+top(title,307)+'<div id="imageWell"></div><div class="photoTools">'+
  ['←','→','|','▣','↔','▧','|','⊕','⊖','|','↶','↷','|','✖','▤','▥','✎','|','?'].map((a,i)=>a==='|'?'<b></b>':'<i id="ph'+i+'">'+a+'</i>').join('')+'</div></div>');
  const el=picture(s,'imageWell',false);
@@ -93,9 +86,9 @@ acts.photo=s=>{
  toggle('ph7','sel',u>.32&&u<.61);cursor(u,[[0,310,175],[.30,348,516],[.6,348,516],[.76,543,355],[1,543,355]])}
 };
 function wm(s){
- tasks('xp/846','Windows Media Player');
- stage('<div class="win wm">'+top('Windows Media Player',846)+'<div class="wmMenu">文件(F)　 查看(V)　 播放(P)　 工具(T)　 帮助(H)</div><div class="wmHead">'+ico(846)+'<strong>正在播放 ⌄</strong>　 媒体库　　 翻录　　 刻录　　 同步　　 指南</div><div class="wmBody"><div id="wmWell"></div><aside><b>正在播放列表　 ▾</b><div>▸ '+h(s.file)+'</div></aside></div><div class="wmStatus"><span id="wmClock"></span><i></i>'+h(s.file)+'</div><div id="wTrack"><div id="wFill"></div></div><div id="wBottom"><strong id="playPause">▶</strong>　◼　│　◀◀　 ▶▶　　 ◀)))　<span></span><b>▣</b></div></div>');
- return picture(s,'wmWell',true);
+ tasks('xp/846','Windesk Media Player');
+ stage('<div class="win wm">'+top('Windesk Media Player',846)+'<div class="wmMenu">文件(F)　 查看(V)　 播放(P)　 工具(T)　 帮助(H)</div><div class="wmHead">'+ico(846)+'<strong>正在播放 ⌄</strong>　 媒体库　　 翻录　　 刻录　　 同步　　 指南</div><div class="wmBody"><div id="wmWell"></div><aside><b>正在播放列表　 ▾</b><div>▸ '+h(s.file)+'</div></aside></div><div class="wmStatus"><span id="wmClock"></span><i></i>'+h(s.file)+'</div><div id="wTrack"><div id="wFill"></div></div><div id="wBottom"><strong id="playPause">▶</strong>　◼　│　◀◀　 ▶▶　　 ◀)))　<span></span><b>▣</b></div></div>');
+ return picture(s,'wmWell',!s.still);
 }
 function syncVid(el,t){
  if(!el.duration||el.readyState<1)return;
@@ -134,7 +127,7 @@ acts.freeze=(s,i)=>{
  cursor(u,[[0,400,350,'busy'],[.13,200,148,'busy'],[.17,200,148,'busy'],[.72,436,332,'busy'],[.80,434,332,'busy']])}
 };
 acts.blue=s=>{
- stage('<div id="blue"><pre>A problem has been detected and Windows has been shut down to prevent damage\nto your computer.\n\n'+h(s.code)+'\n\nIf this is the first time you\'ve seen this Stop error screen,\nrestart your computer. If this screen appears again, follow\nthese steps:\n\nCheck to make sure any new hardware or software is properly installed.\nIf this is a new installation, ask your hardware or software manufacturer\nfor any Windows updates you might need.\n\nIf problems continue, disable or remove any newly installed hardware\nor software. Disable BIOS memory options such as caching or shadowing.\nIf you need to use Safe Mode to remove or disable components, restart\nyour computer, press F8 to select Advanced Startup Options, and then\nselect Safe Mode.\n\nTechnical information:\n\n*** STOP: '+h(s.stop)+'\n\n*** '+h(s.driver)+' - Address BF8057F9 base at BF800000, DateStamp 41107f7a\n\nBeginning dump of physical memory\n<span id="dump"></span></pre></div>');
+ stage('<div id="blue"><pre>A problem has been detected and Windesk has been shut down to prevent damage\nto your computer.\n\n'+h(s.code)+'\n\nIf this is the first time you\'ve seen this Stop error screen,\nrestart your computer. If this screen appears again, follow\nthese steps:\n\nCheck to make sure any new hardware or software is properly installed.\nIf this is a new installation, ask your hardware or software manufacturer\nfor any Windesk updates you might need.\n\nIf problems continue, disable or remove any newly installed hardware\nor software. Disable BIOS memory options such as caching or shadowing.\nIf you need to use Safe Mode to remove or disable components, restart\nyour computer, press F8 to select Advanced Startup Options, and then\nselect Safe Mode.\n\nTechnical information:\n\n*** STOP: '+h(s.stop)+'\n\n*** '+h(s.driver)+' - Address BF8057F9 base at BF800000, DateStamp 41107f7a\n\nBeginning dump of physical memory\n<span id="dump"></span></pre></div>');
  show('taskbar',false);show('cursor',false);
  return u=>{put('dump',u<.83?'Dumping physical memory to disk: '+Math.round(frac(u,.24,.83)*100):'Physical memory dump complete.');style($('black'),'opacity',s.end==='黑场'&&u>.9?'1':'0')}
 };
@@ -163,25 +156,40 @@ acts.boot=s=>{
    toggle('cursor','bootWait',t<clock.ready);
  };
 };
+Object.assign(XP,{explorer,picture,syncVid,qq,msg});
 acts.desktop=s=>{
  tasks(null);put('date',s.date);return u=>{show('date',u>.59);cursor(u,[[0,367,255],[.46,773,584]])}
 };
 acts.chat=(s,i,start,typing)=>{
- qq();const list=rows(s.text);$('messages').innerHTML=list.map(([who,words],j)=>msg(who==='我'?XP.project.me:who==='好友'?XP.project.friend:who,XP.clock(start+j*.5),words,who==='我')).join('')+msg(XP.project.me,XP.clock(start+s.sec*.88),s.typing,true);
- return u=>{const c=u<.88?typing(u,'ime'):'';put('typed',c);style($('messages').lastChild,'display',u>=.88&&s.typing?'block':'none');
+ qq();const list=rows(s.text);$('messages').innerHTML=list.map(([who,words],j)=>msg(who==='我'?XP.project.me:who==='好友'?(XP.project.version===4?XP.member(XP.project,s).name:XP.project.friend):who,XP.clock(start+j*.5),words,who==='我')).join('')+msg(XP.project.me,XP.clock(start+s.sec*.88),s.typing,true);
+ return u=>{const c=u<.88?typing(u,'ime'):'';put('typed',c);style($('messages').lastChild,'display',u>=.88&&s.typing&&s.editMode!=='键入并删除'?'block':'none');
  if(u>=.88)$('ime').replaceChildren();$('logClip').scrollTop=9999;toggle('send','pressed',u>.864&&u<.9);
- cursor(u,[[0,302,311],[.23,291,440,'ibeam'],[.71,294,440],[.84,522,486]])}
+ cursor(u,[[0,302,311],[.23,291,440,'ibeam'],[.71,294,440],[.84,$('im').classList.contains('imPortraits')?416:522,491]])}
 };
 acts.note=(s,i,start,typing)=>{
  show('notepad',true);tasks('xp/327',s.file+' - 记事本');q('#notepad .xpTop').childNodes[1].textContent=s.file+' - 记事本';
  $('pageB').replaceChildren();let prev;
  return u=>{
- const text=s.text+typing(u,'noteIme'),a=text.lastIndexOf(s.highlight),sel=s.highlight&&a>=0&&u>.845,html=sel?h(text.slice(0,a))+'<mark>'+h(s.highlight)+'</mark>'+h(text.slice(a+s.highlight.length)):h(text)+'<i id="pen"></i>';
+ const text=s.text+typing(u,'noteIme'),a=text.lastIndexOf(s.highlight),progress=XP.project.version===4?frac(u,.885,.968):1,sel=s.highlight&&a>=0&&u>.845,amount=Math.max(1,Math.ceil(progress*s.highlight.length)),html=sel?h(text.slice(0,a))+'<mark>'+h(s.highlight.slice(0,amount))+'</mark>'+h(text.slice(a+amount)):h(text)+'<i id="pen"></i>';
  if(prev!==html){$('pageA').innerHTML=html;prev=html;$('noteClip').scrollTop=9999}
  if($('pen')){style($('pen'),'opacity',Math.floor(s.sec*u*2)%2?'0':'1');style($('noteIme'),'left',Math.min(257,$('pen').offsetLeft+6)+'px');style($('noteIme'),'top',Math.min(240,$('pen').offsetTop+74-$('noteClip').scrollTop)+'px')}
  const l=text.split('\n');put('coords','第 '+l.length+' 行，第 '+(l.at(-1).length+1)+' 列');
  show('fileMenu',u>.68&&u<.825);toggle('fileBtn','sel',u>.68&&u<.825);toggle('saveItem','sel',u>.77&&u<.825);
- cursor(u,[[0,313,329,'ibeam'],[.53,313,329],[.658,121,151],[.712,121,151],[.786,146,214],[.83,146,214],[1,251,314,'ibeam']])}
+ const route=[[0,313,329,'ibeam'],[.53,313,329],[.658,121,151],[.712,121,151],[.786,146,214],[.83,146,214]];
+ const mark=sel&&XP.project.version===4&&q('#notepad mark');
+ if(mark){
+   const note=$('notepad'),rect=note.getBoundingClientRect(),range=document.createRange();
+   const node=mark.firstChild, count=node.length;
+   range.setStart(node,count-1);
+   range.setEnd(node,count);
+   const box=range.getBoundingClientRect(), partial=progress*s.highlight.length-(amount-1);
+   const x=note.offsetLeft+(box.left+box.width*partial-rect.left)*note.offsetWidth/rect.width;
+   const y=note.offsetTop+(box.bottom-rect.top)*note.offsetHeight/rect.height-8;
+   mark.style.backgroundColor=progress?'':'transparent';
+   mark.style.color=progress?'':'inherit';
+   route.push([.845,146,214],[.885,x,y,'ibeam']);
+ }else route.push([1,251,314,'ibeam']);
+ cursor(u,route)}
 };
 acts.music=s=>{
  tasks('tt/TTPlayer',s.title);show('music',true);put('song','01. '+s.author+' - '+s.title);put('lrcTitle',s.title);put('lrcArtist',s.author);q('#listing div span:nth-child(2)').textContent=s.author+' - '+s.title;

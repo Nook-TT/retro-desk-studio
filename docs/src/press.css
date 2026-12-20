@@ -1,0 +1,550 @@
+/* Fixed desktop geometry at 800 x 600. No fonts or images fetched from the network. */
+#site .press {
+  --nav: #073b9d;
+  --ink: #0a4093;
+  --key: #bd2707;
+  --keylight: #dc390b;
+  --line: #92adcc;
+  --pale: #ecf2fd;
+  margin: 0 auto;
+  padding: 2px 14px 12px;
+  font:
+    12px/1.5 SimSun,
+    '宋体',
+    serif;
+  color: #111;
+  letter-spacing: 0;
+}
+#site .press.arcade {
+  --nav: #ad3d05;
+  --ink: #173d72;
+  --key: #ce4100;
+  --keylight: #ff8e16;
+  --line: #d6a160;
+  --pale: #fff7e5;
+}
+#site .press u {
+  color: var(--ink);
+  text-decoration: underline;
+}
+#site .press u.hotLink,
+#site .press u.duClicked {
+  color: #b8170d;
+}
+.pressAds,
+.pressHead,
+.pressNav,
+.pressMark,
+.pressBar,
+.pressTabs,
+.pressClips,
+.pressMini,
+.pressRibbon,
+.pressBanner,
+.pressDuo,
+.pressPaper {
+  display: flex;
+}
+.pressAds {
+  justify-content: space-around;
+  padding: 0 4px;
+  border: 1px solid #ccc;
+  background: linear-gradient(#fff, #f5f5f5);
+  font: 11px/20px SimSun;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.pressHead {
+  margin: 5px 0 0;
+  align-items: end;
+  height: 26px;
+  border-bottom: 3px solid var(--nav);
+}
+.pressMark {
+  align-items: end;
+  width: 111px;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  padding-left: 8px;
+  gap: 10px;
+  flex: none;
+  height: 29px;
+}
+.pressMark b {
+  font:
+    900 13px/15px SimHei,
+    '宋体';
+  position: relative;
+  max-width: 37px;
+}
+.pressMark b:before {
+  content: '';
+  width: 18px;
+  height: 10px;
+  position: absolute;
+  bottom: 14px;
+  left: 5px;
+  border-radius: 16px 16px 0 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, #f42 0 3px, #fff 3.5px 4.5px, transparent 5px),
+    repeating-conic-gradient(from -85deg at 50% 100%, #cf250a 0deg 13deg, transparent 14deg 26deg);
+}
+.pressMark strong {
+  font: italic bold 15px/20px SimSun;
+  color: #1b1b1b;
+}
+.pressNav {
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+  font: 11px/21px SimSun;
+  height: 22px;
+  padding: 2px 4px 0 25px;
+  color: white;
+  background: linear-gradient(#1963c8, var(--nav));
+  clip-path: polygon(23px 0, 100% 0, 100% 100%, 0 100%);
+}
+.pressNav em {
+  font-style: normal;
+  border: 1px solid #042975;
+  background: #06489c;
+  line-height: 16px;
+  padding: 0 4px;
+  box-shadow: inset 1px 1px #6697d7;
+}
+.pressGrid {
+  display: grid;
+  grid-template-columns: 33% minmax(0, 1fr) 26.5%;
+  gap: 8px;
+  padding-top: 6px;
+}
+.pressGrid > div {
+  min-width: 0;
+}
+.pressPhoto {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  background: #e5e9f0;
+}
+.pressPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pressPhoto i {
+  --side: calc(max(100cqw, 100cqh) * 1.018);
+  display: block;
+  position: absolute;
+  width: calc(4 * var(--side));
+  height: calc(3 * var(--side));
+  left: calc(50% - (var(--cx) + 0.5) * var(--side));
+  top: calc(50% - (var(--cy) + 0.5) * var(--side));
+  background: var(--press-atlas) 0 0 / 100% 100% no-repeat;
+}
+.pressHero {
+  position: relative;
+  padding: 0 1px 0 8px;
+  margin-bottom: 7px;
+}
+.pressHero:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -9px;
+  height: calc(100% + 16px);
+  width: 14px;
+  border-top-left-radius: 11px;
+  border-left: 4px solid #059ed8;
+  border-top: 3px solid #0799ce;
+}
+.pressHero .pressPhoto {
+  height: 176px;
+  border: 1px solid #ced1d5;
+}
+.pressHero .pressPhoto i {
+  top: calc(0px - (var(--cy) + 0.028) * var(--side));
+}
+.pressHero b,
+.pressBanner b {
+  position: absolute;
+  inset: auto 0 6px 7px;
+  text-align: center;
+  font:
+    600 17px/22px 'Microsoft YaHei',
+    SimHei;
+  color: #111;
+  paint-order: stroke fill;
+  text-shadow:
+    0 1px 0 #fff,
+    0 -1px 0 #fff,
+    1px 0 #fff,
+    -1px 0 #fff,
+    1px 1px #fff,
+    -1px 1px #fff,
+    1px -1px #fff,
+    -1px -1px #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pressBar {
+  height: 21px;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  background: linear-gradient(var(--keylight), var(--key));
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.pressBar b {
+  font: bold 12px SimSun;
+}
+#site .pressBar u {
+  color: #fff;
+  font-size: 11px;
+}
+.pressBar span {
+  font:
+    11px Tahoma,
+    SimSun;
+}
+.pressLead {
+  background: var(--pale);
+  border: 1px solid #c3c9d0;
+  margin: 5px 0 6px;
+  padding: 5px 4px 4px;
+  text-align: center;
+  font: 11px/17px SimSun;
+  color: #222;
+}
+.pressLead strong {
+  font: 15px/22px SimSun;
+  display: block;
+  margin-bottom: 1px;
+}
+.pressItem {
+  position: relative;
+  padding-left: 12px;
+  line-height: 20px;
+  min-height: 20px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.pressItem:before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  position: absolute;
+  left: 3px;
+  top: 8px;
+  background: var(--ink);
+  border-radius: 50%;
+}
+.pressFeed .pressItem {
+  font: 12px/20px SimSun;
+}
+.pressFeed .pressItem:nth-child(3),
+.pressFeed .pressItem:nth-child(8) {
+  padding-bottom: 4px;
+  border-bottom: 1px solid #c57356;
+  margin-bottom: 4px;
+}
+.pressMovie {
+  display: inline-block;
+  width: 9px;
+  height: 7px;
+  position: relative;
+  border: 1px solid currentColor;
+  color: #ce380b;
+  box-shadow: inset 0 -2px #cd301244;
+  margin: 0 3px 0 1px;
+}
+.pressBar .pressMovie {
+  color: white;
+}
+.pressMovie:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8px;
+  border-block: 3px solid transparent;
+  border-right: 3px solid currentColor;
+}
+.pressVideos {
+  border: 1px solid #b66f58;
+  background: linear-gradient(100deg, #f6f6f6, #fff);
+}
+.pressVideos .pressBar {
+  margin: -1px -1px 0;
+}
+.pressTabs {
+  background: linear-gradient(white, #d6d6d6);
+  border-block: 1px solid #aaa;
+}
+.pressTabs > * {
+  flex: 1;
+  text-align: center;
+  border-right: 1px solid #aaa;
+  font: 11px/17px SimSun;
+}
+.pressTabs strong {
+  background: #fff;
+  font-weight: bold;
+}
+.pressClips {
+  padding: 4px 5px 0;
+  gap: 6px;
+}
+.pressClips > div {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #ddd;
+  background: white;
+  text-align: center;
+}
+.pressClips > div > div {
+  position: relative;
+}
+.pressClips .pressPhoto {
+  height: 47px;
+}
+.pressClips b {
+  position: absolute;
+  inset: auto 0 0;
+  background: #0009;
+  color: white;
+  font: 10px/13px SimSun;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pressClips small {
+  display: block;
+  font: 8px/10px Arial;
+  color: #9a9a9a;
+  background: linear-gradient(white, #e4e4e4);
+}
+.pressVideos .pressItem,
+.pressFocus .pressItem {
+  font: 11px/17px SimSun;
+  min-height: 17px;
+  padding-left: 9px;
+}
+.pressVideos .pressItem:before,
+.pressFocus .pressItem:before {
+  width: 3px;
+  height: 3px;
+  left: 2px;
+  top: 7px;
+}
+.pressVideos .pressTabs:nth-last-child(2) {
+  margin-top: 4px;
+}
+.pressMini {
+  align-items: center;
+  margin: 6px 4px;
+  gap: 6px;
+  line-height: 17px;
+}
+.pressMini .pressPhoto {
+  width: 56px;
+  height: 43px;
+  flex: none;
+  border: 1px solid #bababa;
+}
+.pressVideos .pressMini .pressPhoto {
+  width: 67px;
+  height: 49px;
+}
+.pressMini > div > u {
+  font: 11px/17px SimSun;
+  display: block;
+}
+.pressRibbon {
+  background: linear-gradient(#8bbff5, #2e70c2);
+  height: 22px;
+}
+.pressRibbon > * {
+  flex: 1;
+  text-align: center;
+  color: #fff;
+  font: 12px/22px SimSun;
+  border-right: 1px solid #4688cf;
+  white-space: nowrap;
+}
+.pressRibbon b {
+  background: white;
+  color: var(--ink);
+}
+.pressFocus {
+  border: 1px solid #5985b1;
+  padding: 0 6px 2px;
+}
+.pressFocus .pressRibbon {
+  margin: 0 -6px 7px;
+}
+.pressBanner {
+  position: relative;
+  border: 1px solid #ccc;
+  margin-bottom: 4px;
+}
+.pressBanner .pressPhoto {
+  height: 53px;
+  flex: 1;
+}
+.pressBanner .pressPhoto:last-child i {
+  transform: scaleX(-1);
+}
+.pressBanner .pressPhoto:only-of-type i {
+  transform: none;
+}
+.pressBanner b {
+  font: bold 13px/17px SimHei;
+  bottom: 1px;
+  left: 0;
+  font-weight: bold;
+}
+.pressFocus .pressMini {
+  margin: 7px 0 5px;
+}
+.pressFocus .pressMini > div {
+  min-width: 0;
+}
+.pressCaption,
+.pressPaper section b {
+  display: block;
+  background: linear-gradient(#f9f9f9, #dedede);
+  border: 1px solid #bcbcbc;
+  border-top: 2px solid var(--nav);
+  font: bold 12px/20px SimSun;
+  padding-inline: 5px;
+  margin: 9px 0 5px;
+}
+.pressCaption span,
+.pressCrumbs span {
+  float: right;
+  font: 11px/20px SimSun;
+}
+.pressDuo {
+  gap: 5px;
+}
+.pressDuo .pressPhoto {
+  width: 50%;
+  height: 65px;
+}
+.pressRank div {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font: 11px/18px SimSun;
+}
+.pressRank b {
+  display: inline-block;
+  color: white;
+  background: #7897b8;
+  text-align: center;
+  width: 13px;
+  font: 10px/13px Tahoma;
+  margin-right: 3px;
+}
+.pressRank div:nth-child(-n + 3) b {
+  background: #ba3d18;
+}
+.pressBase {
+  text-align: center;
+  color: #666;
+  border-top: 1px solid #aaa;
+  margin-top: 12px;
+  padding: 7px;
+}
+.pressCrumbs {
+  padding: 3px 6px;
+  background: var(--pale);
+}
+.pressPaper {
+  padding-top: 9px;
+  gap: 12px;
+}
+.pressPaper article {
+  flex: 1;
+  min-width: 0;
+  padding: 0 9px;
+}
+.pressPaper aside {
+  width: 26%;
+  border-left: 1px solid #bbcddd;
+  padding-left: 8px;
+}
+.pressPaper h1 {
+  text-align: center;
+  margin: 5px 0 9px;
+  font: bold 20px/28px SimSun;
+}
+.pressPaper center {
+  font: 12px/24px SimSun;
+  color: #777;
+  border-block: 1px solid #ccc;
+}
+.pressFigure {
+  width: 72%;
+  margin: 12px auto 8px;
+}
+.pressFigure .pressPhoto {
+  height: 176px;
+}
+.pressPaper article p {
+  font: 15px/25px SimSun;
+  text-indent: 2em;
+  margin: 10px 0;
+}
+.pressPaper article section p {
+  text-indent: 0;
+  margin: 0;
+  border-bottom: 1px dashed #bbb;
+  font: 13px/31px SimSun;
+}
+.pressEnd {
+  text-align: right;
+  margin: 15px 0;
+}
+.arcade .pressNav,
+.arcade .pressRibbon {
+  background: linear-gradient(#ffae36, #f75900, #bb4300);
+}
+.arcade .pressNav em {
+  background: #c14000;
+  box-shadow: none;
+  border-color: #c3560b;
+}
+.arcade .pressMark b {
+  font: bold italic 14px/19px Arial;
+  color: #e45005;
+  max-width: none;
+}
+.arcade .pressMark b:before {
+  display: none;
+}
+.arcade .pressMark {
+  width: 136px;
+}
+.arcade .pressHero:before {
+  border-color: #e15615;
+}
+.arcade .pressHero .pressPhoto i {
+  top: calc(50% - (var(--cy) + 0.5) * var(--side));
+}
+.arcade .pressLead strong {
+  color: #a4320d;
+  font-weight: bold;
+}
+.arcade .pressFocus {
+  border-color: #d58749;
+}
+.arcade .pressRibbon > * {
+  border-color: #ef9c54;
+}

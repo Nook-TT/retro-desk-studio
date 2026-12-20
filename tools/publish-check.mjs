@@ -8,15 +8,19 @@ process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const issues = [];
 const allowed = new Set([
   'README.md', 'LICENSE', 'package.json', 'package-lock.json', '.gitignore', '.gitattributes',
-  'export.cmd', 'docs/index.html', 'docs/.nojekyll', 'examples/demo.json', 'examples/scenes.json',
-  'preview.png', 'tools/player.html', 'THIRD_PARTY.md', 'docs/src/bank.js','docs/src/icons.js','docs/src/gsap-min.js',
+  'export.cmd', '创作台.html', 'docs/index.html', 'docs/.nojekyll', 'examples/demo.json', 'examples/starter.json','examples/surf.json', 'examples/blank.json', 'examples/scenes.json',
+  'preview.png', 'tools/player.html', 'THIRD_PARTY.md', 'docs/src/bank.js','docs/src/icons.js','docs/src/gsap-min.js','docs/src/pinyin.js', 'docs/src/era.js','docs/src/era.css','docs/src/portal.js',
+  'docs/src/press.css', 'docs/src/press.js', 'docs/src/file-art.js', 'examples/files.json', 'docs/src/pointer.js',
 ]);
 // Bundles reviewed for the XP edition. Check replacements before updating this list.
 const reviewed = new Map([
+  ['docs/src/file-art.js', '595bd67716afb0e2e7691ba35a5b9a115610ba97bae429c2f213336eff0e50d3'],
+  ['docs/src/press.js', 'a598dc9e1d6d14860268a9a0f8993cf9f4002256bcf4cea3510b10233a52b164'],
   ['docs/src/icons.js', 'db1b6435cc49d183ce109f388e7b4041ffa59d505e7341c7b3b058480a182c31'],
-  ['docs/src/bank.js', '82a455fea465d239aef3868520e3f854ced91078a767fdb460f6d90be94baf2e'],
+  ['docs/src/bank.js', '4c0a7a6494ea48c530117255ac9e05012a49b5769ea0ec96d5eb0ffaa93030d1'],
   ['docs/src/gsap-min.js', '3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b'],
-  ['preview.png', '3b8069297a4a1eb791258ed93f0687d59e2822d33f282b723c0996f19e93373f'],
+  ['docs/src/pinyin.js', '067d106d9b2ad30651954cb7ef4c963a4a6f8c4054e8628576d3b846782eb320'],
+  ['preview.png', '7234c524127929a3a7a07e4864a2ec313a8b4d9ef63a07da29db5185eabed319'],
 ]);
 const ignored = new Set(['.git', 'node_modules', '.cache', 'output', 'dist', 'build']);
 const files = new Set();
