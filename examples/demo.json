@@ -9,14 +9,14 @@
     {
       "type": "boot",
       "sec": 7,
-      "caption": "Windows XP 开机",
+      "caption": "Windesk XP 开机",
       "welcome": "欢迎使用",
       "volume": 85
     },
     {
       "type": "transfer",
       "sec": 7,
-      "caption": "QQ 文件传输",
+      "caption": "OO 文件传输",
       "text": "我爸值夜班的时候，从监控上拷的。\n你家那栋楼，到底有几层？",
       "file": "值班记录",
       "size": "4.63 MB",
@@ -55,27 +55,27 @@
     {
       "type": "baidu",
       "sec": 7,
-      "caption": "百度搜索",
+      "caption": "百渡搜索",
       "query": "雨河新村 七楼",
       "py": "yuhe 雨河|xincun 新村| |qilou 七楼",
-      "results": "雨河新村有七楼吗？_雨河吧_百度贴吧 | 我在这里住了十几年，从没见过七楼。有人有老楼的照片吗？ | post.baidu.com/f?kz=71406\n雨河新村二期 房屋出租 - 雨河热线 | 两室一厅，南北朝向，六楼顶层，交通便利。 | www.yuhe.example/house/302.htm\n雨河新村公交线路查询 | 途经雨河新村的线路有 7 路、26 路、103 路。 | bus.yuhe.example/station.htm"
+      "results": "雨河新村有七楼吗？_雨河吧_百渡贴吧 | 我在这里住了十几年，从没见过七楼。有人有老楼的照片吗？ | post.baiduo.com/f?kz=71406\n雨河新村二期 房屋出租 - 雨河热线 | 两室一厅，南北朝向，六楼顶层，交通便利。 | www.yuhe.example/house/302.htm\n雨河新村公交线路查询 | 途经雨河新村的线路有 7 路、26 路、103 路。 | bus.yuhe.example/station.htm"
     },
     {
       "type": "tieba",
       "sec": 7,
-      "caption": "百度贴吧",
+      "caption": "百渡贴吧",
       "site": "雨河吧",
-      "url": "http://post.baidu.com/f?kz=71406",
+      "url": "http://post.baiduo.com/f?kz=71406",
       "title": "雨河新村有七楼吗？",
       "posts": "209.***.18.* | 我在这里住了十几年，从没见过七楼。有人有老楼的照片吗？ | 2006-7-12 21:06\n南风过境 | 我就住顶楼。电梯只有六个按钮。 | 2006-7-12 21:29\n守夜人 | 我爸说以前有。去我空间，点第一篇日志，别看最后一段。 | 2006-7-13 02:17",
-      "link": "http://3761958.qzone.qq.com/"
+      "link": "http://3761958.ozone.oo.example/"
     },
     {
       "type": "zone",
       "sec": 5,
-      "caption": "QQ 空间",
+      "caption": "OO 空间",
       "site": "守夜人的空间",
-      "url": "http://3761958.qzone.qq.com/",
+      "url": "http://3761958.ozone.oo.example/",
       "author": "守夜人",
       "motto": "等最后一盏灯灭了，就回家。",
       "title": "最后一趟电梯　[转自我的博客]",
@@ -119,7 +119,7 @@
       "type": "error",
       "sec": 4,
       "caption": "系统报错",
-      "title": "wmplayer.exe - 应用程序错误",
+      "title": "wdplayer.exe - 应用程序错误",
       "text": "“0x00701000”指令引用的“0x00000701”内存。该内存不能为“read”。\n\n要终止程序，请单击“确定”。",
       "button": "确定",
       "base": "播放器",
@@ -129,7 +129,7 @@
       "type": "freeze",
       "sec": 3.5,
       "caption": "死机残影",
-      "title": "Windows Media Player",
+      "title": "Windesk Media Player",
       "text": "正在结束程序，请稍候...",
       "copies": 10
     },

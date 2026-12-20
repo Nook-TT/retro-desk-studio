@@ -1,55 +1,22 @@
 {
-  "version": 3,
-  "title": "全部镜头试映",
-  "me": "风过无痕",
-  "friend": "落叶无声",
-  "signature": "天亮了就回家。",
-  "time": "23:58:54",
+  "version": 4,
+  "title": "镜头索引",
+  "me": "小满",
+  "friend": "小林",
+  "signature": "等一个晴天。",
+  "time": "16:29:40",
   "scenes": [
     {
       "type": "boot",
       "sec": 7,
-      "caption": "Windows XP 开机",
+      "caption": "Windesk XP 开机",
       "welcome": "欢迎使用",
       "volume": 85
     },
     {
-      "type": "desktop",
-      "sec": 3,
-      "caption": "桌面时钟",
-      "date": "2006年7月14日 星期五"
-    },
-    {
-      "type": "music",
-      "sec": 8,
-      "caption": "千千静听",
-      "title": "雨巷",
-      "author": "旧车站",
-      "media": "",
-      "volume": 80
-    },
-    {
-      "type": "note",
-      "sec": 6,
-      "caption": "记事本",
-      "file": "交班.txt",
-      "text": "7 月 14 日　夜班值班记录\n\n一、零点后，请走楼梯。\n二、听到门铃，不要出声。\n\n",
-      "typing": "我家没有门铃。",
-      "py": "wo 我|jia 家|meiyou 没有|menling 门铃|。",
-      "highlight": "门铃"
-    },
-    {
-      "type": "chat",
-      "sec": 6,
-      "caption": "QQ 聊天",
-      "text": "好友 | 你看完了？\n我 | 嗯。\n好友 | 你去看看你家门牌。",
-      "typing": "怎么了？",
-      "py": "zenme 怎么|le 了|？"
-    },
-    {
       "type": "transfer",
       "sec": 7,
-      "caption": "QQ 文件传输",
+      "caption": "OO 文件传输",
       "text": "我爸值夜班的时候，从监控上拷的。\n你家那栋楼，到底有几层？",
       "file": "值班记录",
       "size": "4.63 MB",
@@ -86,39 +53,29 @@
       "stamp": "2006-07-13  23:57:46"
     },
     {
-      "type": "forum",
-      "sec": 7,
-      "caption": "IE 论坛",
-      "site": "雨河论坛",
-      "title": "[求助] 楼道里的灯又亮了",
-      "url": "http://bbs.yuhe.example/viewthread.php?tid=714",
-      "text": "明明整栋楼都停电了。\n谁知道六楼的灯为什么还亮着？",
-      "comment": "那盏灯是七楼的。"
-    },
-    {
       "type": "baidu",
       "sec": 7,
-      "caption": "百度搜索",
+      "caption": "百渡搜索",
       "query": "雨河新村 七楼",
       "py": "yuhe 雨河|xincun 新村| |qilou 七楼",
-      "results": "雨河新村有七楼吗？_雨河吧_百度贴吧 | 我在这里住了十几年，从没见过七楼。有人有老楼的照片吗？ | post.baidu.com/f?kz=71406\n雨河新村二期 房屋出租 - 雨河热线 | 两室一厅，南北朝向，六楼顶层，交通便利。 | www.yuhe.example/house/302.htm\n雨河新村公交线路查询 | 途经雨河新村的线路有 7 路、26 路、103 路。 | bus.yuhe.example/station.htm"
+      "results": "雨河新村有七楼吗？_雨河吧_百渡贴吧 | 我在这里住了十几年，从没见过七楼。有人有老楼的照片吗？ | post.baiduo.com/f?kz=71406\n雨河新村二期 房屋出租 - 雨河热线 | 两室一厅，南北朝向，六楼顶层，交通便利。 | www.yuhe.example/house/302.htm\n雨河新村公交线路查询 | 途经雨河新村的线路有 7 路、26 路、103 路。 | bus.yuhe.example/station.htm"
     },
     {
       "type": "tieba",
       "sec": 7,
-      "caption": "百度贴吧",
+      "caption": "百渡贴吧",
       "site": "雨河吧",
-      "url": "http://post.baidu.com/f?kz=71406",
+      "url": "http://post.baiduo.com/f?kz=71406",
       "title": "雨河新村有七楼吗？",
       "posts": "209.***.18.* | 我在这里住了十几年，从没见过七楼。有人有老楼的照片吗？ | 2006-7-12 21:06\n南风过境 | 我就住顶楼。电梯只有六个按钮。 | 2006-7-12 21:29\n守夜人 | 我爸说以前有。去我空间，点第一篇日志，别看最后一段。 | 2006-7-13 02:17",
-      "link": "http://3761958.qzone.qq.com/"
+      "link": "http://3761958.ozone.oo.example/"
     },
     {
       "type": "zone",
       "sec": 5,
-      "caption": "QQ 空间",
+      "caption": "OO 空间",
       "site": "守夜人的空间",
-      "url": "http://3761958.qzone.qq.com/",
+      "url": "http://3761958.ozone.oo.example/",
       "author": "守夜人",
       "motto": "等最后一盏灯灭了，就回家。",
       "title": "最后一趟电梯　[转自我的博客]",
@@ -154,7 +111,7 @@
       "type": "error",
       "sec": 4,
       "caption": "系统报错",
-      "title": "wmplayer.exe - 应用程序错误",
+      "title": "wdplayer.exe - 应用程序错误",
       "text": "“0x00701000”指令引用的“0x00000701”内存。该内存不能为“read”。\n\n要终止程序，请单击“确定”。",
       "button": "确定",
       "base": "播放器",
@@ -164,7 +121,7 @@
       "type": "freeze",
       "sec": 3.5,
       "caption": "死机残影",
-      "title": "Windows Media Player",
+      "title": "Windesk Media Player",
       "text": "正在结束程序，请稍候...",
       "copies": 10
     },
@@ -176,6 +133,1139 @@
       "stop": "0x00000050 (0x00000701, 0x00000000, 0x8054B0BA, 0x00000000)",
       "driver": "win32k.sys",
       "end": "黑场"
+    },
+    {
+      "type": "note",
+      "sec": 6,
+      "caption": "记事本",
+      "file": "交班.txt",
+      "text": "7 月 14 日　夜班值班记录\n\n一、零点后，请走楼梯。\n二、听到门铃，不要出声。\n\n",
+      "typing": "我家没有门铃。",
+      "py": "wo 我|jia 家|meiyou 没有|menling 门铃|。",
+      "highlight": "门铃"
+    },
+    {
+      "type": "chat",
+      "sec": 6,
+      "caption": "OO 聊天",
+      "text": "好友 | 你看完了？\n我 | 嗯。\n好友 | 你去看看你家门牌。",
+      "typing": "怎么了？",
+      "py": "zenme 怎么|le 了|？"
+    },
+    {
+      "type": "music",
+      "sec": 8,
+      "caption": "万万静听",
+      "title": "雨巷",
+      "author": "旧车站",
+      "media": "",
+      "volume": 80
+    },
+    {
+      "type": "forum",
+      "sec": 7,
+      "caption": "IV 论坛",
+      "site": "雨河论坛",
+      "title": "[求助] 楼道里的灯又亮了",
+      "url": "http://bbs.yuhe.example/viewthread.php?tid=714",
+      "text": "明明整栋楼都停电了。\n谁知道六楼的灯为什么还亮着？",
+      "comment": "那盏灯是七楼的。"
+    },
+    {
+      "type": "desktop",
+      "sec": 3,
+      "caption": "桌面时钟",
+      "date": "2006年7月14日 星期五"
+    },
+    {
+      "type": "desk",
+      "caption": "自由桌面",
+      "sec": 6,
+      "hint": "",
+      "tip": "隐藏"
+    },
+    {
+      "type": "openFile",
+      "caption": "双击打开",
+      "sec": 5,
+      "source": "",
+      "viewer": "自动"
+    },
+    {
+      "type": "directory",
+      "caption": "资源管理器",
+      "sec": 5,
+      "source": "",
+      "view": "详细信息",
+      "select": "",
+      "hiddenMode": "不显示"
+    },
+    {
+      "type": "properties",
+      "caption": "文件 / 文件夹属性",
+      "sec": 5,
+      "source": "",
+      "page": "常规",
+      "readOnly": "否",
+      "hideFile": "否"
+    },
+    {
+      "type": "context",
+      "caption": "桌面右键菜单",
+      "sec": 4,
+      "operation": "刷新",
+      "source": "",
+      "newName": "新建文件夹",
+      "destination": ""
+    },
+    {
+      "type": "rename",
+      "caption": "新建与重命名",
+      "sec": 5,
+      "create": "重命名",
+      "source": "",
+      "newName": "新建文本文档.txt"
+    },
+    {
+      "type": "drag",
+      "caption": "框选与拖动",
+      "sec": 4,
+      "source": "",
+      "toX": 340,
+      "toY": 216,
+      "boxW": 82,
+      "boxH": 76
+    },
+    {
+      "type": "copyFiles",
+      "caption": "复制 / 移动文件",
+      "sec": 6,
+      "source": "",
+      "destination": "",
+      "fileAction": "复制",
+      "overwrite": "否",
+      "speed": "1.35 MB/秒"
+    },
+    {
+      "type": "recycle",
+      "caption": "回收站",
+      "sec": 5,
+      "source": "",
+      "trashAction": "删除"
+    },
+    {
+      "type": "hidden",
+      "caption": "文件夹选项",
+      "sec": 5,
+      "showHidden": "显示",
+      "extensions": "显示"
+    },
+    {
+      "type": "rar",
+      "caption": "WinRarX 压缩文件",
+      "sec": 6,
+      "source": "",
+      "title": "照片备份.rar",
+      "items": "毕业照.jpg | 726 KB\n同学录.txt | 1 KB",
+      "rarMode": "输入密码",
+      "destination": "D:\\照片备份",
+      "digits": 6
+    },
+    {
+      "type": "searchXP",
+      "caption": "搜索助理",
+      "sec": 6,
+      "queryText": "*.jpg",
+      "location": "我的电脑",
+      "items": ""
+    },
+    {
+      "type": "usb",
+      "caption": "U 盘自动播放",
+      "sec": 5,
+      "title": "可移动磁盘 (F:)",
+      "choice": "打开文件夹以查看文件"
+    },
+    {
+      "type": "drive",
+      "caption": "磁盘与光驱",
+      "sec": 5,
+      "disk": "本地磁盘 (D:)",
+      "device": "本地磁盘",
+      "system": "NTFS",
+      "total": 40,
+      "space": 12.8
+    },
+    {
+      "type": "openWith",
+      "caption": "打开方式",
+      "sec": 4,
+      "source": "",
+      "choice": "记事本",
+      "remember": "是"
+    },
+    {
+      "type": "window",
+      "caption": "切换已有窗口",
+      "sec": 4,
+      "target": 1,
+      "windowOp": "切换到前台"
+    },
+    {
+      "type": "loginQQ",
+      "caption": "OO 登录",
+      "sec": 5,
+      "status": "在线",
+      "digits": 8
+    },
+    {
+      "type": "dialogue",
+      "caption": "OO 连续对话",
+      "sec": 9,
+      "text": "好友 | 照片洗好了吗？\n我 | 我找一下。\n好友 | 好的，发群里吧。",
+      "draft": "找到了！",
+      "mistake": "等一会儿",
+      "sendMode": "发送"
+    },
+    {
+      "type": "group",
+      "caption": "OO 群聊",
+      "sec": 9,
+      "title": "三班同学会",
+      "text": "好友 | 照片洗好了吗？\n我 | 我找一下。\n好友 | 好的，发群里吧。",
+      "draft": "找到了！",
+      "mistake": "等一会儿",
+      "sendMode": "发送",
+      "notice": "周六下午两点，老地方见。"
+    },
+    {
+      "type": "notify",
+      "caption": "托盘与任务栏闪烁",
+      "sec": 5,
+      "text": "有空吗？",
+      "notifyMode": "闪烁后打开"
+    },
+    {
+      "type": "shake",
+      "caption": "窗口抖动",
+      "sec": 4,
+      "text": "在吗？"
+    },
+    {
+      "type": "face",
+      "caption": "OO 动态表情",
+      "sec": 4,
+      "text": "明天见！",
+      "face": "微笑"
+    },
+    {
+      "type": "sendImage",
+      "caption": "发送图片",
+      "sec": 5,
+      "source": "",
+      "text": "看看这张。",
+      "direction": "发送"
+    },
+    {
+      "type": "capture",
+      "caption": "OO 截图发送",
+      "sec": 6,
+      "source": "",
+      "cropX": 110,
+      "cropY": 85,
+      "cropW": 360,
+      "cropH": 245
+    },
+    {
+      "type": "history",
+      "caption": "消息记录查询",
+      "sec": 6,
+      "historyDate": "2007-06-17",
+      "queryText": "照片",
+      "text": "好友 | 照片洗好了吗？\n我 | 我找一下。\n好友 | 好的，发群里吧。"
+    },
+    {
+      "type": "invite",
+      "caption": "视频邀请",
+      "sec": 6,
+      "source": "",
+      "answer": "接受"
+    },
+    {
+      "type": "voice",
+      "caption": "语音消息",
+      "sec": 6,
+      "source": "",
+      "volume": 80,
+      "text": "语音聊天"
+    },
+    {
+      "type": "request",
+      "caption": "添加好友",
+      "sec": 5,
+      "text": "我是你的同学。",
+      "answer": "接受"
+    },
+    {
+      "type": "switchQQ",
+      "caption": "切换聊天对象",
+      "sec": 6,
+      "second": "",
+      "text": "到学校了吗？",
+      "reply": "我在操场。"
+    },
+    {
+      "type": "kicked",
+      "caption": "异地登录",
+      "sec": 5,
+      "text": "您的号码已在另一地点登录。请注意保护您的帐号安全。"
+    },
+    {
+      "type": "block",
+      "caption": "删除 / 黑名单",
+      "sec": 5,
+      "relation": "移至黑名单"
+    },
+    {
+      "type": "offline",
+      "caption": "离线消息",
+      "sec": 6,
+      "text": "我先下了。",
+      "draft": "明天联系。",
+      "delivery": "未送达"
+    },
+    {
+      "type": "draftQQ",
+      "caption": "正在输入与撤回草稿",
+      "sec": 6,
+      "text": "你还记得吗？",
+      "draft": "我想告诉你一件事。",
+      "sendMode": "逐字删除"
+    },
+    {
+      "type": "scan",
+      "caption": "杀毒扫描",
+      "sec": 7,
+      "title": "630 杀毒软件",
+      "path": "C:\\Program Files",
+      "amount": 3624,
+      "threats": 0,
+      "items": "Common Files\\System\\ado.dll\nInternet Voyager\\ivoyager.exe\nMessenger\\msmsgs.exe\nWindesk Media Player\\wdplayer.exe"
+    },
+    {
+      "type": "customApp",
+      "caption": "自定义软件 / AI 对话",
+      "sec": 7,
+      "title": "桌面助手",
+      "skin": "深色",
+      "queryText": "这张照片是什么时候拍的？",
+      "reply": "从照片背面的日期来看，应该是去年夏天。",
+      "button": "发送"
+    },
+    {
+      "type": "thunder",
+      "caption": "迅霆 5 下载",
+      "sec": 7,
+      "file": "同学聚会.wmv",
+      "size": "34.2 MB",
+      "path": "D:\\TDDownload",
+      "speed": "386 KB/s"
+    },
+    {
+      "type": "storm",
+      "caption": "飓风影音",
+      "sec": 8,
+      "source": "",
+      "file": "旅行纪念.rmvb",
+      "volume": 75
+    },
+    {
+      "type": "kugou",
+      "caption": "酷兔音乐",
+      "sec": 8,
+      "source": "",
+      "title": "夏天的风",
+      "author": "校园广播站",
+      "volume": 80,
+      "items": "青春纪念册\n晴天\n我们的歌"
+    },
+    {
+      "type": "winamp",
+      "caption": "Wavamp",
+      "sec": 8,
+      "source": "",
+      "title": "夏天的风",
+      "author": "校园广播站",
+      "volume": 80,
+      "items": "Campus Radio\nSummer Day\nMy Playlist"
+    },
+    {
+      "type": "rising",
+      "caption": "瑞光与桌面助手",
+      "sec": 7,
+      "path": "C:\\Program Files",
+      "amount": 3624,
+      "threats": 0,
+      "items": "Common Files\\System\\ado.dll\nInternet Voyager\\ivoyager.exe\nMessenger\\msmsgs.exe\nWindesk Media Player\\wdplayer.exe"
+    },
+    {
+      "type": "safe",
+      "caption": "365 安全管家",
+      "sec": 6,
+      "path": "C:\\Program Files",
+      "amount": 3624,
+      "threats": 0,
+      "items": "Common Files\\System\\ado.dll\nInternet Voyager\\ivoyager.exe\nMessenger\\msmsgs.exe\nWindesk Media Player\\wdplayer.exe"
+    },
+    {
+      "type": "foxmail",
+      "caption": "FozMail 6",
+      "sec": 6,
+      "title": "周末聚会",
+      "author": "老同学",
+      "address": "classmate@example.com",
+      "text": "周六下午两点，校门口集合。\n相机别忘带了！",
+      "file": "合影.jpg"
+    },
+    {
+      "type": "word",
+      "caption": "Write 2003",
+      "sec": 7,
+      "file": "活动通知.doc",
+      "title": "活动通知",
+      "text": "请各班班长将报名表交到学生会办公室。\n\n校学生会",
+      "draft": "\n二〇〇七年六月"
+    },
+    {
+      "type": "excel",
+      "caption": "Calc 2003",
+      "sec": 6,
+      "file": "通讯录.xls",
+      "items": "学号 | 姓名 | 班级 | 备注\n01 | 小林 | 三班 | 班长\n02 | 阿杰 | 三班 | 体育委员\n03 | 琪琪 | 三班 | 文艺委员",
+      "choice": "B3"
+    },
+    {
+      "type": "paint",
+      "caption": "画图",
+      "sec": 6,
+      "source": "",
+      "file": "未命名.bmp",
+      "stroke": "45,180 160,60 280,180 280,285 46,285 45,180",
+      "ink": "红色"
+    },
+    {
+      "type": "recorder",
+      "caption": "录音机",
+      "sec": 6,
+      "source": "",
+      "file": "声音.wav",
+      "volume": 85,
+      "recordMode": "录音"
+    },
+    {
+      "type": "cameraXP",
+      "caption": "摄像头",
+      "sec": 6,
+      "source": "",
+      "title": "USB 视频设备",
+      "volume": 0
+    },
+    {
+      "type": "dial",
+      "caption": "宽带连接",
+      "sec": 6,
+      "title": "宽带连接",
+      "account": "adsl_2007",
+      "dialMode": "连接成功"
+    },
+    {
+      "type": "cafe",
+      "caption": "网吧计费",
+      "sec": 6,
+      "title": "星空网吧",
+      "station": "A-016",
+      "fee": 2,
+      "balance": 5,
+      "elapsed": 65
+    },
+    {
+      "type": "hao",
+      "caption": "hao321 网址之家",
+      "sec": 7,
+      "site": "hao321 网址之家",
+      "url": "http://www.hao321.com/",
+      "queryText": "校园论坛",
+      "items": "新朗 | 搜虎 | 网意 | 滕讯 | 百渡 | 雅狐\n中心电视台 | 星华网 | 民声网 | 凤鸣网 | TOMI | 全视国际\n淘贝网 | 优越网 | 叮当网 | 赶场网 | 乐趣 | 口口网\n天崖社区 | 喵扑 | 百渡贴吧 | OO空间 | 校里网 | 西巷胡同",
+      "brandName": "百渡"
+    },
+    {
+      "type": "zhidao",
+      "caption": "百渡知道",
+      "sec": 7,
+      "site": "百渡知道",
+      "url": "http://zhidao.baiduo.com/question/1267.html",
+      "title": "怎么把底片扫描进电脑？",
+      "author": "小林",
+      "text": "请问大家需要准备哪些工具？",
+      "comment": "可以去照相馆用底片扫描仪。",
+      "brandName": "百渡"
+    },
+    {
+      "type": "images",
+      "caption": "百渡图片",
+      "sec": 7,
+      "site": "百渡图片",
+      "url": "http://image.baiduo.com/i",
+      "queryText": "校园风景",
+      "source": "",
+      "brandName": "百渡"
+    },
+    {
+      "type": "mpsearch",
+      "caption": "百渡 MP3",
+      "sec": 7,
+      "site": "百渡 MP3",
+      "url": "http://mp3.baiduo.com/",
+      "queryText": "青春",
+      "items": "夏日纪念册 | 橘子汽水 | 3.6 MB\n同桌的信 | 林远 | 3.9 MB\n旧日花园 | 七月树 | 4.2 MB",
+      "source": "",
+      "volume": 70,
+      "brandName": "百渡"
+    },
+    {
+      "type": "tianya",
+      "caption": "天崖社区",
+      "sec": 7,
+      "site": "天崖社区",
+      "url": "http://www.tianyaa.example/publicforum/",
+      "title": "寻找老同学",
+      "author": "小林",
+      "text": "有人还留着毕业那天的照片吗？",
+      "comment": "还有底片，回头扫描给你。"
+    },
+    {
+      "type": "mop",
+      "caption": "喵扑大杂烩",
+      "sec": 7,
+      "site": "喵扑大杂烩",
+      "url": "http://dzh.mow.example/",
+      "title": "寻找老同学",
+      "author": "小林",
+      "text": "有人还留着毕业那天的照片吗？",
+      "comment": "还有底片，回头扫描给你。"
+    },
+    {
+      "type": "xiaonei",
+      "caption": "校里网",
+      "sec": 7,
+      "site": "校里网",
+      "url": "http://www.xiaoli.example/home.do",
+      "title": "寻找老同学",
+      "author": "小林",
+      "text": "有人还留着毕业那天的照片吗？",
+      "comment": "还有底片，回头扫描给你。",
+      "school": "市第一中学"
+    },
+    {
+      "type": "album",
+      "caption": "OO 空间相册",
+      "sec": 7,
+      "site": "OO 空间相册",
+      "url": "http://user.ozone.oo.example/photo",
+      "title": "毕业纪念",
+      "author": "小林",
+      "source": ""
+    },
+    {
+      "type": "wall",
+      "caption": "OO 空间留言板",
+      "sec": 7,
+      "site": "OO 空间留言板",
+      "url": "http://user.ozone.oo.example/message",
+      "author": "小林",
+      "visitors": "小雨　落叶　阿杰",
+      "items": "小雨 | 来踩踩！\n阿杰 | 有空回访哦。\n过客 | 空间背景音乐真好听。",
+      "source": "",
+      "volume": 55
+    },
+    {
+      "type": "qqmail",
+      "caption": "OO 邮箱",
+      "sec": 7,
+      "site": "OO 邮箱",
+      "url": "http://mail.oo.example/",
+      "title": "周末聚会",
+      "author": "老同学",
+      "address": "classmate@example.com",
+      "text": "周六下午两点，校门口集合。\n相机别忘带了！",
+      "file": "合影.jpg"
+    },
+    {
+      "type": "netease",
+      "caption": "网意 166 邮箱",
+      "sec": 7,
+      "site": "网意 166 邮箱",
+      "url": "http://mail.166.example/",
+      "title": "周末聚会",
+      "author": "老同学",
+      "address": "classmate@example.com",
+      "text": "周六下午两点，校门口集合。\n相机别忘带了！",
+      "file": "合影.jpg"
+    },
+    {
+      "type": "youku",
+      "caption": "悠酷 / 土逗",
+      "sec": 7,
+      "site": "悠酷 / 土逗",
+      "url": "http://www.yookoo.example/watch/",
+      "brand": "悠酷",
+      "title": "毕业典礼现场",
+      "author": "三班",
+      "source": "",
+      "volume": 80
+    },
+    {
+      "type": "favorites",
+      "caption": "收藏夹与历史记录",
+      "sec": 7,
+      "site": "收藏夹与历史记录",
+      "url": "http://www.hao321.com/",
+      "listMode": "历史记录",
+      "items": "班级主页 | http://class.example/\n同学相册 | http://photo.example/\n学校论坛 | http://bbs.example/"
+    },
+    {
+      "type": "notfound",
+      "caption": "无法显示网页",
+      "sec": 7,
+      "site": "无法显示网页",
+      "url": "http://www.example.com/",
+      "errorCode": "HTTP 404",
+      "text": "您正在搜索的页面可能已经删除、更名或暂时不可用。"
+    },
+    {
+      "type": "download",
+      "caption": "IV 文件下载",
+      "sec": 7,
+      "site": "IV 文件下载",
+      "url": "http://download.example.com/",
+      "file": "资料.zip",
+      "path": "D:\\下载",
+      "speed": "165 KB/秒",
+      "size": "3.62 MB"
+    },
+    {
+      "type": "customWeb",
+      "caption": "自定义网页截图",
+      "sec": 7,
+      "site": "自定义网页截图",
+      "url": "http://www.example.com/",
+      "source": "",
+      "scrollPx": 540,
+      "clickX": 365,
+      "clickY": 280,
+      "text": "从文件库选择网页长截图，设置滚动距离与点击位置。"
+    },
+    {
+      "type": "startXP",
+      "caption": "开始菜单与运行",
+      "sec": 5,
+      "startMode": "运行",
+      "command": "notepad",
+      "items": "我的图片\n通讯录.xls\n活动通知.doc"
+    },
+    {
+      "type": "control",
+      "caption": "控制面板",
+      "sec": 6,
+      "panelMode": "添加或删除程序",
+      "items": "MicaSoft Works 2003 | 328 MB\n滕讯OO 2007 | 68 MB\n万万静听 | 12 MB\nWinRarX 压缩文件管理器 | 4 MB"
+    },
+    {
+      "type": "manager",
+      "caption": "任务管理器",
+      "sec": 5,
+      "items": "explorer.exe | 00 | 18,580 K\nOO.exe | 02 | 32,104 K\nivoyager.exe | 01 | 21,980 K\nnotepad.exe | 00 | 2,404 K\nsvchost.exe | 00 | 6,892 K",
+      "choice": "OO.exe",
+      "usage": 17
+    },
+    {
+      "type": "cmd",
+      "caption": "命令提示符",
+      "sec": 6,
+      "path": "C:\\Documents and Settings\\User",
+      "command": "dir /b",
+      "text": "Desktop\nFavorites\nMy Documents\nStart Menu"
+    },
+    {
+      "type": "calendar",
+      "caption": "日期和时间",
+      "sec": 6,
+      "day": "2007-06-18",
+      "newTime": "16:30:00"
+    },
+    {
+      "type": "sync",
+      "caption": "Internet 时间同步",
+      "sec": 5,
+      "server": "time.windesk.example",
+      "newTime": "16:30:00",
+      "syncResult": "成功"
+    },
+    {
+      "type": "display",
+      "caption": "显示属性与壁纸",
+      "sec": 5,
+      "source": "",
+      "title": "Bliss"
+    },
+    {
+      "type": "users",
+      "caption": "用户帐户",
+      "sec": 5,
+      "account": "Administrator",
+      "items": "Guest\n学生\n家长"
+    },
+    {
+      "type": "install",
+      "caption": "安装向导",
+      "sec": 7,
+      "title": "图片浏览器",
+      "path": "C:\\Program Files\\PhotoViewer",
+      "file": "PhotoViewer.exe"
+    },
+    {
+      "type": "uninstall",
+      "caption": "卸载程序",
+      "sec": 6,
+      "title": "图片浏览器",
+      "finish": "卸载失败",
+      "text": "程序正在使用中，请关闭程序后再试。"
+    },
+    {
+      "type": "logon",
+      "caption": "XP 登录",
+      "sec": 6,
+      "account": "Administrator",
+      "digits": 6
+    },
+    {
+      "type": "shutdown",
+      "caption": "关机 / 重新启动",
+      "sec": 7,
+      "shutdownMode": "关闭",
+      "volume": 75
+    },
+    {
+      "type": "power",
+      "caption": "断电 / 恢复供电",
+      "sec": 5,
+      "powerMode": "恢复供电"
+    },
+    {
+      "type": "saver",
+      "caption": "屏幕保护程序",
+      "sec": 6,
+      "saverMode": "Windesk XP",
+      "text": "Windesk XP"
+    },
+    {
+      "type": "balloon",
+      "caption": "系统托盘气泡",
+      "sec": 4,
+      "title": "本地连接 2",
+      "text": "本地连接现在已连接。\n速度：100.0 Mbps"
+    },
+    {
+      "type": "duSearch",
+      "caption": "百渡搜索 · 首页与结果",
+      "sec": 9,
+      "brandName": "百渡",
+      "addressBase": "http://www.baiduo.com/",
+      "query": "毕业纪念册",
+      "py": "",
+      "searchMode": "输入后搜索",
+      "results": "毕业纪念册_三班吧_百渡贴吧 | 有谁还留着校运会那张合影？征集毕业纪念册照片和同学留言。 | tieba.baiduo.com/f?kw=三班\n毕业纪念册怎么做_百渡知道 | 我们打算每人写一页留言，再放一张生活照。有哪些好用的排版工具？ | zhidao.baiduo.com/question/32783.html\n青春不散场　毕业纪念册在线相册 | 十七岁的单车、校门口的报刊亭和夏日午后的操场。 | album.example/2008/class3/\n初中同学录　校园社区 | 找人、建班级、上传毕业照，和同桌再说声你好。 | class.example/school/303\n毕业纪念册素材下载 | 边框、留言卡、封面和手写字体。 | photo.example/download/cover.htm",
+      "searchCount": "1,280,000",
+      "promos": "毕业相册 定制印刷 | 班级合影、通讯录，一本珍藏 | www.album.example\n校园冲印 | 底片扫描　照片冲印 | photo.example",
+      "related": "毕业留言　同学录　毕业相册　纪念册封面　毕业歌曲",
+      "hitIndex": 1
+    },
+    {
+      "type": "duList",
+      "caption": "百渡贴吧 · 主题列表",
+      "sec": 5,
+      "brandName": "百渡",
+      "addressBase": "http://www.baiduo.com/",
+      "site": "三班吧",
+      "url": "http://tieba.baiduo.com/f?kw=三班",
+      "stats": "主题数  326　 帖子数  4067　 会员  128",
+      "topics": "6201 | 138 | 【置顶】新人报到 请先阅读吧规 | 吧务组 | 06-12\n2856 | 60 | 【置顶】通讯录更新，大家来留个言 | 老班长 | 06-14\n1560 | 32 | 【求助】毕业纪念册还差一张照片 | 小林 | 09:41\n912 | 28 | 运动会的照片已经传到空间了 | 小雨 | 09:36\n527 | 18 | 周末回学校吗 | 蓝色天空 | 09:21\n406 | 11 | 校园广播站最后一期点歌 | 晴天 | 09:17\n355 | 10 | 还记得初一的同桌吗？ | 阿杰 | 08:43\n309 | 6 | 谁会用电脑做电子相册 | 过客 | 08:21\n244 | 5 | 学校门口新开的照相馆 | 夏至 | 08:00\n135 | 3 | 毕业留言大集合 | 老班长 | 06-17\n118 | 3 | 旧校服不要扔 | 小鱼 | 06-17\n88 | 2 | 你们都想去哪所学校？ | 天蓝 | 06-16",
+      "related": "同学录　校友　毕业　校园　摄影",
+      "hitIndex": 3
+    },
+    {
+      "type": "duTopic",
+      "caption": "百渡贴吧 · 帖子与回帖",
+      "sec": 10,
+      "brandName": "百渡",
+      "addressBase": "http://www.baiduo.com/",
+      "site": "三班吧",
+      "url": "http://tieba.baiduo.com/f?kz=61803",
+      "stats": "主题数  326　 帖子数  4067　 会员  128",
+      "title": "【求助】毕业纪念册还差一张照片",
+      "posts": "小林 | 校运会结束后，我们在笃学楼前拍了一张合影。有人留着吗？ | 09:15\n123.33.18.* | 沙发 | 09:16\n阿杰 | 我记得是用班长的相机拍的。 | 09:21\n小雨 | 我再去翻翻以前的光盘。 | 09:41",
+      "replyText": "我找到了，周末带给大家！",
+      "py": "",
+      "replyAuthor": "",
+      "submitMode": "发表并刷新"
+    },
+    {
+      "type": "newsHub",
+      "caption": "新闻门户 · 三栏首页",
+      "sec": 7,
+      "site": "新朗网",
+      "url": "http://www.xinlang.com.cn/",
+      "source": "",
+      "leadArt": "航天发射",
+      "focusImage": "",
+      "clipFirst": "",
+      "clipSecond": "",
+      "clipThird": "",
+      "headline": "南方多地迎来强降雨　气温回落",
+      "deck": "[沿海各地启动防汛预案　气象台发布暴雨预警]\n[图集：雨中的早高峰　铁路部门增开临时列车]",
+      "headlines": "沿江多地加强巡查　部分渡口今起暂停通航\n多所学校开通网上校友录　往届照片可查询\n市区首条地铁线路试运营　首日客流破纪录\n国际油价连续五日下跌　国内市场反应平稳\n多地举行公交调价听证会　市民代表发言\n图书馆暑期免费开放　增设自习室\n高考志愿填报咨询会本周举行\n各地迎接暑期铁路客流高峰\n夏日摄影展明日开幕　展出作品近百幅\n全市中学生足球联赛圆满结束\n校园广播站征集毕业歌曲\n文化广场露天电影本周放映",
+      "sideLinks": "各地启动应急预案　保障正常出行\n油价变动引关注　专家解读\n暑期铁路将增开多趟临客\n城市变迁三十年　老照片征集",
+      "photoTitle": "新一代气象卫星点火升空",
+      "adTitle": "直击全球金融市场",
+      "videoLabels": "夏日校园写真\n短片《同桌》\n音乐节现场",
+      "promoText": "新城花园 开盘在即 | 暑假去哪儿玩 | 数码新品发布 | 夏日清凉特惠 | 旧照片有奖征集 | 大学城业主论坛",
+      "columnNotes": "市场热点一周回顾\n财经访谈 今晚播出\n本周车展新车亮相\n家用轿车试驾报告",
+      "hubMove": "停留并点击",
+      "hitIndex": 2
+    },
+    {
+      "type": "gameHub",
+      "caption": "游戏门户 · 资讯首页",
+      "sec": 7,
+      "site": "17137",
+      "url": "http://www.17137.com/",
+      "source": "",
+      "leadArt": "仙侠世界",
+      "focusImage": "",
+      "clipFirst": "",
+      "clipSecond": "",
+      "clipThird": "",
+      "headline": "暑期新服开放　公会招募正式启动",
+      "deck": "[新手指南]　[活动专题]　[大区查询]　[游戏论坛]",
+      "headlines": "竞速大赛周五报名　全区玩家齐聚新赛道\n新资料片上线　公会系统全面更新\n在线冲级活动奖励名单　幸运玩家速查\n本周新游测试时间表　新服开服预告\n新手必看　五分钟学会组队与交易\n社区截图大赛第一季获奖名单\n人气网络游戏每日排行榜\n暑假组队活动　连续登录领取礼包\n最新客户端补丁下载地址公布\n网吧联赛总决赛周六举行",
+      "sideLinks": "开服时间表\n热门游戏专区\n攻略与心得\n新手卡领取\n论坛精华帖",
+      "photoTitle": "云海问道全新资料片今日开启",
+      "adTitle": "新区开放　免费试玩",
+      "videoLabels": "高手面对面\n战队训练日\n公会风云录",
+      "promoText": "新游发号 | 热门游戏榜 | 周末双倍经验 | 网吧联赛报名 | 截图有奖 | 资料站",
+      "columnNotes": "银幕背后的配音演员\n游戏音乐节本周开场\n城市赛赛程公布\n竞速组决赛回顾",
+      "hubMove": "停留并点击",
+      "hitIndex": 2
+    },
+    {
+      "type": "newsPaper",
+      "caption": "门户文章 · 正文与评论",
+      "sec": 8,
+      "site": "新朗网",
+      "url": "http://news.xinlang.com.cn/edu/0618.html",
+      "channel": "教育频道",
+      "title": "多所学校开通网上校友录　往届照片可查询",
+      "author": "校园晚报",
+      "date": "2008年06月18日 09:12",
+      "text": "本报讯　毕业季来临之际，我市多所学校在校园网上开通校友录，欢迎各届毕业生登录查询。\n首批上线的资料包括历届毕业照、校运会照片及校园广播站存档。部分老照片背后还保留着同学们的手写留言。\n学校负责人表示，校友可以提供班级和毕业年份，向档案室申请查阅原件。\n本周六上午，学校还将在教学楼前举办老照片展。",
+      "sideLinks": "摄影大赛获奖名单\n征集毕业季老照片\n母校开放日参观指南\n图书馆暑期开放时间\n校友会本周六举行",
+      "leadArt": "校园操场",
+      "comment": "小雨 | 找到我们班的照片了！\n老同学 | 周六一起回学校看看吧。",
+      "source": "",
+      "scrollMode": "滚到评论"
+    }
+  ],
+  "inputSkin": "智拼 ABC",
+  "fileExtensions": "隐藏",
+  "imeBadge": "精简",
+  "clickTone": "原声",
+  "clickVolume": 36,
+  "pointerSpeed": "自然",
+  "exportRate": "60 fps",
+  "qqPanel": "双栏",
+  "imeBar": "输入时显示",
+  "imePlace": "跟随光标",
+  "imeCount": "9",
+  "imeGroup": "词组",
+  "qqType": "紧凑",
+  "qqStamp": "时分秒",
+  "qqWeather": "晴",
+  "browserView": "最大化",
+  "webLoad": "显示加载过程",
+  "day": "2008-06-18",
+  "wallpaper": "",
+  "skinQQ": "OO 2008",
+  "rosterMode": "显示",
+  "files": [
+    {
+      "id": "sys0",
+      "kind": "shortcut",
+      "data": "",
+      "art": "",
+      "name": "我的文档",
+      "parent": "",
+      "size": "1 KB",
+      "date": "2008-06-18 16:00",
+      "text": "",
+      "hidden": false,
+      "trash": false,
+      "icon": "",
+      "x": 4,
+      "y": 7
+    },
+    {
+      "id": "sys1",
+      "kind": "shortcut",
+      "data": "",
+      "art": "",
+      "name": "我的电脑",
+      "parent": "",
+      "size": "1 KB",
+      "date": "2008-06-18 16:00",
+      "text": "",
+      "hidden": false,
+      "trash": false,
+      "icon": "",
+      "x": 4,
+      "y": 83
+    },
+    {
+      "id": "sys2",
+      "kind": "shortcut",
+      "data": "",
+      "art": "",
+      "name": "网上邻居",
+      "parent": "",
+      "size": "1 KB",
+      "date": "2008-06-18 16:00",
+      "text": "",
+      "hidden": false,
+      "trash": false,
+      "icon": "",
+      "x": 4,
+      "y": 159
+    },
+    {
+      "id": "sys3",
+      "kind": "shortcut",
+      "data": "",
+      "art": "",
+      "name": "回收站",
+      "parent": "",
+      "size": "1 KB",
+      "date": "2008-06-18 16:00",
+      "text": "",
+      "hidden": false,
+      "trash": false,
+      "icon": "",
+      "x": 4,
+      "y": 235
+    },
+    {
+      "id": "sys4",
+      "kind": "shortcut",
+      "data": "",
+      "art": "",
+      "name": "Internet Voyager",
+      "parent": "",
+      "size": "1 KB",
+      "date": "2008-06-18 16:00",
+      "text": "",
+      "hidden": false,
+      "trash": false,
+      "icon": "",
+      "x": 4,
+      "y": 311
+    },
+    {
+      "id": "sys5",
+      "kind": "shortcut",
+      "data": "",
+      "art": "",
+      "name": "滕讯OO",
+      "parent": "",
+      "size": "1 KB",
+      "date": "2008-06-18 16:00",
+      "text": "",
+      "hidden": false,
+      "trash": false,
+      "icon": "",
+      "x": 4,
+      "y": 387
+    },
+    {
+      "id": "sys6",
+      "kind": "shortcut",
+      "data": "",
+      "art": "",
+      "name": "万万静听",
+      "parent": "",
+      "size": "1 KB",
+      "date": "2008-06-18 16:00",
+      "text": "",
+      "hidden": false,
+      "trash": false,
+      "icon": "",
+      "x": 4,
+      "y": 463
+    },
+    {
+      "id": "album",
+      "kind": "folder",
+      "data": "",
+      "art": "",
+      "name": "毕业纪念",
+      "parent": "",
+      "size": "",
+      "date": "2008-06-18 16:00",
+      "text": "",
+      "hidden": false,
+      "trash": false,
+      "icon": "",
+      "x": 81,
+      "y": 7
+    },
+    {
+      "id": "memo",
+      "kind": "text",
+      "data": "",
+      "art": "",
+      "name": "集合通知.txt",
+      "parent": "",
+      "size": "1 KB",
+      "date": "2008-06-18 16:00",
+      "text": "周六下午两点，校门口集合。\n\n请带上相机。",
+      "hidden": false,
+      "trash": false,
+      "icon": "",
+      "x": 81,
+      "y": 83
+    },
+    {
+      "id": "photo",
+      "kind": "image",
+      "data": "",
+      "art": "summer",
+      "name": "毕业纪念卡.jpg",
+      "parent": "album",
+      "size": "726 KB",
+      "date": "2008-06-18 16:00",
+      "text": "",
+      "hidden": false,
+      "trash": false,
+      "icon": "",
+      "x": 81,
+      "y": 159
+    },
+    {
+      "id": "roster",
+      "kind": "text",
+      "data": "",
+      "art": "",
+      "name": "通讯录.txt",
+      "parent": "album",
+      "size": "1 KB",
+      "date": "2008-06-18 16:00",
+      "text": "小林　摄影组\n阿杰　宣传组",
+      "hidden": false,
+      "trash": false,
+      "icon": "",
+      "x": 81,
+      "y": 235
+    },
+    {
+      "id": "song",
+      "kind": "audio",
+      "data": "",
+      "art": "",
+      "name": "校园广播.mp3",
+      "parent": "",
+      "size": "3 MB",
+      "date": "2008-06-18 16:00",
+      "text": "",
+      "hidden": false,
+      "trash": false,
+      "icon": "",
+      "x": 81,
+      "y": 159
+    }
+  ],
+  "cast": [
+    {
+      "id": "me",
+      "name": "小满",
+      "av": "85",
+      "group": "本人",
+      "signature": "",
+      "number": "8723150",
+      "level": "16",
+      "status": "在线",
+      "portrait": ""
+    },
+    {
+      "id": "friend",
+      "name": "小林",
+      "av": "45",
+      "group": "我的好友",
+      "signature": "等一个晴天。",
+      "number": "6720518",
+      "level": "16",
+      "status": "在线",
+      "portrait": ""
+    },
+    {
+      "id": "jay",
+      "name": "阿杰",
+      "av": "54",
+      "group": "同班同学",
+      "signature": "足球第一！",
+      "number": "6732062",
+      "level": "16",
+      "status": "在线",
+      "portrait": ""
+    },
+    {
+      "id": "yu",
+      "name": "小雨",
+      "av": "40",
+      "group": "同班同学",
+      "signature": "放假啦",
+      "number": "6910723",
+      "level": "16",
+      "status": "在线",
+      "portrait": ""
+    },
+    {
+      "id": "jie",
+      "name": "蓝色天空",
+      "av": "7",
+      "group": "同班同学",
+      "signature": "骑车去海边",
+      "number": "7195062",
+      "level": "16",
+      "status": "离线",
+      "portrait": ""
+    },
+    {
+      "id": "xia",
+      "name": "夏至",
+      "av": "47",
+      "group": "同班同学",
+      "signature": "六月的风",
+      "number": "2869501",
+      "level": "16",
+      "status": "离线",
+      "portrait": ""
     }
   ]
 }
