@@ -25,6 +25,10 @@ build/
 !/package-lock.json
 !/examples/demo.json
 !/examples/scenes.json
+!/examples/blank.json
+!/examples/starter.json
+!/examples/surf.json
+!/examples/files.json
 # Machine-specific settings
 .env
 .env.*
