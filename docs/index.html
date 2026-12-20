@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>怪谈创作台 · XP</title>
-<link rel="stylesheet" href="src/desktop.css?v=3.1">
-<link rel="stylesheet" href="src/chat.css?v=3.1"><script src="src/gsap-min.js?v=3.1"></script>
-<script src="src/icons.js?v=3.1"></script>
-<link rel="stylesheet" href="src/extra.css?v=3.1">
-<script src="src/synth.js?v=3.1"></script>
-<link rel="stylesheet" href="src/library.css?v=3.1">
-<link rel="stylesheet" href="src/pages.css?v=3.1">
-<script src="src/library.js?v=3.1"></script>
-<script>window.PROJECT=XP.demo;</script>
+<title>时光桌面 · XP 创作台 4.1.5</title>
+<link rel="stylesheet" href="src/desktop.css?v=4.1.5">
+<link rel="stylesheet" href="src/chat.css?v=4.1.5"><script src="src/gsap-min.js?v=4.1.5"></script>
+<script src="src/icons.js?v=4.1.5"></script>
+<script src="src/file-art.js?v=4.1.5"></script>
+<link rel="stylesheet" href="src/extra.css?v=4.1.5">
+<script src="src/synth.js?v=4.1.5"></script>
+<link rel="stylesheet" href="src/library.css?v=4.1.5">
+<link rel="stylesheet" href="src/pages.css?v=4.1.5">
+<script src="src/library.js?v=4.1.5"></script>
+<script src="src/catalog.js?v=4.1.5"></script>
+<link rel="stylesheet" href="src/period.css?v=4.1.5">
+<link rel="stylesheet" href="src/era.css?v=4.1.5">
+<link rel="stylesheet" href="src/press.css?v=4.1.5">
+<script>window.PROJECT=XP.blank(true);</script>
 </head>
 <body>
 <div id="film" data-stage="xpfilm" data-start="0" data-duration="80" data-width="1600" data-height="1200">
@@ -31,7 +36,7 @@
           <div class="rosterBody">
             <div id="rail"></div>
             <div class="friends">
-              <div class="groupHeader">QQ好友</div>
+              <div class="groupHeader">OO好友</div>
               <div class="friendBody">
                 <div class="mygroup"><img data-art="qq/group_open.png">我的好友 (4/16)</div>
                 <div id="people"></div>
@@ -113,12 +118,12 @@
           <div id="imEdge"></div>
           <div id="ime"></div>
         </div>
-        <!-- Active application windows cover parts of the desktop shortcuts and the QQ roster. -->
+        <!-- Active application windows cover parts of the desktop shortcuts and the OO roster. -->
         <div id="stage" data-layout-allow-overlap data-layout-allow-occlusion></div>
         <div id="taskbar">
           <div id="start"><img data-art="xp/windows-off.png"><span>开始</span></div>
           <div id="quick"><img data-art="xp/896.png"><img data-art="xp/159.png"><img data-art="xp/327.png"><strong>»</strong></div>
-          <div id="tasks"></div><div id="lang"><strong>CH</strong><span>智能 ABC</span></div>
+          <div id="tasks"></div><div id="lang"><strong>CH</strong><span>智拼 ABC</span></div>
           <div id="tray"><img data-art="tt/TTPlayer.png"><img data-art="xp/214.png"><img data-art="xp/693.png"><img data-art="xp/690.png"><img data-art="qq/qq.png" id="trayQQ"><img data-art="qq/avatar/45.png" id="trayMessage"><div class="time"><span id="beforeMidnight">23:59</span><span id="zero">00:00</span></div></div>
         </div>
         <div id="date">2006年7月14日 星期五</div>
@@ -131,18 +136,30 @@
     </div>
     <div id="black"></div>
   </div>
-  <script src="src/desktop.js?v=3.1"></script>
-  <script src="src/apps.js?v=3.1"></script>
-  <script src="src/camera.js?v=3.1"></script>
-  <script src="src/windows.js?v=3.1"></script>
-  <script src="src/pages.js?v=3.1"></script>
-  <script src="src/timeline.js?v=3.1"></script>
+  <script src="src/desktop.js?v=4.1.5"></script>
+  <script src="src/apps.js?v=4.1.5"></script>
+  <script src="src/camera.js?v=4.1.5"></script>
+  <script src="src/pointer.js?v=4.1.5"></script>
+  <script src="src/windows.js?v=4.1.5"></script>
+  <script src="src/pages.js?v=4.1.5"></script>
+  <script src="src/postcard.js?v=4.1.5"></script>
+  <script src="src/world.js?v=4.1.5"></script>
+  <script src="src/files.js?v=4.1.5"></script>
+  <script src="src/messenger.js?v=4.1.5"></script>
+  <script src="src/programs.js?v=4.1.5"></script>
+  <script src="src/internet.js?v=4.1.5"></script>
+  <script src="src/system.js?v=4.1.5"></script>
+  <script src="src/pinyin.js?v=4.1.5"></script>
+  <script src="src/era.js?v=4.1.5"></script>
+  <script src="src/press.js?v=4.1.5"></script>
+  <script src="src/portal.js?v=4.1.5"></script>
+  <script src="src/timeline.js?v=4.1.5"></script>
 </div>
 <!-- editor -->
-<link rel="stylesheet" href="src/studio.css?v=3.1">
+<link rel="stylesheet" href="src/studio.css?v=4.1.5">
 <div id="work">
- <header class="studioNav"><div class="symbol"><i></i><i></i><i></i><i></i></div><b>怪谈创作台</b><span class="version">XP</span><div class="divider"></div><input id="projectName" aria-label="片名" value="第七层" maxlength="60"><span id="saveFlag">示例剧本</span><div class="spacer"></div>
- <button id="newDoc">新建</button><button id="openDoc">打开剧本</button><input id="readDoc" type="file" accept=".json" hidden><button id="saveDoc">保存剧本</button><button id="exportDoc" class="primary">导出视频…</button></header>
+ <header class="studioNav"><div class="symbol"><i></i><i></i><i></i><i></i></div><b>时光桌面</b><span class="version">XP 4.1.5</span><div class="divider"></div><input id="projectName" aria-label="片名" value="毕业纪念册" maxlength="60"><span id="saveFlag">示例剧本</span><div class="spacer"></div>
+ <button id="libraryBtn">桌面与文件</button><button id="castBtn">角色</button><button id="sampleBtn">示例</button><button id="newDoc">新建</button><button id="openDoc">打开剧本</button><input id="readDoc" type="file" accept=".json" hidden><button id="saveDoc">保存剧本</button><button id="exportDoc" class="primary">导出视频…</button></header>
  <div id="columns">
   <section id="shotPanel">
    <div class="panelTitle"><b>分镜</b><span id="count"></span><div class="spacer"></div><button id="addScene" class="soft">＋ 添加镜头</button></div>
@@ -150,7 +167,7 @@
    <div id="actionRow"><button id="up" title="上移">↑</button><button id="down" title="下移">↓</button><button id="copy">复制</button><button id="remove">删除</button><button id="undo">撤销</button></div>
   </section>
   <section id="monitor">
-   <div class="monitorTitle"><i></i><strong id="shotName"></strong><span class="spacer"></span><span>1600 × 1200　·　30 fps</span></div>
+   <div class="monitorTitle"><i></i><strong id="shotName"></strong><span class="spacer"></span><span>1600 × 1200　·　<span id="exportRate">60 fps</span></span></div>
    <div id="preview"><div id="holder"></div></div>
    <div id="transport">
     <div class="cmds"><button id="playShot" class="primary">▶ 播本镜</button><button id="playAll">从头播放</button><button id="play">继续</button><div class="spacer"></div><span id="now"></span><span id="end"></span><button id="mute">静音</button></div>
@@ -159,15 +176,16 @@
    </div>
   </section>
   <section id="props">
-   <div id="tabbar"><button id="thisTab">镜头设置</button><button id="globalTab">角色与时间</button></div>
+   <div id="tabbar"><button id="thisTab">镜头设置</button><button id="globalTab">角色与时间</button><button id="displayTab">界面设置</button></div>
    <div id="fields"></div>
   </section>
  </div>
  <dialog id="modal"><div class="panelTitle"><b id="dialogTitle"></b><div class="spacer"></div><button id="cancel">×</button></div><div id="dialogContent"></div></dialog>
 </div>
-<script src="src/bank.js?v=3.1"></script>
-<script src="src/mix.js?v=3.1"></script>
-<script src="src/studio.js?v=3.1"></script>
+<script src="src/bank.js?v=4.1.5"></script>
+<script src="src/mix.js?v=4.1.5"></script>
+<script src="src/workshop.js?v=4.1.5"></script>
+<script src="src/studio.js?v=4.1.5"></script>
 
 </body>
 </html>
